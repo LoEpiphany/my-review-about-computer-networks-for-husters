@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机网络期末复习 · 总入口</title>
+<meta name="description" content="计算机网络期末复习总入口：6 章伴学工作台与 300 题全书题库，离线可用。">
+<script>
+/* 首屏前恢复主题，避免闪白 */
+try{
+  var savedTheme = JSON.parse(localStorage.getItem('jw_home_theme_v1'));
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+}catch(e){}
+</script>
+<style>
+/* ===== 莫兰迪色彩变量 ===== */
+:root{
+  --bg: #F2F1EF;
+  --card: #FFFFFF;
+  --text: #5D5C61;
+  --muted: #8A898F;
+  --faint: #B9B7BC;
+  --high: #D8A7A7;
+  --cold: #C4C9C8;
+  --ext: #A8B5C4;
+  --accent: #B0A8B9;
+  --accent-deep: #948B9E;
+  --ok: #A9BFA8;
+  --line: rgba(93, 92, 97, 0.12);
+  --line-strong: rgba(93, 92, 97, 0.22);
+  --shadow: 0 8px 24px rgba(149, 157, 165, 0.10);
+  --shadow-hover: 0 14px 34px rgba(149, 157, 165, 0.16);
+  --radius: 20px;
+  --radius-s: 14px;
+  --pad: 24px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --glow-a: rgba(216, 167, 167, 0.26);
+  --glow-b: rgba(168, 181, 196, 0.24);
+  --glow-c: rgba(196, 201, 200, 0.22);
+  --tag-text: #4E4C51;
+  --soft: rgba(255,255,255,.38);
+  --soft-2: rgba(176,168,185,.10);
+}
+html[data-theme="dark"]{
+  --bg: #2B2D31;
+  --card: #3A3D42;
+  --text: #E3E3E3;
+  --muted: #B4B3B8;
+  --faint: #8D8B91;
+  --line: rgba(227, 227, 227, 0.12);
+  --line-strong: rgba(227, 227, 227, 0.22);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.32);
+  --glow-a: rgba(216, 167, 167, 0.12);
+  --glow-b: rgba(168, 181, 196, 0.12);
+  --glow-c: rgba(196, 201, 200, 0.10);
+  --tag-text: #3A3D42;
+  --soft: rgba(255,255,255,.04);
+  --soft-2: rgba(255,255,255,.05);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0; min-height: 100vh;
+  color: var(--text); background: var(--bg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px; line-height: 1.85; letter-spacing: .01em;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  padding-bottom: 56px;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+body::before{
+  content: ""; position: fixed; inset: -18%; z-index: -2;
+  background:
+    radial-gradient(circle at 12% 10%, var(--glow-a) 0, transparent 42%),
+    radial-gradient(circle at 88% 16%, var(--glow-b) 0, transparent 40%),
+    radial-gradient(circle at 52% 96%, var(--glow-c) 0, transparent 46%),
+    radial-gradient(circle at 70% 62%, rgba(176, 168, 185, 0.10) 0, transparent 38%);
+  filter: blur(24px);
+}
+::selection{ background: rgba(176, 168, 185, .35); }
+
+.app{ width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 20px; }
+
+.topbar{
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 22px; margin-bottom: 20px; padding: 4px 4px 0; flex-wrap: wrap;
+}
+.brand{ display: flex; align-items: center; gap: 16px; min-width: 0; }
+.seal{
+  flex: 0 0 auto; width: 56px; height: 56px; border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.28));
+  box-shadow: var(--shadow); display: grid; place-items: center;
+  position: relative; overflow: hidden;
+}
+html[data-theme="dark"] .seal{ background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+.seal::after{
+  content: ""; position: absolute; width: 32px; height: 32px;
+  border-radius: 50%; border: 1px solid var(--accent); opacity: .55;
+}
+.seal span{ position: relative; z-index: 1; font-size: 11.5px; letter-spacing: .12em; color: var(--accent-deep); font-weight: 700; text-align: center; line-height: 1.2; }
+.title-wrap h1{ margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; font-weight: 700; letter-spacing: .02em; }
+.title-wrap p{ margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+
+.mini-btn{
+  border: 1px solid var(--line); background: var(--soft); color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 11.5px; cursor: pointer;
+  transition: .22s var(--ease); white-space: nowrap;
+}
+.mini-btn:hover{ border-color: var(--accent); color: var(--text); background: var(--soft-2); }
+.top-actions{ display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+
+.hero{ position: relative; overflow: hidden; padding: 32px 34px; margin-bottom: 20px; }
+.card{
+  background: var(--card); border: 1px solid rgba(255,255,255,.62);
+  border-radius: var(--radius); padding: var(--pad); box-shadow: var(--shadow);
+  transition: box-shadow .3s var(--ease), transform .3s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease);
+}
+html[data-theme="dark"] .card{ border-color: rgba(255,255,255,.06); }
+.hero::after{
+  content: ""; position: absolute; right: -60px; top: -80px; width: 240px; height: 240px;
+  border-radius: 50%; border: 1px solid rgba(176,168,185,.22);
+  box-shadow: 0 0 0 32px rgba(176,168,185,.05), 0 0 0 64px rgba(168,181,196,.04);
+  pointer-events: none;
+}
+.hero-kicker{ color: var(--accent-deep); font-size: 11px; letter-spacing: .24em; font-weight: 700; margin: 0 0 6px; }
+.hero h2{ margin: 0; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.5; font-weight: 700; }
+.hero-copy{ max-width: 640px; margin: 10px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+
+.section-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 28px 4px 12px; flex-wrap: wrap; }
+.section-head h2{ margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: .02em; font-weight: 700; }
+.section-head p{ margin: 0; color: var(--muted); font-size: 12.5px; text-align: right; }
+
+.entry-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.entry-card{
+  position: relative; overflow: hidden; text-align: left; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.62); border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 88% 6%, rgba(216,167,167,.14), transparent 48%),
+    radial-gradient(circle at 6% 100%, rgba(168,181,196,.12), transparent 46%),
+    var(--card);
+  box-shadow: var(--shadow); padding: 26px; font: inherit; color: var(--text);
+  text-decoration: none;
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+html[data-theme="dark"] .entry-card{ border-color: rgba(255,255,255,.06); }
+.entry-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: rgba(176,168,185,.5); }
+.entry-card:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.ec-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ec-no{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--accent-deep); font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  background: var(--soft);
+}
+.ec-no.ready{
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(176,168,185,.22);
+}
+.ec-no.weak{ color: var(--faint); border-color: var(--line); }
+.ec-title{ font-size: 18px; font-weight: 700; line-height: 1.5; margin: 2px 0 0; }
+.ec-desc{ color: var(--muted); font-size: 12.5px; line-height: 1.8; margin: 0; }
+.ec-foot{
+  margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; color: var(--faint); font-size: 11.5px;
+}
+.ec-arrow{
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--accent-deep); font-weight: 600; font-size: 12px;
+}
+.ec-arrow::after{ content: "→"; transition: transform .22s var(--ease); }
+.entry-card:hover .ec-arrow::after{ transform: translateX(3px); }
+
+.entry-card.disabled{ cursor: default; opacity: .62; background: var(--card); }
+.entry-card.disabled:hover{ transform: none; box-shadow: var(--shadow); border-color: rgba(255,255,255,.62); }
+.entry-card.disabled .ec-arrow{ display: none; }
+
+.tag{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 10px; border-radius: 999px; color: var(--tag-text);
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; line-height: 1.7; white-space: nowrap;
+}
+.tag.high{ background: var(--high); }
+.tag.cold{ background: var(--cold); }
+.tag.ext{ background: var(--ext); }
+.tag.soft{ background: rgba(176,168,185,.28); }
+.tag.ok{ background: var(--ok); }
+.tag.plain{ background: rgba(93,92,97,.08); }
+html[data-theme="dark"] .tag.plain{ background: rgba(255,255,255,.08); }
+
+.soon-grid .entry-card{ padding: 20px 22px; }
+.soon-grid .ec-title{ font-size: 15px; }
+.soon-note{ color: var(--faint); font-size: 11.5px; }
+
+.foot{
+  margin-top: 34px; text-align: center; color: var(--faint); font-size: 11.5px; line-height: 1.9;
+}
+
+@media (max-width: 720px){
+  .app{ width: calc(100% - 24px); padding-top: 18px; }
+  .hero{ padding: 24px; }
+  .entry-card{ padding: 20px; }
+  .section-head p{ text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal"><span>计网<br>复习</span></div>
+      <div class="title-wrap">
+        <h1>计算机网络期末复习 · 总入口</h1>
+        <p>速通 + 详细双版本 · 六章一次备齐</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="mini-btn" id="themeBtn" type="button">夜灯</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <p class="hero-kicker">STUDY HUB</p>
+      <h2>六章一次备齐：从物理层一路走到拥塞控制</h2>
+      <p class="hero-copy">每章工作台都包含速通版必背骨架、12 张详细知识卡、6 道例题精讲、12 道习题、6 套历年回忆卷、13 道真题补充（408 统考真题 + 王道习题，逐题标来源）、8 张王道考点卡，以及课程 PPT + 谢希仁 + 王道的原页带学；全书题库共 300 题，按基础 / 提高 / 挑战标好难度。所有页面都是离线单文件，双击就能开，数据只存在本机浏览器。</p>
+    </section>
+
+    <div class="section-head">
+      <h2>已开放的章节</h2>
+      <p>六章全部上线，建议按 1 → 6 的顺序学；也可以直接从薄弱章开始</p>
+    </div>
+    <div class="entry-grid">
+
+      <a class="entry-card" href="第1章_计算机网络概述_伴学工作台.html" aria-label="第 1 章 · 计算机网络概述 - 伴学工作台">
+        <span class="ec-top">
+          <span class="ec-no ready">CH.01</span>
+          <span class="tag high">已上线</span>
+        </span>
+        <h3 class="ec-title">第 1 章 · 计算机网络概述</h3>
+        <p class="ec-desc">定义与协议三要素、电路/报文/分组交换、带宽/吞吐/四种时延、时延带宽积、分层与 OSI/TCP-IP</p>
+        <span class="ec-foot">
+          <span>12 卡 · 6 例题 · 12 习题 · 6 套卷 · 13 道真题补充 · 8 张王道卡</span>
+          <span class="ec-arrow">进工作台</span>
+        </span>
+      </a>
+      <a class="entry-card" href="第2章_网络中的数据通信_伴学工作台.html" aria-label="第 2 章 · 网络中的数据通信 - 伴学工作台">
+        <span class="ec-top">
+          <span class="ec-no ready">CH.02</span>
+          <span class="tag high">已上线</span>
+        </span>
+        <h3 class="ec-title">第 2 章 · 网络中的数据通信</h3>
+        <p class="ec-desc">信号与介质、编码与调制、奈奎斯特/香农、信道复用、物理层设备与 rdt/GBN/SR 可靠传输</p>
+        <span class="ec-foot">
+          <span>12 卡 · 6 例题 · 12 习题 · 6 套卷 · 13 道真题补充 · 8 张王道卡</span>
+          <span class="ec-arrow">进工作台</span>
+        </span>
+      </a>
+      <a class="entry-card" href="第3章_网络服务及应用_伴学工作台.html" aria-label="第 3 章 · 网络服务及应用 - 伴学工作台">
+        <span class="ec-top">
+          <span class="ec-no ready">CH.03</span>
+          <span class="tag high">已上线</span>
+        </span>
+        <h3 class="ec-title">第 3 章 · 网络服务及应用</h3>
+        <p class="ec-desc">端口与复用分用、UDP/TCP、TCP 连接管理、HTTP/FTP/电子邮件/DNS/P2P</p>
+        <span class="ec-foot">
+          <span>12 卡 · 6 例题 · 12 习题 · 6 套卷 · 13 道真题补充 · 8 张王道卡</span>
+          <span class="ec-arrow">进工作台</span>
+        </span>
+      </a>
+      <a class="entry-card" href="第4章_局域网_伴学工作台.html" aria-label="第 4 章 · 局域网 - 伴学工作台">
+        <span class="ec-top">
+          <span class="ec-no ready">CH.04</span>
+          <span class="tag high">已上线</span>
+        </span>
+        <h3 class="ec-title">第 4 章 · 局域网</h3>
+        <p class="ec-desc">介质访问控制、CSMA/CD、CSMA/CA、以太网帧、交换机自学习、VLAN、802.11</p>
+        <span class="ec-foot">
+          <span>12 卡 · 6 例题 · 12 习题 · 6 套卷 · 13 道真题补充 · 8 张王道卡</span>
+          <span class="ec-arrow">进工作台</span>
+        </span>
+      </a>
+      <a class="entry-card" href="第5章_网络互联_伴学工作台.html" aria-label="第 5 章 · 网络互联 - 伴学工作台">
+        <span class="ec-top">
+          <span class="ec-no ready">CH.05</span>
+          <span class="tag high">已上线</span>
+        </span>
+        <h3 class="ec-title">第 5 章 · 网络互联</h3>
+        <p class="ec-desc">IPv4 与子网/CIDR、转发与最长前缀匹配、ARP、ICMP、RIP/OSPF/BGP、IPv6</p>
+        <span class="ec-foot">
+          <span>12 卡 · 6 例题 · 12 习题 · 6 套卷 · 13 道真题补充 · 8 张王道卡</span>
+          <span class="ec-arrow">进工作台</span>
+        </span>
+      </a>
+      <a class="entry-card" href="第6章_网络中的拥塞控制_伴学工作台.html" aria-label="第 6 章 · 网络中的拥塞控制 - 伴学工作台">
+        <span class="ec-top">
+          <span class="ec-no ready">CH.06</span>
+          <span class="tag high">已上线</span>
+        </span>
+        <h3 class="ec-title">第 6 章 · 网络中的拥塞控制</h3>
+        <p class="ec-desc">拥塞成因与代价、慢开始、拥塞避免、快重传、快恢复、AIMD、吞吐量与公平性</p>
+        <span class="ec-foot">
+          <span>12 卡 · 6 例题 · 12 习题 · 6 套卷 · 13 道真题补充 · 8 张王道卡</span>
+          <span class="ec-arrow">进工作台</span>
+        </span>
+      </a>
+      <a class="entry-card" href="题库.html" aria-label="全书自测题库">
+        <span class="ec-top">
+          <span class="ec-no ready">Q.BANK</span>
+          <span class="tag ok">自动判分</span>
+        </span>
+        <h3 class="ec-title">全书自测题库</h3>
+        <p class="ec-desc">6 章 300 题：单选 162、判断 48、填空 42、简答/计算 48；可按章节、知识点与难度筛选，错题本地保存</p>
+        <span class="ec-foot">
+          <span>300 题（252 道客观题、48 道简答与计算）</span>
+          <span class="ec-arrow">去刷题</span>
+        </span>
+      </a>
+
+    </div>
+
+  </main>
+
+  <p class="foot">所有数据只保存在本机浏览器，不会上传到任何服务器<br>依据课程 PPT（优先）、2025 王道《计算机网络》、谢希仁《计算机网络》第 8 版与 408 真题整理</p>
+</div>
+<script>
+(function(){
+  'use strict';
+  var THEME_KEY = 'jw_home_theme_v1';
+
+  function setThemeBtn(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.getElementById('themeBtn').textContent = dark ? '日灯' : '夜灯';
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    try{ localStorage.setItem(THEME_KEY, JSON.stringify(dark ? 'light' : 'dark')); }catch(e){}
+    setThemeBtn();
+  });
+
+  setThemeBtn();
+})();
+</script>
+</body>
+</html>

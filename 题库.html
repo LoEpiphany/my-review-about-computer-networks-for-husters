@@ -1,0 +1,5708 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机网络 · 全书自测题库 | 300 题</title>
+<meta name="description" content="计算机网络全书自测题库：6 章 300 题，含 408 真题；选择/判断/填空自动判分，简答与计算附参考答案；错题本地保存。">
+<script>
+/* 首屏前恢复主题，避免闪白 */
+try{
+  var savedTheme = JSON.parse(localStorage.getItem('jw_qbank_theme_v1'));
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+}catch(e){}
+</script>
+<style>
+/* ===== 莫兰迪色彩变量 ===== */
+:root{
+  --bg: #F2F1EF;
+  --card: #FFFFFF;
+  --text: #5D5C61;
+  --muted: #8A898F;
+  --faint: #B9B7BC;
+  --high: #D8A7A7;
+  --cold: #C4C9C8;
+  --ext: #A8B5C4;
+  --accent: #B0A8B9;
+  --accent-deep: #948B9E;
+  --ok: #A9BFA8;
+  --line: rgba(93, 92, 97, 0.12);
+  --line-strong: rgba(93, 92, 97, 0.22);
+  --shadow: 0 8px 24px rgba(149, 157, 165, 0.10);
+  --shadow-hover: 0 14px 34px rgba(149, 157, 165, 0.16);
+  --radius: 20px;
+  --radius-s: 14px;
+  --pad: 24px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --glow-a: rgba(216, 167, 167, 0.26);
+  --glow-b: rgba(168, 181, 196, 0.24);
+  --glow-c: rgba(196, 201, 200, 0.22);
+  --tag-text: #4E4C51;
+  --soft: rgba(255,255,255,.38);
+  --soft-2: rgba(176,168,185,.10);
+}
+html[data-theme="dark"]{
+  --bg: #2B2D31;
+  --card: #3A3D42;
+  --text: #E3E3E3;
+  --muted: #B4B3B8;
+  --faint: #8D8B91;
+  --line: rgba(227, 227, 227, 0.12);
+  --line-strong: rgba(227, 227, 227, 0.22);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.32);
+  --glow-a: rgba(216, 167, 167, 0.12);
+  --glow-b: rgba(168, 181, 196, 0.12);
+  --glow-c: rgba(196, 201, 200, 0.10);
+  --tag-text: #3A3D42;
+  --soft: rgba(255,255,255,.04);
+  --soft-2: rgba(255,255,255,.05);
+}
+
+/* ===== 基础 ===== */
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: .01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding-bottom: 56px;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+body::before{
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 12% 10%, var(--glow-a) 0, transparent 42%),
+    radial-gradient(circle at 88% 16%, var(--glow-b) 0, transparent 40%),
+    radial-gradient(circle at 52% 96%, var(--glow-c) 0, transparent 46%),
+    radial-gradient(circle at 70% 62%, rgba(176, 168, 185, 0.10) 0, transparent 38%);
+  filter: blur(24px);
+}
+::selection{ background: rgba(176, 168, 185, .35); }
+
+.app{ width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 20px; }
+
+/* ===== 顶栏 ===== */
+.topbar{
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 22px; margin-bottom: 20px; padding: 4px 4px 0; flex-wrap: wrap;
+}
+.brand{ display: flex; align-items: center; gap: 16px; min-width: 0; }
+.chapter-seal{
+  flex: 0 0 auto; width: 56px; height: 56px; border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.28));
+  box-shadow: var(--shadow); display: grid; place-items: center;
+  position: relative; overflow: hidden;
+}
+html[data-theme="dark"] .chapter-seal{ background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+.chapter-seal::after{
+  content: ""; position: absolute; width: 32px; height: 32px;
+  border-radius: 50%; border: 1px solid var(--accent); opacity: .55;
+}
+.chapter-seal span{ position: relative; z-index: 1; font-size: 12.5px; letter-spacing: .1em; color: var(--accent-deep); font-weight: 700; }
+.title-wrap h1{ margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; font-weight: 700; letter-spacing: .02em; }
+.title-wrap p{ margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.top-actions{ display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+
+.chip{
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--soft);
+  color: var(--muted); font-size: 12px; white-space: nowrap;
+}
+.chip-dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(176,168,185,.16); }
+.chip b{ color: var(--text); font-weight: 600; }
+
+/* ===== 通用 ===== */
+.card{
+  background: var(--card); border: 1px solid rgba(255,255,255,.62);
+  border-radius: var(--radius); padding: var(--pad); box-shadow: var(--shadow);
+  transition: box-shadow .3s var(--ease), transform .3s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease);
+}
+html[data-theme="dark"] .card{ border-color: rgba(255,255,255,.06); }
+
+.section-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 28px 4px 12px; flex-wrap: wrap; }
+.section-head h2{ margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: .02em; font-weight: 700; }
+.section-head p{ margin: 0; color: var(--muted); font-size: 12.5px; text-align: right; }
+.section-head .head-text p{ text-align: left; }
+
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent);
+  color: #FFFFFF; padding: 10px 20px; font: inherit; font-size: 13.5px; font-weight: 600;
+  line-height: 1.4; cursor: pointer;
+  transition: transform .22s var(--ease), background-color .22s var(--ease), box-shadow .22s var(--ease), opacity .22s;
+  box-shadow: 0 4px 12px rgba(176,168,185,.22); text-align: center;
+}
+.btn:hover{ background: var(--accent-deep); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(176,168,185,.28); }
+.btn:active{ transform: translateY(0) scale(.985); }
+.btn:disabled{ cursor: default; opacity: .5; transform: none; box-shadow: none; }
+.btn-ghost{ background: transparent; color: var(--text); border-color: var(--line-strong); box-shadow: none; }
+.btn-ghost:hover{ background: var(--soft-2); border-color: var(--accent); color: var(--text); box-shadow: none; }
+.btn-soft{ background: var(--soft-2); color: var(--text); box-shadow: none; }
+.btn-soft:hover{ background: rgba(176,168,185,.24); box-shadow: none; }
+.btn-small{ padding: 7px 14px; font-size: 12.5px; }
+
+.mini-btn{
+  border: 1px solid var(--line); background: var(--soft); color: var(--muted);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 11.5px; cursor: pointer;
+  transition: .22s var(--ease); white-space: nowrap;
+}
+.mini-btn:hover{ border-color: var(--accent); color: var(--text); background: var(--soft-2); }
+.mini-btn.on{ background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.home-btn{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 15px; border-radius: 999px; text-decoration: none;
+  background: var(--accent-deep); border: 1px solid var(--accent-deep); color: #fff;
+  font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  white-space: nowrap; transition: .22s var(--ease);
+}
+.home-btn:hover{ filter: brightness(.94); box-shadow: 0 6px 16px rgba(176,168,185,.38); }
+.home-btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.tag{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 10px; border-radius: 999px; color: var(--tag-text);
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; line-height: 1.7; white-space: nowrap;
+}
+.tag.high{ background: var(--high); }
+.tag.cold{ background: var(--cold); }
+.tag.ext{ background: var(--ext); }
+.tag.soft{ background: rgba(176,168,185,.28); }
+.tag.ok{ background: var(--ok); }
+.tag.plain{ background: rgba(93,92,97,.08); }
+
+/* ===== 首页 ===== */
+.hero{ position: relative; overflow: hidden; padding: 28px 30px; }
+.hero::after{
+  content: ""; position: absolute; right: -60px; top: -80px; width: 240px; height: 240px;
+  border-radius: 50%; border: 1px solid rgba(176,168,185,.22);
+  box-shadow: 0 0 0 32px rgba(176,168,185,.05), 0 0 0 64px rgba(168,181,196,.04);
+  pointer-events: none;
+}
+.hero-kicker{ color: var(--accent-deep); font-size: 11px; letter-spacing: .24em; font-weight: 700; margin: 0 0 6px; }
+.hero h2{ margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.5; font-weight: 700; }
+.hero-copy{ max-width: 660px; margin: 10px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+.hero-stats{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hero-stat{
+  flex: 1 1 150px; min-width: 130px; padding: 12px 15px;
+  border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--soft);
+}
+.hero-stat b{ display: block; font-size: 19px; line-height: 1.45; font-weight: 700; }
+.hero-stat span{ color: var(--muted); font-size: 11.5px; }
+.hero-actions{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; position: relative; z-index: 1; }
+
+.chapter-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 16px; }
+.chapter-card{
+  position: relative; overflow: hidden; text-align: left; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.62); border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 88% 6%, rgba(216,167,167,.14), transparent 48%),
+    radial-gradient(circle at 6% 100%, rgba(168,181,196,.12), transparent 46%),
+    var(--card);
+  box-shadow: var(--shadow); padding: 22px; font: inherit; color: var(--text);
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+html[data-theme="dark"] .chapter-card{ border-color: rgba(255,255,255,.06); }
+.chapter-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: rgba(176,168,185,.5); }
+.chapter-card:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.chapter-card:disabled{ cursor: default; opacity: .62; }
+.chapter-card:disabled:hover{ transform: none; box-shadow: var(--shadow); border-color: rgba(255,255,255,.62); }
+.cc-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cc-no{ color: var(--faint); font-size: 12px; letter-spacing: .16em; font-weight: 600; }
+.cc-title{ font-size: 17.5px; font-weight: 700; line-height: 1.5; margin: 2px 0 0; }
+.cc-desc{ color: var(--muted); font-size: 12.5px; line-height: 1.8; margin: 0; }
+.cc-foot{ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--faint); font-size: 11.5px; }
+.bar{ height: 6px; border-radius: 99px; background: rgba(93,92,97,.09); overflow: hidden; flex: 1; }
+html[data-theme="dark"] .bar{ background: rgba(255,255,255,.08); }
+.bar i{ display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--high), var(--accent), var(--ext)); transition: width .6s var(--ease); }
+.soon-grid .chapter-card{ background: var(--card); padding: 18px 20px; }
+.soon-grid .cc-title{ font-size: 15px; }
+.soon-note{ color: var(--faint); font-size: 11.5px; }
+
+/* ===== 练习页 ===== */
+.view{ display: none; }
+.view.active{ display: block; animation: fade .35s var(--ease); }
+@keyframes fade{ from{ opacity: 0; transform: translateY(6px); } to{ opacity: 1; transform: none; } }
+
+.quizbar{
+  position: sticky; top: 12px; z-index: 20; display: flex; align-items: center; gap: 16px;
+  padding: 14px 18px; border-radius: var(--radius-s); backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  margin-bottom: 16px;
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)){
+  .quizbar{ background: var(--card); }
+}
+.quizbar-main{ min-width: 0; flex: 1; }
+.quizbar h2{ margin: 0; font-size: 16.5px; line-height: 1.5; font-weight: 700; }
+.quizbar p{ margin: 0; color: var(--muted); font-size: 11.5px; }
+.quizbar-stats{ display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.pill{ padding: 4px 11px; border-radius: 999px; background: var(--soft-2); color: var(--muted); font-size: 11.5px; white-space: nowrap; border: 1px solid var(--line); }
+.pill b{ color: var(--text); font-weight: 600; }
+
+.filter-row{ display: flex; gap: 8px; flex-wrap: wrap; margin: 0 2px 16px; }
+.filter-row .mini-btn{ padding: 7px 14px; font-size: 12px; }
+
+.qlist{ display: flex; flex-direction: column; gap: 16px; }
+.qcard{
+  background: var(--card); border: 1px solid rgba(255,255,255,.62); border-radius: var(--radius);
+  padding: 22px 24px; box-shadow: var(--shadow);
+  transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+html[data-theme="dark"] .qcard{ border-color: rgba(255,255,255,.06); }
+.qcard.done-ok{ border-color: rgba(169,191,168,.55); }
+.qcard.done-no{ border-color: rgba(216,167,167,.6); }
+.qhead{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.qno{ color: var(--faint); font-size: 12px; letter-spacing: .12em; font-weight: 700; }
+.kp{ color: var(--faint); font-size: 11.5px; margin-left: auto; }
+.stem{ font-size: 15.5px; line-height: 1.95; margin: 0 0 14px; font-weight: 600; }
+.stem .blank-mark{ display: inline-block; min-width: 46px; padding: 0 8px; margin: 0 2px; border-bottom: 1.5px solid var(--accent); color: var(--accent-deep); text-align: center; font-weight: 700; }
+
+.opts{ display: flex; flex-direction: column; gap: 9px; }
+.opt{
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+  border: 1px solid var(--line); border-radius: var(--radius-s); background: transparent;
+  padding: 11px 14px; font: inherit; font-size: 14px; line-height: 1.75; color: var(--text);
+  cursor: pointer; transition: .22s var(--ease);
+}
+.opt:hover{ border-color: var(--accent); background: var(--soft-2); }
+.opt:disabled{ cursor: default; }
+.opt .letter{
+  flex: 0 0 auto; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%;
+  border: 1px solid var(--line-strong); display: grid; place-items: center;
+  font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--soft);
+  transition: .22s var(--ease);
+}
+.opt.picked{ border-color: var(--accent); background: var(--soft-2); }
+.opt.picked .letter{ background: var(--accent); border-color: var(--accent); color: #fff; }
+.opt.correct{ border-color: var(--ok); background: rgba(169,191,168,.16); }
+.opt.correct .letter{ background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.wrong{ border-color: var(--high); background: rgba(216,167,167,.16); }
+.opt.wrong .letter{ background: var(--high); border-color: var(--high); color: #fff; }
+.opt.dim{ opacity: .62; }
+
+.judge-row{ display: flex; gap: 10px; flex-wrap: wrap; }
+.judge-btn{
+  flex: 1 1 120px; border: 1px solid var(--line); border-radius: var(--radius-s);
+  background: transparent; padding: 12px 16px; font: inherit; font-size: 14px;
+  color: var(--text); cursor: pointer; transition: .22s var(--ease);
+}
+.judge-btn:hover{ border-color: var(--accent); background: var(--soft-2); }
+.judge-btn.picked{ border-color: var(--accent); background: var(--soft-2); }
+.judge-btn.correct{ border-color: var(--ok); background: rgba(169,191,168,.16); }
+.judge-btn.wrong{ border-color: var(--high); background: rgba(216,167,167,.16); }
+.judge-btn:disabled{ cursor: default; }
+
+.fill-row{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.fill-item{ display: flex; align-items: center; gap: 8px; }
+.fill-item label{ color: var(--faint); font-size: 12px; }
+.fill-input{
+  width: 180px; max-width: 100%; border: 1px solid var(--line-strong); border-radius: 12px;
+  background: var(--soft); color: var(--text); font: inherit; font-size: 14px; padding: 9px 13px;
+  transition: .22s var(--ease); outline: none;
+}
+.fill-input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px rgba(176,168,185,.16); }
+.fill-input:disabled{ opacity: .8; cursor: default; }
+.fill-input.ok{ border-color: var(--ok); }
+.fill-input.no{ border-color: var(--high); }
+
+.qactions{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.qhint{ color: var(--faint); font-size: 11.5px; }
+
+.feedback{
+  margin-top: 14px; border-radius: var(--radius-s); padding: 13px 16px;
+  font-size: 13px; line-height: 1.9; display: none;
+  border: 1px solid var(--line); background: var(--soft-2);
+}
+.feedback.show{ display: block; animation: fade .3s var(--ease); }
+.feedback.ok{ background: rgba(169,191,168,.12); border-color: rgba(169,191,168,.45); }
+.feedback.no{ background: rgba(216,167,167,.10); border-color: rgba(216,167,167,.45); }
+.fb-title{ font-weight: 700; margin-right: 8px; }
+.fb-title.ok{ color: #6F8B6E; }
+html[data-theme="dark"] .fb-title.ok{ color: #A9BFA8; }
+.fb-title.no{ color: #B07F7F; }
+html[data-theme="dark"] .fb-title.no{ color: #D8A7A7; }
+.fb-line{ margin: 4px 0 0; color: var(--text); }
+.fb-line b{ font-weight: 700; }
+.fb-src{ color: var(--faint); font-size: 11.5px; }
+
+.refbox{ display: none; margin-top: 14px; border-top: 1px dashed var(--line-strong); padding-top: 14px; }
+.refbox.show{ display: block; animation: fade .3s var(--ease); }
+.refbox h4{ margin: 0 0 8px; font-size: 12px; letter-spacing: .14em; color: var(--accent-deep); font-weight: 700; }
+.refbox p{ margin: 0 0 8px; font-size: 13.5px; line-height: 1.95; }
+.refbox ul{ margin: 0 0 8px; padding-left: 20px; font-size: 13.5px; line-height: 1.95; }
+.refbox li{ margin: 2px 0; }
+.refbox .note{ color: var(--muted); font-size: 12.5px; }
+
+.quiz-end{ margin-top: 18px; text-align: center; padding: 26px; display: none; }
+.quiz-end.show{ display: block; }
+.quiz-end h3{ margin: 0 0 6px; font-size: 17px; }
+.quiz-end p{ margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+
+/* ===== 错题本 ===== */
+.empty{
+  text-align: center; padding: 46px 24px; color: var(--muted); font-size: 13.5px;
+  border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--soft-2);
+}
+.empty b{ display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; font-weight: 600; }
+
+/* ===== 页脚与提示 ===== */
+.foot{
+  margin-top: 34px; text-align: center; color: var(--faint); font-size: 11.5px; line-height: 1.9;
+}
+.toast{
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 14px);
+  background: rgba(93,92,97,.94); color: #fff; padding: 9px 18px; border-radius: 999px;
+  font-size: 12.5px; opacity: 0; pointer-events: none; transition: .3s var(--ease); z-index: 60;
+}
+.toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 720px){
+  .app{ width: calc(100% - 24px); padding-top: 18px; }
+  .card, .qcard{ padding: 18px; }
+  .hero{ padding: 22px; }
+  .quizbar{ position: static; flex-wrap: wrap; }
+  .quizbar-stats{ width: 100%; justify-content: flex-start; }
+  .kp{ margin-left: 0; width: 100%; }
+  .fill-input{ width: 150px; }
+  .section-head p{ text-align: left; }
+  .top-actions{ width: 100%; justify-content: flex-start; }
+}
+@media print{
+  .top-actions, .quizbar, .filter-row, .qactions, .hero-actions{ display: none; }
+  body{ background: #fff; }
+  .view{ display: block !important; }
+}
+.level-row{ margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="chapter-seal"><span>题库</span></div>
+      <div class="title-wrap">
+        <h1>计算机网络 · 全书自测题库</h1>
+        <p>6 章 · 300 题 · 基础 / 提高 / 挑战三级难度 · 含 408 真题</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="home-btn" href="总入口.html" title="回到项目总入口">← 返回首页</a>
+      <span class="chip"><i class="chip-dot"></i><span id="saveState">本地保存已开启</span></span>
+      <button class="mini-btn" id="bookBtn" type="button">错题本</button>
+      <button class="mini-btn" id="themeBtn" type="button">夜灯</button>
+      <button class="mini-btn" id="resetBtn" type="button">清空记录</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="viewHome">
+      <div class="card hero">
+        <p class="hero-kicker">SELF CHECK</p>
+        <h2>先看看自己走到哪儿了</h2>
+        <p class="hero-copy">题目依据课程 PPT（优先）、2025 王道《计算机网络》、谢希仁《计算机网络》第 8 版、历年回忆卷与 408 真题整理，6 章共 300 题。每题标了难度和知识点，答错自动进错题本，刷新不丢。</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="statDone">0 / 0</b><span>已作答的客观题</span></div>
+          <div class="hero-stat"><b id="statRate">—</b><span>客观题正确率</span></div>
+          <div class="hero-stat"><b id="statWrong">0</b><span>错题本里待复习</span></div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn" id="mixedBtn" type="button">混合练习 · 全部随机</button>
+          <button class="btn btn-ghost" id="wrongBtn" type="button">只练错题</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>按章节开始</h2>
+        <p>点开一章，题目会一次性铺开，随时可以停下来</p>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+
+      <div class="chapter-grid" id="examGrid" hidden></div>
+    </section>
+
+    <section class="view" id="viewQuiz">
+      <div class="card quizbar">
+        <button class="mini-btn" id="backBtn" type="button">换章节</button>
+        <div class="quizbar-main">
+          <h2 id="quizTitle">练习</h2>
+          <p id="quizSub"></p>
+        </div>
+        <div class="quizbar-stats">
+          <span class="pill" id="quizDone">已答 0 / 0</span>
+          <span class="pill" id="quizRate">正确率 —</span>
+        </div>
+      </div>
+      <div class="filter-row" id="filterRow"></div>
+        <div class="filter-row level-row" id="levelRow"></div>
+      <div class="qlist" id="qlist"></div>
+      <div class="card quiz-end" id="quizEnd">
+        <h3>这一轮走完了</h3>
+        <p id="quizEndText"></p>
+        <div class="hero-actions" style="justify-content:center;">
+          <button class="btn btn-soft" id="practiceWrongBtn" type="button">去错题本看看</button>
+          <button class="btn btn-ghost" id="backHomeBtn" type="button">回到首页</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="viewWrong">
+      <div class="section-head">
+        <div class="head-text">
+          <h2>错题本</h2>
+          <p>答对一次就会自动移出；也可以手动清掉</p>
+        </div>
+        <button class="mini-btn" id="wrongHomeBtn" type="button">回到题库首页</button>
+      </div>
+      <div class="qlist" id="wrongList"></div>
+    </section>
+  </main>
+
+  <p class="foot">题库 · 依据课程 PPT、2025 王道《计算机网络》、谢希仁《计算机网络》第 8 版与 408 真题整理<br>记录只保存在这台设备的浏览器里，换设备不会同步</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============================================================
+   章节配置
+   新增章节：在 CHAPTERS 里加一项（ready 改为 true），
+   再把题目追加到 QUESTIONS，页面会自动生成入口与统计。
+   ============================================================ */
+const CHAPTERS = [
+  {
+    id: 'ch1', no: '第 1 章', title: '计算机网络概述', pages: '谢希仁 1–41 页 · 课程 PPT 156 页',
+    desc: '定义与协议、三种交换、性能指标、分层与 OSI/TCP-IP',
+    ready: true
+  },
+  {
+    id: 'ch2', no: '第 2 章', title: '网络中的数据通信', pages: '谢希仁 42–70 页 · 课程 PPT 117 页',
+    desc: '信号与介质、编码调制、奈奎斯特/香农、信道复用、物理层设备与 rdt',
+    ready: true
+  },
+  {
+    id: 'ch3', no: '第 3 章', title: '网络服务及应用', pages: '谢希仁 211–333 页 · 课程 PPT 145 页',
+    desc: '端口与复用分用、UDP/TCP、HTTP/FTP/邮件/DNS/P2P',
+    ready: true
+  },
+  {
+    id: 'ch4', no: '第 4 章', title: '局域网', pages: '谢希仁 71–114 页 · 课程 PPT 146 页',
+    desc: '介质访问控制、CSMA/CD、CSMA/CA、以太网、交换机、VLAN、802.11',
+    ready: true
+  },
+  {
+    id: 'ch5', no: '第 5 章', title: '网络互联', pages: '谢希仁 115–210 页 · 课程 PPT 194 页',
+    desc: 'IPv4 与子网/CIDR、转发、ARP、ICMP、RIP/OSPF/BGP、IPv6',
+    ready: true
+  },
+  {
+    id: 'ch6', no: '第 6 章', title: '网络中的拥塞控制', pages: '谢希仁 211–259 页 · 课程 PPT 98 页',
+    desc: '拥塞成因、慢开始、拥塞避免、快重传、快恢复、AIMD、吞吐量与公平性',
+    ready: true
+  }
+];
+
+const EXAMS = [];
+
+/* ============================================================
+   题库数据
+   type: single 单选 / judge 判断 / fill 填空 / short 简答与计算
+   ============================================================ */
+const QUESTIONS = [
+  {
+    "id": "c1-01",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "计算机网络的定义",
+    "stem": "计算机网络的定义通常包含五个关键词，下列哪一组最完整？（ ）",
+    "options": [
+      "计算机、网线、路由器、服务器、用户",
+      "主机、终端、链路、协议、应用",
+      "自治、互连、协议、信息传递、资源共享",
+      "硬件、软件、数据、带宽、时延"
+    ],
+    "answer": 2,
+    "exp": "定义强调：若干自治的计算机通过通信链路和交换设备互连，遵守共同协议，以实现信息传递和资源共享。A、B 只是组成元素，D 是性能与资源名词，都没有覆盖“自治 + 协议 + 互连”这三个关键限定。",
+    "src": "课程 PPT 第 9 页"
+  },
+  {
+    "id": "c1-02",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "协议三要素",
+    "stem": "网络协议的三要素是（ ）。",
+    "options": [
+      "语法、语义、同步",
+      "结构、模型、交换",
+      "数据、控制、校验",
+      "编码、调制、复用"
+    ],
+    "answer": 0,
+    "exp": "协议三要素：语法规定数据与控制信息的结构与格式；语义规定要发出什么控制信息、完成什么动作、做出什么应答；同步（时序）规定事件实现的先后顺序。B、C、D 分别是体系结构、数据组成、物理层概念。",
+    "src": "课程 PPT 第 87 页"
+  },
+  {
+    "id": "c1-03",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "电路交换的特点",
+    "stem": "电路交换在数据传送阶段最本质的特点是（ ）。",
+    "options": [
+      "每个分组独立选择路径",
+      "通信双方始终独占一条端到端信道",
+      "结点先收完整报文再转发",
+      "链路由所有用户统计复用"
+    ],
+    "answer": 1,
+    "exp": "电路交换先建立物理通路，通信全程独占该信道，即使空闲也不释放。A、D 是分组交换的特点，C 是报文交换的特点。",
+    "src": "课程 PPT 第 21–22 页"
+  },
+  {
+    "id": "c1-04",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "分组交换的工作过程",
+    "stem": "分组交换中，结点交换机收到分组后的基本处理是（ ）。",
+    "options": [
+      "直接广播到所有端口",
+      "先建立电路再转发",
+      "等待整份报文到齐再转发",
+      "暂存、查转发表、再转发"
+    ],
+    "answer": 3,
+    "exp": "分组交换采用存储转发：结点先把分组暂存在缓冲区，查找转发表确定输出端口，再转发出去。A 是集线器/广播，B 是电路交换，C 是报文交换的“整存整转”。",
+    "src": "课程 PPT 第 34–36 页"
+  },
+  {
+    "id": "c1-05",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "三种交换方式的对比",
+    "stem": "与报文交换相比，分组交换的主要改进是（ ）。",
+    "options": [
+      "完全消除了排队时延",
+      "不需要任何首部开销",
+      "必须预先建立端到端连接",
+      "把长报文切成短分组，可流水线重叠传输"
+    ],
+    "answer": 3,
+    "exp": "分组交换把长报文切成短分组，结点可以“边收边转发”，多个分组像流水线一样重叠传输，从而缩短总时延。它并不能消除排队时延，反而有首部开销，也不需要预先建立连接。",
+    "src": "课程 PPT 第 28–36、41 页"
+  },
+  {
+    "id": "c1-06",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "计算机网络的分类",
+    "stem": "广域网、城域网、局域网、个域网的主要划分依据是（ ）。",
+    "options": [
+      "网络的作用范围",
+      "网络的拓扑结构",
+      "网络的通信方式",
+      "网络的传输介质"
+    ],
+    "answer": 0,
+    "exp": "按作用范围划分：PAN 几米、LAN 一栋楼/校园、MAN 一个城市、WAN 跨城市/国家。按拓扑则分为总线、星、树、环、网状等；通信方式和传输介质是另外的划分维度。",
+    "src": "课程 PPT 第 57 页"
+  },
+  {
+    "id": "c1-07",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "网络拓扑结构",
+    "stem": "计算机网络拓扑结构主要取决于（ ）。",
+    "options": [
+      "通信子网",
+      "资源子网",
+      "主机数量",
+      "应用层协议"
+    ],
+    "answer": 0,
+    "exp": "拓扑描述的是路由器、交换机、链路等通信设备的连接形状，属于通信子网；资源子网指主机、终端、软件与数据资源，不决定拓扑。",
+    "src": "课程 PPT 第 57 页；王道第 1 章习题 15"
+  },
+  {
+    "id": "c1-08",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "带宽与吞吐量",
+    "stem": "主机 A 的网卡速率 1 Gbps，链路速率 100 Mbps，主机 B 的网卡速率 10 Mbps。忽略其他因素，A 到 B 的理论最高吞吐量约为（ ）。",
+    "options": [
+      "1 Gbps",
+      "10 Mbps",
+      "100 Mbps",
+      "1110 Mbps"
+    ],
+    "answer": 1,
+    "exp": "端到端吞吐量取路径上最慢的一段：min(1 Gbps, 100 Mbps, 10 Mbps) = 10 Mbps。B 的网卡是瓶颈，A、C 都忽略了瓶颈，D 把速率相加，概念错误。",
+    "src": "课程 PPT 第 66–69 页；王道第 1 章习题 16"
+  },
+  {
+    "id": "c1-09",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "四种时延",
+    "stem": "分组在网络上传输的总时延通常不包括下列哪一项？（ ）",
+    "options": [
+      "处理时延",
+      "排队时延",
+      "传输时延",
+      "建立连接时延"
+    ],
+    "answer": 3,
+    "exp": "总时延 = 处理 + 排队 + 传输 + 传播。建立连接时延只出现在电路交换等需要先建连接的场景，不是分组传输时延的固定组成部分。",
+    "src": "课程 PPT 第 76 页"
+  },
+  {
+    "id": "c1-10",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "带宽对时延的影响",
+    "stem": "把链路带宽从 100 Mbps 提升到 1 Gbps，下列哪种时延会明显减小？（ ）",
+    "options": [
+      "传播时延",
+      "处理时延",
+      "排队时延",
+      "传输时延"
+    ],
+    "answer": 3,
+    "exp": "传输时延 = L/R，带宽 R 增大 10 倍，传输时延降为约 1/10。传播时延 = d/s 由距离和介质决定；处理时延由硬件决定；排队时延取决于流量强度，带宽增大可能缓解拥塞，但不是“必然明显减小”，更不是由带宽直接决定。",
+    "src": "课程 PPT 第 72–76 页；2020 级 A 卷真题同考点"
+  },
+  {
+    "id": "c1-11",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "时延带宽积",
+    "stem": "时延带宽积 R × d_prop 的物理意义是（ ）。",
+    "options": [
+      "链路能容纳的比特数",
+      "链路每秒能传输的分组数",
+      "一个比特在链路上的传播时间",
+      "链路的误码率"
+    ],
+    "answer": 0,
+    "exp": "带宽（bit/s）乘传播时延（s）得到比特数，表示链路这条“管道”中最多能同时容纳多少比特，即在途比特数。B 是速率概念，C 是传播时延本身，D 与误码率无关。",
+    "src": "课程 PPT 第 78 页"
+  },
+  {
+    "id": "c1-12",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "服务访问点",
+    "stem": "同一系统中相邻两层的实体进行交互的地方称为（ ）。",
+    "options": [
+      "对等体",
+      "服务访问点（SAP）",
+      "协议数据单元（PDU）",
+      "协议栈"
+    ],
+    "answer": 1,
+    "exp": "SAP 是同一系统相邻两层实体交互的地方；对等体是不同机器上同一层的实体；PDU 是对等层之间传送的数据单位；协议栈是一台机器上各层协议的集合。",
+    "src": "课程 PPT 第 90–92 页"
+  },
+  {
+    "id": "c1-13",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "OSI 七层的顺序",
+    "stem": "OSI 参考模型自下而上的第二层和第五层分别是（ ）。",
+    "options": [
+      "网络层、会话层",
+      "数据链路层、表示层",
+      "物理层、运输层",
+      "数据链路层、会话层"
+    ],
+    "answer": 3,
+    "exp": "OSI 自下而上：物理层(1)、数据链路层(2)、网络层(3)、运输层(4)、会话层(5)、表示层(6)、应用层(7)。第二层是数据链路层，第五层是会话层。",
+    "src": "课程 PPT 第 112–120 页"
+  },
+  {
+    "id": "c1-14",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "端到端服务的层次",
+    "stem": "【2009 统考真题】在 OSI 参考模型中，自下而上第一个提供端到端服务的层次是（ ）。",
+    "options": [
+      "数据链路层",
+      "传输层",
+      "会话层",
+      "应用层"
+    ],
+    "answer": 1,
+    "exp": "传输层通过端口提供应用进程之间的逻辑通信，是端到端的；数据链路层只负责相邻结点之间，网络层负责主机到主机。因此第一个端到端层次是传输层。",
+    "src": "2009 年 408 统考真题 · 王道第 1 章习题 29"
+  },
+  {
+    "id": "c1-15",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "网络体系结构的内容",
+    "stem": "【2010 统考真题】下列选项中，不属于网络体系结构所描述的内容是（ ）。",
+    "options": [
+      "网络的层次",
+      "每一层使用的协议",
+      "协议的内部实现细节",
+      "每一层必须完成的功能"
+    ],
+    "answer": 2,
+    "exp": "体系结构是抽象的，只描述层次划分、各层功能与协议，不规定协议的内部实现细节；具体实现由厂商完成。A、B、D 都属于体系结构描述的内容。",
+    "src": "2010 年 408 统考真题 · 王道第 1 章习题 30"
+  },
+  {
+    "id": "c1-16",
+    "ch": "ch1",
+    "type": "single",
+    "level": "挑战",
+    "kp": "存储转发时延计算",
+    "stem": "【2010 统考真题】所有链路速率 100 Mb/s，分组大小 1000 B（首部 20 B）。H1 向 H2 发送 980 000 B 的文件，路径经过 2 台分组交换机，忽略拆装时间和传播延迟，从 H1 开始发送到 H2 接收完毕至少需要（ ）。",
+    "options": [
+      "80 ms",
+      "80.08 ms",
+      "80.16 ms",
+      "80.24 ms"
+    ],
+    "answer": 2,
+    "exp": "每包数据 980 B，共 1000 包；加首部后共 1 MB = 8×10⁶ bit，H1 发送需 80 ms；最后一个分组还要经 2 台交换机各转发 0.08 ms，总时间 80 + 0.16 = 80.16 ms。",
+    "src": "2010 年 408 统考真题 · 王道第 1 章习题 19"
+  },
+  {
+    "id": "c1-17",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "TCP/IP 网络层的服务",
+    "stem": "【2011 统考真题】TCP/IP 参考模型的网络层提供的是（ ）。",
+    "options": [
+      "无连接不可靠的数据报服务",
+      "无连接可靠的数据报服务",
+      "有连接不可靠的虚电路服务",
+      "有连接可靠的虚电路服务"
+    ],
+    "answer": 0,
+    "exp": "IP 只提供尽最大努力交付的无连接数据报服务，不保证可靠、不保证按序；可靠性由传输层 TCP 负责。",
+    "src": "2011 年 408 统考真题 · 王道第 1 章习题 31"
+  },
+  {
+    "id": "c1-18",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "表示层的功能",
+    "stem": "【2013 统考真题】在 OSI 参考模型中，功能需由应用层的相邻层实现的是（ ）。",
+    "options": [
+      "对话管理",
+      "数据格式转换",
+      "路由选择",
+      "可靠数据传输"
+    ],
+    "answer": 1,
+    "exp": "应用层的相邻层是表示层，负责数据表示、格式转换、加密解密和压缩；对话管理是会话层，路由选择是网络层，可靠数据传输是运输层。",
+    "src": "2013 年 408 统考真题 · 王道第 1 章习题 32"
+  },
+  {
+    "id": "c1-19",
+    "ch": "ch1",
+    "type": "single",
+    "level": "挑战",
+    "kp": "报文交换与分组交换计算",
+    "stem": "【2013 统考真题】甲经一个路由器与乙互连，两段链路速率均为 10 Mb/s。甲分别采用报文交换和分组大小 10 kb 的分组交换，发送 8 Mb 报文。忽略传播延迟、首部开销和拆装时间，两种方式总时间分别为（ ）。",
+    "options": [
+      "800 ms，1600 ms",
+      "801 ms，1600 ms",
+      "1600 ms，800 ms",
+      "1600 ms，801 ms"
+    ],
+    "answer": 3,
+    "exp": "报文交换：两段各 0.8 s，共 1600 ms。分组交换：800 个分组，每段每组 1 ms，流水线总时间 = 2 + (800−1)×1 + 1 = 801 ms。",
+    "src": "2013 年 408 统考真题 · 王道第 1 章习题 20"
+  },
+  {
+    "id": "c1-20",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "会话层与传输层的关系",
+    "stem": "【2014 统考真题】在 OSI 参考模型中，直接为会话层提供服务的是（ ）。",
+    "options": [
+      "应用层",
+      "表示层",
+      "传输层",
+      "网络层"
+    ],
+    "answer": 2,
+    "exp": "会话层的下一层是传输层，传输层直接为会话层提供服务；表示层在会话层之上，不为其提供服务。",
+    "src": "2014 年 408 统考真题 · 王道第 1 章习题 33"
+  },
+  {
+    "id": "c1-21",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "设备与协议栈层次",
+    "stem": "【2016 统考真题】在 OSI 参考模型中，路由器、交换机（Switch）、集线器（Hub）实现的最高功能层分别是（ ）。",
+    "options": [
+      "3、2、1",
+      "2、2、2",
+      "2、2、1",
+      "3、2、2"
+    ],
+    "answer": 0,
+    "exp": "路由器最高到网络层（第 3 层）；以太网交换机最高到数据链路层（第 2 层）；集线器是多端口中继器，只在物理层（第 1 层）。",
+    "src": "2016 年 408 统考真题 · 王道第 1 章习题 34"
+  },
+  {
+    "id": "c1-22",
+    "ch": "ch1",
+    "type": "single",
+    "level": "挑战",
+    "kp": "封装效率",
+    "stem": "【2017 统考真题】OSI 参考模型中，应用层欲发送 400 B 数据（无拆分），除物理层和应用层外，其他各层封装 PDU 时均引入 20 B 额外开销。应用层的数据传输效率约为（ ）。",
+    "options": [
+      "80%",
+      "83%",
+      "87%",
+      "91%"
+    ],
+    "answer": 0,
+    "exp": "除物理层和应用层外还有 5 层，各加 20 B，共 100 B；总发送 500 B，效率 400/500 = 80%。",
+    "src": "2017 年 408 统考真题 · 王道第 1 章习题 35"
+  },
+  {
+    "id": "c1-23",
+    "ch": "ch1",
+    "type": "single",
+    "level": "基础",
+    "kp": "OSI 第 5 层的功能",
+    "stem": "【2019 统考真题】OSI 参考模型的第 5 层（自下而上）完成的主要功能是（ ）。",
+    "options": [
+      "差错控制",
+      "路由选择",
+      "会话管理",
+      "数据表示转换"
+    ],
+    "answer": 2,
+    "exp": "OSI 自下而上第 5 层是会话层，负责建立、管理和终止会话。差错控制在链路层/运输层，路由选择在网络层，数据表示转换在表示层。",
+    "src": "2019 年 408 统考真题 · 王道第 1 章习题 36"
+  },
+  {
+    "id": "c1-24",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "协议三要素的识别",
+    "stem": "【2020 统考真题】某协议规定发送方与接收方按“请求—确认—再确认”的顺序交互三次，这种对报文交互先后顺序的约定所体现的协议要素是（ ）。Ⅰ．语法　Ⅱ．语义　Ⅲ．时序（同步）",
+    "options": [
+      "仅Ⅰ",
+      "仅Ⅱ",
+      "仅Ⅲ",
+      "Ⅰ、Ⅱ和Ⅲ"
+    ],
+    "answer": 2,
+    "exp": "图中只给出报文交互的先后顺序，体现时序（同步）；没有给出报文格式（语法）或字段含义（语义）。",
+    "src": "2020 年 408 统考真题 · 王道第 1 章习题 37"
+  },
+  {
+    "id": "c1-25",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "TCP/IP 相邻层的功能",
+    "stem": "【2021 统考真题】在 TCP/IP 参考模型中，由传输层的相邻的下一层实现的主要功能是（ ）。",
+    "options": [
+      "对话管理",
+      "路由选择",
+      "端到端报文段传输",
+      "结点到结点流量控制"
+    ],
+    "answer": 1,
+    "exp": "传输层的下一层是网络层（网际层），主要功能是路由选择与分组转发；端到端报文段传输是传输层本身，对话管理属于应用层。",
+    "src": "2021 年 408 统考真题 · 王道第 1 章习题 38"
+  },
+  {
+    "id": "c1-26",
+    "ch": "ch1",
+    "type": "single",
+    "level": "提高",
+    "kp": "相邻结点的流量控制",
+    "stem": "【2022 统考真题】在 ISO/OSI 参考模型中，实现两个相邻结点间流量控制功能的是（ ）。",
+    "options": [
+      "物理层",
+      "数据链路层",
+      "网络层",
+      "传输层"
+    ],
+    "answer": 1,
+    "exp": "数据链路层负责相邻结点之间的流量控制；网络层是整个网络的流量控制，传输层是端到端的流量控制。",
+    "src": "2022 年 408 统考真题 · 王道第 1 章习题 39"
+  },
+  {
+    "id": "c1-27",
+    "ch": "ch1",
+    "type": "single",
+    "level": "挑战",
+    "kp": "TDM 电路交换计算",
+    "stem": "所有链路速率 1.536 Mbps，每条链路使用 24 个时隙的 TDM，建立端到端电路需 500 ms。传送 640 000 bit 的数据，从开始建立连接到发送完毕共需（ ）。",
+    "options": [
+      "10 s",
+      "10.25 s",
+      "10.5 s",
+      "11 s"
+    ],
+    "answer": 2,
+    "exp": "每用户速率 = 1.536 Mbps ÷ 24 = 64 kbps；传送时间 = 640 000 ÷ 64 000 = 10 s；加建立时间 0.5 s，共 10.5 s。",
+    "src": "课程 PPT 第 24 页 · 习题 1"
+  },
+  {
+    "id": "c1-28",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "基础",
+    "kp": "自治的含义",
+    "stem": "多台计算机只要用网线连起来、能互相传文件，就一定构成计算机网络，不要求每台计算机有独立的操作系统。（ ）",
+    "answer": false,
+    "exp": "错在“不要求自治”。计算机网络的成员必须是自治的计算机，具有独立的操作系统和功能；没有自治能力的只是终端。",
+    "src": "课程 PPT 第 9 页"
+  },
+  {
+    "id": "c1-29",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "基础",
+    "kp": "电路交换的独占性",
+    "stem": "电路交换在通信双方都不发送数据的间隙，仍然占用已建立的端到端信道，其他用户不能使用。（ ）",
+    "answer": true,
+    "exp": "正确。电路交换在数据交换的全部时间内始终占用固定传输信道，即使空闲也不释放，这是它利用率低的根源。",
+    "src": "课程 PPT 第 22 页"
+  },
+  {
+    "id": "c1-30",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "基础",
+    "kp": "分组交换的到达顺序",
+    "stem": "分组交换网络中，同一报文的所有分组一定沿相同路径传输，并保证按发送顺序到达接收方。（ ）",
+    "answer": false,
+    "exp": "错。每个分组可独立选择路径，可能走不同路线，也可能乱序或丢失；按序、可靠需要由运输层（如 TCP）来保证。",
+    "src": "课程 PPT 第 28、36 页"
+  },
+  {
+    "id": "c1-31",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "基础",
+    "kp": "带宽与吞吐量",
+    "stem": "链路的带宽就是该链路上实际测得的吞吐量，两者是同一个概念。（ ）",
+    "answer": false,
+    "exp": "错。带宽是链路理论上能传输的最大数据率，是物理属性；吞吐量是端到端实际达到的速率，受瓶颈、协议开销、并发等影响，通常小于带宽。",
+    "src": "课程 PPT 第 66–67 页"
+  },
+  {
+    "id": "c1-32",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "提高",
+    "kp": "传播时延的决定因素",
+    "stem": "链路的传播时延主要由链路带宽决定，带宽越大，传播时延越小。（ ）",
+    "answer": false,
+    "exp": "错。传播时延 = d/s，由链路长度和信号传播速度决定；带宽决定的是传输时延 L/R。升级带宽不能缩短信号在介质中的传播时间。",
+    "src": "课程 PPT 第 72–76 页"
+  },
+  {
+    "id": "c1-33",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "提高",
+    "kp": "时延带宽积的单位",
+    "stem": "时延带宽积的单位是比特，它表示链路这条“管道”最多能容纳的比特数。（ ）",
+    "answer": true,
+    "exp": "正确。传播时延(s) × 带宽(bit/s) = bit，物理意义是链路可容纳的在途比特数。",
+    "src": "课程 PPT 第 78 页"
+  },
+  {
+    "id": "c1-34",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "挑战",
+    "kp": "OSI 与 TCP/IP 的服务差异",
+    "stem": "OSI 模型中网络层同时支持面向连接和面向无连接的通信，而传输层只支持面向连接的通信；TCP/IP 模型则相反，网络层只支持无连接，传输层两种都支持。（ ）",
+    "answer": true,
+    "exp": "正确。这正是 PPT 第 118 页列出的两种模型的重要差异：OSI 网络层两种都支持、传输层只面向连接；TCP/IP 网络层只有无连接，传输层 TCP/UDP 两种都有。",
+    "src": "课程 PPT 第 118 页"
+  },
+  {
+    "id": "c1-35",
+    "ch": "ch1",
+    "type": "judge",
+    "level": "提高",
+    "kp": "两种模型的产生顺序",
+    "stem": "OSI 模型是先制定模型、后出现协议，TCP/IP 模型则是先有协议、后总结模型，这是 TCP/IP 更贴合实际的原因之一。（ ）",
+    "answer": true,
+    "exp": "正确。OSI 标准先于协议，周期长、实现复杂；TCP/IP 的协议先在互联网上大规模运行，再总结成模型，因而更务实、更容易推广。",
+    "src": "课程 PPT 第 118–119 页"
+  },
+  {
+    "id": "c1-36",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "基础",
+    "kp": "五层协议栈的顺序",
+    "stem": "因特网的五层协议栈从上到下依次是：应用层、运输层、【1】、数据链路层、物理层。",
+    "accept": [
+      [
+        "网络层",
+        "网际层",
+        "IP层"
+      ]
+    ],
+    "exp": "五层自下而上为物理层、数据链路层、网络层、运输层、应用层；从上往下第三层就是网络层（网际层）。",
+    "src": "课程 PPT 第 120 页"
+  },
+  {
+    "id": "c1-37",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "基础",
+    "kp": "协议三要素",
+    "stem": "网络协议的三要素是语法、语义和【1】。",
+    "accept": [
+      [
+        "同步",
+        "时序",
+        "同步（时序）",
+        "时序（同步）"
+      ]
+    ],
+    "exp": "三要素：语法（格式）、语义（含义与动作）、同步/时序（先后顺序）。",
+    "src": "课程 PPT 第 87 页"
+  },
+  {
+    "id": "c1-38",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "基础",
+    "kp": "总时延的组成",
+    "stem": "分组传输的总时延 = 处理时延 + 排队时延 + 传输时延 + 【1】。",
+    "accept": [
+      [
+        "传播时延",
+        "传播延迟"
+      ]
+    ],
+    "exp": "四种时延缺一不可：处理、排队、传输、传播。建立连接时延不是分组传输时延的固定组成。",
+    "src": "课程 PPT 第 76 页"
+  },
+  {
+    "id": "c1-39",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "提高",
+    "kp": "时延带宽积公式",
+    "stem": "时延带宽积 = 【1】 × 带宽，单位是比特。",
+    "accept": [
+      [
+        "传播时延",
+        "传播延迟",
+        "d_prop",
+        "dprop"
+      ]
+    ],
+    "exp": "时延带宽积 = 传播时延 × 带宽，表示链路可容纳的比特数；不要写成“传输时延 × 带宽”。",
+    "src": "课程 PPT 第 78 页"
+  },
+  {
+    "id": "c1-40",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "基础",
+    "kp": "电路交换的三个阶段",
+    "stem": "电路交换的工作过程分为连接建立、【1】和连接释放三个阶段。",
+    "accept": [
+      [
+        "数据传送",
+        "数据传输",
+        "传送数据"
+      ]
+    ],
+    "exp": "电路交换三阶段：建立连接 → 数据传送 → 释放连接。",
+    "src": "课程 PPT 第 21 页"
+  },
+  {
+    "id": "c1-41",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "提高",
+    "kp": "各层 PDU 的名称",
+    "stem": "运输层的数据单元称为【1】，网络层的数据单元称为【2】，数据链路层的数据单元称为帧。",
+    "accept": [
+      [
+        "报文段",
+        "segment",
+        "TCP报文段",
+        "报文段（segment）"
+      ],
+      [
+        "分组",
+        "数据报",
+        "packet",
+        "datagram",
+        "IP分组",
+        "IP数据报"
+      ]
+    ],
+    "exp": "应用层报文、运输层报文段、网络层分组/数据报、数据链路层帧、物理层比特。",
+    "src": "课程 PPT 第 120 页"
+  },
+  {
+    "id": "c1-42",
+    "ch": "ch1",
+    "type": "fill",
+    "level": "基础",
+    "kp": "传输时延公式",
+    "stem": "传输时延的计算公式是 L / 【1】，其中 L 为分组长度，单位为 bit。",
+    "accept": [
+      [
+        "R",
+        "r",
+        "带宽",
+        "链路带宽",
+        "传输速率"
+      ]
+    ],
+    "exp": "传输时延 = L/R，R 是链路带宽（bit/s）。注意与传播时延 d/s 区分。",
+    "src": "课程 PPT 第 72–76 页"
+  },
+  {
+    "id": "c1-43",
+    "ch": "ch1",
+    "type": "short",
+    "level": "基础",
+    "kp": "电路交换与分组交换的优缺点",
+    "stem": "简述电路交换和分组交换的主要优缺点，并说明各自适合的业务场景。",
+    "ref": "电路交换：先建立端到端物理通路，通信全程独占。优点：时延小且稳定、按序到达、实时性好；缺点：建立连接时间长、空闲也占资源、利用率低、不灵活。适合连续实时的话音/视频。分组交换：报文切片、存储转发、统计复用。优点：无需预先建连接、利用率高、可绕开故障路由、灵活；缺点：首部开销、排队时延、可能乱序或丢失。适合突发、间歇的数据业务。",
+    "exp": "答题提示：按“工作方式 → 优点 → 缺点 → 适用场景”四段写，最后用一句话点出“独占 vs 共享”。",
+    "src": "课程 PPT 第 21–41 页；第 1 章作业题 1"
+  },
+  {
+    "id": "c1-44",
+    "ch": "ch1",
+    "type": "short",
+    "level": "提高",
+    "kp": "分组交换的存储转发过程",
+    "stem": "以 H1 经结点交换机 A、C、E 向 H5 发送数据为例，说明分组交换“存储转发”的完整过程。",
+    "ref": "① H1 把长报文切成若干分组，每个分组加上包含地址、序号、校验等信息的首部；② H1 把分组发送给相邻的结点交换机 A；③ A 先把分组暂存在缓冲区，查找转发表找到输出端口，再转发给下一跳；④ 中间结点 C、E 重复“暂存—查表—转发”；⑤ 分组可能走不同路径，最终到达 H5；⑥ H5 根据首部信息去重、排序，把分组还原成原报文。",
+    "exp": "答题提示：抓住“切片加首部 → 逐结点暂存查表转发 → 目的端还原”三步，缺“查转发表”会丢分。",
+    "src": "课程 PPT 第 29–36 页"
+  },
+  {
+    "id": "c1-45",
+    "ch": "ch1",
+    "type": "short",
+    "level": "提高",
+    "kp": "带宽、吞吐量与利用率",
+    "stem": "说明带宽、吞吐量和信道利用率的区别与联系。为什么信道利用率不是越高越好？",
+    "ref": "带宽是链路理论上能传输的最大数据率，是物理属性；吞吐量是发送方与接收方之间实际达到的比特速率，受瓶颈链路、协议开销和并发影响，端到端吞吐量约为 min(Rs, Rc, R/10)。信道利用率 ≈ 平均吞吐量 / 信道带宽。利用率接近 1 时，排队时延会急剧增大，轻微突发就可能造成缓冲区溢出和丢包，所以实际网络要留有余量，不是越高越好。",
+    "exp": "答题提示：先分别定义，再写 min 瓶颈公式，最后用“排队时延随利用率上升”解释为什么不能跑满。",
+    "src": "课程 PPT 第 66–70 页"
+  },
+  {
+    "id": "c1-46",
+    "ch": "ch1",
+    "type": "short",
+    "level": "基础",
+    "kp": "四种时延及影响因素",
+    "stem": "写出分组传输的四种时延及其决定因素，并说明网络拥塞时哪一种时延会明显增大。",
+    "ref": "① 处理时延：结点检查首部、查表、决定转发，取决于硬件和协议处理；② 排队时延：分组在缓冲区等待转发，取决于流量强度 La/R 和缓冲区大小；③ 传输时延 = L/R，取决于分组长度和链路带宽；④ 传播时延 = d/s，取决于距离和介质传播速度。总时延为四者之和。拥塞时流量强度接近或超过 1，排队时延明显增大，甚至因缓冲区溢出而丢包。",
+    "exp": "答题提示：四项名称 + 公式/因素 + 拥塞对应排队时延，三点齐全即可。",
+    "src": "课程 PPT 第 71–77 页；2020 级 A 卷真题"
+  },
+  {
+    "id": "c1-47",
+    "ch": "ch1",
+    "type": "short",
+    "level": "挑战",
+    "kp": "OSI 与 TCP/IP 的异同",
+    "stem": "比较 OSI 参考模型与 TCP/IP 参考模型的相同点和不同点。",
+    "ref": "相同点：都以协议栈为基础，协议彼此独立；各层功能大体相似；传输层之上都是面向应用的用户。不同点：① OSI 七层，TCP/IP 四层（教学常拆成五层）；② OSI 明确区分服务、接口和协议，TCP/IP 区分不清晰；③ OSI 先有模型后有协议，TCP/IP 先有协议后有模型；④ OSI 网络层支持面向连接和无连接、传输层只支持面向连接；TCP/IP 网络层只支持无连接，传输层 TCP/UDP 两种都支持；⑤ OSI 通用但实现复杂，TCP/IP 务实、实现简单、已广泛部署。",
+    "exp": "答题提示：先写 3 条相同点，再按“层数、概念区分、产生顺序、服务范围、工程实现”写不同点，条数越多越稳。",
+    "src": "课程 PPT 第 117–119 页"
+  },
+  {
+    "id": "c1-48",
+    "ch": "ch1",
+    "type": "short",
+    "level": "提高",
+    "kp": "协议、服务与接口",
+    "stem": "说明协议、服务和接口三个概念的区别与联系。",
+    "ref": "协议是对等层之间如何进行通信的约定，包含语法、语义和同步；服务是下层向上层提供的功能，上层只能通过服务访问点使用下层服务，不能跨层调用；接口（SAP）是相邻两层交换信息的地方，定义了下层向上层提供的原语操作。联系：下层通过接口向上层提供服务，服务的实现依赖本层协议和对等层交互；协议是“水平”的，服务是“垂直”的。",
+    "exp": "答题提示：用“水平/垂直”一句话区分协议与服务，再点出 SAP 的位置。",
+    "src": "课程 PPT 第 87–92 页"
+  },
+  {
+    "id": "c1-49",
+    "ch": "ch1",
+    "type": "short",
+    "level": "挑战",
+    "kp": "时延、RTT 与时延带宽积计算",
+    "stem": "链路带宽 1 Gbps，传播时延 5 ms。发送 12.5 MB 的文件（1 MB = 2²⁰ B）。求：① 传输时延；② 总时延（忽略处理与排队）；③ RTT；④ 时延带宽积；⑤ 信道平均利用率；⑥ 若带宽升到 10 Gbps，传输时延和总时延变为多少？",
+    "ref": "① L = 12.5 × 2²⁰ × 8 = 104 857 600 bit，传输时延 = L/R ≈ 104.86 ms；② 总时延 = 104.86 + 5 = 109.86 ms；③ RTT = 2 × 5 = 10 ms；④ 时延带宽积 = 10⁹ × 0.005 = 5 000 000 bit = 5 Mb；⑤ 利用率 = 104.86 / 109.86 ≈ 95.45%；⑥ 带宽 10 Gbps 时传输时延 ≈ 10.49 ms，总时延 ≈ 15.49 ms。",
+    "exp": "易错点：12.5 MB 要乘 2²⁰ 再乘 8；RTT 是往返传播时延，不要加成 5 ms；时延带宽积单位是 bit。",
+    "src": "第 1 章课后作业题 2 · 据答案反推"
+  },
+  {
+    "id": "c1-50",
+    "ch": "ch1",
+    "type": "short",
+    "level": "挑战",
+    "kp": "带宽时延积与比特宽度",
+    "stem": "主机 A、B 相距 20 000 km，链路速率 2 Mbps，传播速率 2.5 × 10⁸ m/s。求：① 传播时延；② 带宽-时延积；③ 一个比特的宽度；④ 它比 100 m 的足球场长吗？",
+    "ref": "① 传播时延 = 2 × 10⁷ ÷ 2.5 × 10⁸ = 0.08 s = 80 ms；② 带宽-时延积 = 2 × 10⁶ × 0.08 = 160 000 bit；③ 比特宽度 = 链路长度 ÷ 带宽-时延积 = 2 × 10⁷ ÷ 160 000 = 125 m（或 s/R）；④ 125 m > 100 m，比足球场长。",
+    "exp": "易错点：km 要换成 m；比特宽度不是带宽的倒数，而是 s/R；带宽-时延积表示链路能容纳的比特数。",
+    "src": "2021 级 A 卷真题 · 第二题（回忆版）"
+  },
+  {
+    "id": "c2-01",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "信号基础",
+    "stem": "简单模拟信号 x(t)=Asin(2πft+φ) 的三个参数是（ ）。",
+    "options": [
+      "振幅、频率、相位",
+      "码元、波特率、比特率",
+      "信源、信道、信宿",
+      "幅度、波长、传播速度"
+    ],
+    "answer": 0,
+    "exp": "模拟信号由振幅 A、频率 f、相位 φ 三个参数描述；改变其中任一参数就可以承载信息。码元/波特率/比特率是数字通信的度量，不是模拟信号的描述参数。",
+    "src": "课程 PPT 第 6 页"
+  },
+  {
+    "id": "c2-02",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "比特率",
+    "stem": "关于比特间隙和比特率，下列说法正确的是（ ）。",
+    "options": [
+      "比特间隙是发送 1 比特所用的时间，比特率是每秒发送的比特数",
+      "比特间隙是每秒发送的比特数，比特率是发送 1 比特的时间",
+      "比特间隙与比特率成正比",
+      "比特间隙只与传播距离有关"
+    ],
+    "answer": 0,
+    "exp": "比特间隙是发送一个比特占用的时间；比特率是每秒钟发送的比特数。二者互为倒数：间隙越短，比特率越高。",
+    "src": "课程 PPT 第 6 页"
+  },
+  {
+    "id": "c2-03",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "传输介质",
+    "stem": "双绞线把两根绝缘铜导线交叉绞合，主要目的是（ ）。",
+    "options": [
+      "减小电磁干扰",
+      "提高传输速率",
+      "增大传输距离",
+      "增强抗拉强度"
+    ],
+    "answer": 0,
+    "exp": "绞合使两根导线感应的干扰电动势相互抵消，从而减小电磁干扰。传输速率还受线径、编码、长度等影响，绞合本身不是为了提高速率。",
+    "src": "课程 PPT 第 9 页；王道 p.43"
+  },
+  {
+    "id": "c2-04",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "光纤",
+    "stem": "关于单模光纤，下列说法正确的是（ ）。",
+    "options": [
+      "纤芯细、只允许一种模式传播、常用激光光源、适合远距离",
+      "纤芯粗、允许多种模式传播、常用 LED、适合短距离",
+      "不需要包层，靠空气全反射",
+      "只能传输模拟信号"
+    ],
+    "answer": 0,
+    "exp": "单模光纤纤芯很细，只允许一种模式传播，模间色散小，光源用激光器，适合长距离大容量；多模光纤纤芯粗、多模式、常用 LED、适合短距离。",
+    "src": "课程 PPT 第 12 页；王道 p.44"
+  },
+  {
+    "id": "c2-05",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "NRZ 编码",
+    "stem": "在 NRZ-I 编码中，比特 1 和比特 0 分别对应（ ）。",
+    "options": [
+      "电平翻转、电平不翻转",
+      "高电平、低电平",
+      "电平不翻转、电平翻转",
+      "正电平、零电平"
+    ],
+    "answer": 0,
+    "exp": "NRZ-I 是“遇 1 翻转”：比特开始时电平翻转代表 1，不翻转代表 0。NRZ-L 才是用高低电平直接表示 1/0。",
+    "src": "课程 PPT 第 22 页；王道 p.34"
+  },
+  {
+    "id": "c2-06",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "曼彻斯特编码",
+    "stem": "曼彻斯特编码中，比特 1 通常表示为（ ）。",
+    "options": [
+      "负电平到正电平的跳变",
+      "正电平到负电平的跳变",
+      "整个比特间隙保持高电平",
+      "整个比特间隙保持低电平"
+    ],
+    "answer": 0,
+    "exp": "按课程 PPT 约定：负到正跳变代表 1，正到负跳变代表 0。每位中间必跳变，跳变同时用于同步。",
+    "src": "课程 PPT 第 24 页"
+  },
+  {
+    "id": "c2-07",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "差分曼彻斯特",
+    "stem": "差分曼彻斯特编码中，比特 0 表示为（ ）。",
+    "options": [
+      "比特间隙开始处有跳变",
+      "比特间隙开始处无跳变",
+      "比特间隙中间不跳变",
+      "整个比特间隙为高电平"
+    ],
+    "answer": 0,
+    "exp": "差分曼彻斯特：中间跳变只用于同步；开始处有跳变代表 0，无跳变代表 1。不要与曼彻斯特的“中间跳变方向表比特”混淆。",
+    "src": "课程 PPT 第 24 页；王道 p.34"
+  },
+  {
+    "id": "c2-08",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "4B/5B",
+    "stem": "4B/5B 编码的编码效率是（ ）。",
+    "options": [
+      "50%",
+      "80%",
+      "100%",
+      "125%"
+    ],
+    "answer": 1,
+    "exp": "4B/5B 把每 4 bit 数据映射成 5 bit 码字，效率 = 4/5 = 80%。它保证足够的跳变用于同步，效率高于曼彻斯特的 50%。",
+    "src": "408 拓展 · 王道 p.35"
+  },
+  {
+    "id": "c2-09",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "调制",
+    "stem": "QAM（正交调幅）的本质是（ ）。",
+    "options": [
+      "ASK 与 PSK 结合",
+      "FSK 与 PSK 结合",
+      "只改变频率",
+      "只改变振幅"
+    ],
+    "answer": 0,
+    "exp": "QAM 把幅移键控 ASK 和相移键控 PSK 结合起来，用不同的幅度、相位组合表示多个比特；状态数越多，每码元携带的比特越多。",
+    "src": "课程 PPT 第 34 页"
+  },
+  {
+    "id": "c2-10",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "QAM 计算",
+    "stem": "某 16-QAM 系统的波特率为 2400 Baud，其比特率为（ ）。",
+    "options": [
+      "2400 b/s",
+      "4800 b/s",
+      "9600 b/s",
+      "19200 b/s"
+    ],
+    "answer": 2,
+    "exp": "16-QAM 每码元 log₂16 = 4 bit；比特率 = 2400×4 = 9600 b/s。",
+    "src": "课程 PPT 第 34 页；王道 p.35"
+  },
+  {
+    "id": "c2-11",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "奈氏准则",
+    "stem": "奈氏准则适用的前提是（ ）。",
+    "options": [
+      "无噪声、带宽受限的低通信道",
+      "有噪声、带宽无限的理想信道",
+      "只考虑信噪比，不考虑带宽",
+      "只适用于光纤"
+    ],
+    "answer": 0,
+    "exp": "奈氏准则针对理想无噪声、带宽受限的低通信道，给出码元速率上限 B=2W；它不考虑噪声，有噪声时还要用香农定理。",
+    "src": "课程 PPT 第 39 页；王道 p.33"
+  },
+  {
+    "id": "c2-12",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "奈氏计算",
+    "stem": "某低通信道带宽为 3 kHz，每个码元有 8 种状态，按奈氏准则最大比特率为（ ）。",
+    "options": [
+      "6 kb/s",
+      "9 kb/s",
+      "18 kb/s",
+      "24 kb/s"
+    ],
+    "answer": 2,
+    "exp": "S = 2W·log₂N = 2×3000×log₂8 = 6000×3 = 18 000 b/s = 18 kb/s。",
+    "src": "课程 PPT 第 39 页"
+  },
+  {
+    "id": "c2-13",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "香农计算",
+    "stem": "某信道带宽 3 kHz，信噪比 30 dB，按香农定理最大数据率约为（ ）。",
+    "options": [
+      "3 kb/s",
+      "10 kb/s",
+      "30 kb/s",
+      "100 kb/s"
+    ],
+    "answer": 2,
+    "exp": "30 dB → S/N=1000；C = 3000×log₂(1001) ≈ 3000×9.97 ≈ 29.9 kb/s，约 30 kb/s。",
+    "src": "课程 PPT 第 41 页；王道 p.33"
+  },
+  {
+    "id": "c2-14",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "信噪比",
+    "stem": "信噪比为 20 dB 时，S/N 等于（ ）。",
+    "options": [
+      "20",
+      "100",
+      "200",
+      "1000"
+    ],
+    "answer": 1,
+    "exp": "dB = 10·log₁₀(S/N)，20 = 10·log₁₀(S/N)，log₁₀(S/N)=2，所以 S/N=100。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c2-15",
+    "ch": "ch2",
+    "type": "single",
+    "level": "挑战",
+    "kp": "奈氏与香农综合",
+    "stem": "某信道带宽 4 kHz，采用 8 状态调制，信噪比 25 dB。实际最大数据率约为（ ）。",
+    "options": [
+      "12 kb/s",
+      "24 kb/s",
+      "33 kb/s",
+      "40 kb/s"
+    ],
+    "answer": 1,
+    "exp": "奈氏上限 = 2×4000×3 = 24 kb/s；25 dB → S/N≈316，香农上限 ≈ 4000×8.31 ≈ 33.2 kb/s；取较小值 24 kb/s。",
+    "src": "课程 PPT 第 39–42 页"
+  },
+  {
+    "id": "c2-16",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "基带与带通",
+    "stem": "关于基带信号，下列说法正确的是（ ）。",
+    "options": [
+      "基带信号不搬移频谱，直接传送原始信号",
+      "基带信号一定把频谱搬到高频",
+      "基带信号只能通过无线传输",
+      "基带信号就是调制后的信号"
+    ],
+    "answer": 0,
+    "exp": "基带信号保持原始频谱，不进行搬移；带通信号才把频谱搬到较高频段，便于无线或频分复用传输。",
+    "src": "课程 PPT 第 38 页"
+  },
+  {
+    "id": "c2-17",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "通信方式",
+    "stem": "对讲机同一时刻只能一方说话，这种通信方式是（ ）。",
+    "options": [
+      "单工",
+      "半双工",
+      "全双工",
+      "并行"
+    ],
+    "answer": 1,
+    "exp": "半双工允许双向通信，但同一时刻只能一个方向；对讲机是典型半双工。单工只能单向，全双工可同时双向。",
+    "src": "课程 PPT 第 43 页；王道 p.31"
+  },
+  {
+    "id": "c2-18",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "PCM",
+    "stem": "对最高频率为 4 kHz 的模拟信号进行 PCM 编码，采样频率至少应为（ ）。",
+    "options": [
+      "2 kHz",
+      "4 kHz",
+      "8 kHz",
+      "16 kHz"
+    ],
+    "answer": 2,
+    "exp": "采样定理要求采样频率不低于信号最高频率的 2 倍，即 2×4 kHz = 8 kHz。",
+    "src": "课程 PPT 第 36 页；王道 p.35"
+  },
+  {
+    "id": "c2-19",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "FDM",
+    "stem": "频分复用 FDM 的基本思想是（ ）。",
+    "options": [
+      "把信道频带划分为多个子频带，每路占用一个",
+      "把时间划分为多个时隙，每路占用一个",
+      "用不同波长传输",
+      "用正交码片区分用户"
+    ],
+    "answer": 0,
+    "exp": "FDM 按频率划分信道，各路信号占用不同子频带，可同时传输；TDM 才按时间片轮转。",
+    "src": "408 拓展 · 谢希仁 2.4.1；王道 p.38 习题 20"
+  },
+  {
+    "id": "c2-20",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "TDM",
+    "stem": "时分复用 TDM 中，每个用户（ ）。",
+    "options": [
+      "独占一个频带",
+      "周期性地占用一个固定时隙",
+      "使用一个正交码片",
+      "使用一个固定波长"
+    ],
+    "answer": 1,
+    "exp": "TDM 把时间划分为周期性的帧，每帧为每路分配一个固定时隙，各用户轮流使用整条链路。",
+    "src": "408 拓展 · 谢希仁 2.4.2"
+  },
+  {
+    "id": "c2-21",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "WDM",
+    "stem": "波分复用 WDM 主要应用于（ ）。",
+    "options": [
+      "双绞线",
+      "同轴电缆",
+      "光纤",
+      "无线电"
+    ],
+    "answer": 2,
+    "exp": "WDM 在一根光纤中同时传输多个不同波长的光信号，本质是光纤上的频分复用。",
+    "src": "408 拓展 · 谢希仁 2.4.3"
+  },
+  {
+    "id": "c2-22",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "CDMA",
+    "stem": "CDMA 能为不同站点分配码片序列，是因为各站码片之间（ ）。",
+    "options": [
+      "相互正交，内积为 0",
+      "频率相同",
+      "幅度相同",
+      "相位相同"
+    ],
+    "answer": 0,
+    "exp": "CDMA 给每站分配相互正交的码片序列，正交码片内积为 0；接收端用某站码片做内积，就能分离出该站信号。",
+    "src": "408 拓展 · 谢希仁 2.4.4"
+  },
+  {
+    "id": "c2-23",
+    "ch": "ch2",
+    "type": "single",
+    "level": "基础",
+    "kp": "中继器",
+    "stem": "中继器的主要作用是（ ）。",
+    "options": [
+      "放大并整形信号，扩展传输距离",
+      "根据 MAC 地址转发帧",
+      "隔离冲突域",
+      "进行路由选择"
+    ],
+    "answer": 0,
+    "exp": "中继器工作在物理层，对衰减、畸变的信号放大整形后再转发，从而扩展传输距离；它不看 MAC 地址，也不隔离冲突域。",
+    "src": "课程 PPT 第 45 页；王道 p.47"
+  },
+  {
+    "id": "c2-24",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "集线器",
+    "stem": "用一台集线器连接 8 台计算机，该网络有（ ）。",
+    "options": [
+      "8 个冲突域、8 个广播域",
+      "1 个冲突域、1 个广播域",
+      "8 个冲突域、1 个广播域",
+      "1 个冲突域、8 个广播域"
+    ],
+    "answer": 1,
+    "exp": "集线器是多端口中继器，所有端口在同一冲突域、同一广播域；只有交换机才能隔离冲突域。",
+    "src": "课程 PPT 第 46 页；王道 p.48"
+  },
+  {
+    "id": "c2-25",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "rdt2.0",
+    "stem": "rdt2.0 协议在（ ）情况下会失效。",
+    "options": [
+      "数据帧比特出错",
+      "ACK 或 NAK 在返回途中受损",
+      "接收方缓冲区满",
+      "发送方速率太快"
+    ],
+    "answer": 1,
+    "exp": "rdt2.0 假设 ACK/NAK 不会受损；一旦确认帧被破坏，发送方无法判断接收方状态，可能重复发送或漏发。rdt2.1 用序号解决该问题。",
+    "src": "课程 PPT 第 75–80 页"
+  },
+  {
+    "id": "c2-26",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "GBN",
+    "stem": "GBN 协议中，ACK(n) 的含义是（ ）。",
+    "options": [
+      "只确认第 n 帧",
+      "确认 n 及之前所有帧",
+      "确认 n 之后所有帧",
+      "请求重传第 n 帧"
+    ],
+    "answer": 1,
+    "exp": "GBN 使用累积确认：ACK(n) 表示接收方已按序收到 n 及之前的全部帧。它不单独确认某一帧。",
+    "src": "课程 PPT 第 101 页"
+  },
+  {
+    "id": "c2-27",
+    "ch": "ch2",
+    "type": "single",
+    "level": "提高",
+    "kp": "SR",
+    "stem": "与 GBN 相比，SR 协议的特点是（ ）。",
+    "options": [
+      "接收方丢弃所有失序帧",
+      "接收方缓存失序帧，发送方只重传丢失帧",
+      "只使用一个定时器",
+      "使用累积确认"
+    ],
+    "answer": 1,
+    "exp": "SR 接收方缓存失序帧并逐帧确认；发送方为每个未确认帧各设一个定时器，超时只重传那一帧。GBN 才是丢弃失序帧、累积确认、一个定时器。",
+    "src": "课程 PPT 第 102–107 页"
+  },
+  {
+    "id": "c2-28",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "基础",
+    "kp": "信号基础",
+    "stem": "模拟信号的取值是离散的，数字信号的取值是连续变化的。",
+    "answer": false,
+    "exp": "说反了：模拟信号随时间连续变化，数字信号离散、值瞬时跳变。",
+    "src": "课程 PPT 第 6 页"
+  },
+  {
+    "id": "c2-29",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "基础",
+    "kp": "波特率",
+    "stem": "在任何情况下，波特率在数值上都等于比特率。",
+    "answer": false,
+    "exp": "只有二进制且每码元 1 bit 时两者数值才相等；多进制调制时比特率 = 波特率 × log₂N，例如 16-QAM 比特率是波特率的 4 倍。",
+    "src": "课程 PPT 第 39–40 页"
+  },
+  {
+    "id": "c2-30",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "基础",
+    "kp": "奈氏准则",
+    "stem": "奈氏准则描述的是无噪声、带宽受限信道的码元速率上限。",
+    "answer": true,
+    "exp": "奈氏准则：B=2W，S=2W·log₂N，前提是理想无噪声低通信道。",
+    "src": "课程 PPT 第 39 页"
+  },
+  {
+    "id": "c2-31",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "提高",
+    "kp": "香农定理",
+    "stem": "根据香农定理，只要不断增大信道带宽，信道容量就可以无限增大。",
+    "answer": false,
+    "exp": "C=W·log₂(1+S/N)，带宽增大时容量按对数增长；实际还受信噪比、噪声功率谱密度等限制，不会无限增大。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c2-32",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "基础",
+    "kp": "光纤",
+    "stem": "光纤传输光信号，因此不受电磁干扰和噪声影响。",
+    "answer": true,
+    "exp": "光纤利用光脉冲传输，外界电磁干扰不会耦合进光纤，抗电磁干扰能力很强。",
+    "src": "课程 PPT 第 12 页；王道 p.36"
+  },
+  {
+    "id": "c2-33",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "提高",
+    "kp": "集线器",
+    "stem": "集线器可以隔离冲突域。",
+    "answer": false,
+    "exp": "集线器是多端口中继器，所有端口在同一冲突域；能隔离冲突域的是交换机（网桥）。",
+    "src": "课程 PPT 第 46 页；王道 p.48"
+  },
+  {
+    "id": "c2-34",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "提高",
+    "kp": "GBN",
+    "stem": "GBN 的接收窗口大小为 1，接收方不缓存失序帧。",
+    "answer": true,
+    "exp": "GBN 接收方只按序接收，遇到失序帧就丢弃，并重复发送按序到达的最高序号的 ACK；因此接收窗口为 1。",
+    "src": "课程 PPT 第 99–101 页"
+  },
+  {
+    "id": "c2-35",
+    "ch": "ch2",
+    "type": "judge",
+    "level": "挑战",
+    "kp": "SR 窗口",
+    "stem": "序号位数为 k 时，SR 的发送窗口最大为 2ᵏ⁻¹。",
+    "answer": true,
+    "exp": "SR 发送窗口 + 接收窗口 ≤ 2ᵏ，通常取发送窗口 = 接收窗口，故最大为 2ᵏ⁻¹；GBN 接收窗口为 1，发送窗口最大 2ᵏ−1。",
+    "src": "课程 PPT 第 110 页"
+  },
+  {
+    "id": "c2-36",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "基础",
+    "kp": "奈氏准则",
+    "stem": "奈氏准则：无噪声低通信道的码元速率上限 B = ______，若每个码元有 N 种状态，则比特率上限 S = ______。",
+    "accept": [
+      [
+        "2W",
+        "2×W",
+        "2*W"
+      ],
+      [
+        "2Wlog2N",
+        "2W·log2N",
+        "2W*log2N",
+        "2W×log2N"
+      ]
+    ],
+    "exp": "B=2W（Baud），S=B·log₂N=2W·log₂N。",
+    "src": "课程 PPT 第 39 页"
+  },
+  {
+    "id": "c2-37",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "基础",
+    "kp": "香农定理",
+    "stem": "香农定理：有噪声信道的最大信息传输速率 C = ______。",
+    "accept": [
+      [
+        "Wlog2(1+S/N)",
+        "W·log2(1+S/N)",
+        "W*log2(1+S/N)",
+        "W×log2(1+S/N)"
+      ]
+    ],
+    "exp": "C=W·log₂(1+S/N)，W 为带宽，S/N 为信号与噪声平均功率之比。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c2-38",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "基础",
+    "kp": "信噪比",
+    "stem": "信噪比为 30 dB 时，S/N = ______。",
+    "accept": [
+      [
+        "1000",
+        "10^3",
+        "10的3次方"
+      ]
+    ],
+    "exp": "30=10·log₁₀(S/N)，log₁₀(S/N)=3，S/N=1000。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c2-39",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "提高",
+    "kp": "曼彻斯特编码",
+    "stem": "曼彻斯特编码的编码效率为 ______。",
+    "accept": [
+      [
+        "50%",
+        "50％",
+        "1/2",
+        "二分之一"
+      ]
+    ],
+    "exp": "每位中间必跳变，波特率是比特率的 2 倍，所以编码效率为 50%。",
+    "src": "课程 PPT 第 24 页"
+  },
+  {
+    "id": "c2-40",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "提高",
+    "kp": "4B/5B",
+    "stem": "4B/5B 编码把每 ______ bit 数据映射为 ______ bit 码字，编码效率为 ______。",
+    "accept": [
+      [
+        "4",
+        "四"
+      ],
+      [
+        "5",
+        "五"
+      ],
+      [
+        "80%",
+        "80％",
+        "4/5",
+        "五分之四"
+      ]
+    ],
+    "exp": "4B/5B 每 4 bit 映射成 5 bit，效率 4/5=80%，用冗余码字保证足够跳变用于同步。",
+    "src": "408 拓展 · 王道 p.35"
+  },
+  {
+    "id": "c2-41",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "提高",
+    "kp": "停等协议",
+    "stem": "停等协议的信道利用率 U = ______（用帧发送时延 T_t 和单向传播时延 T_p 表示）。",
+    "accept": [
+      [
+        "Tt/(Tt+2Tp)",
+        "T_t/(T_t+2T_p)",
+        "Tt/(Tt+2*Tp)"
+      ]
+    ],
+    "exp": "一个周期为“发一帧 + 往返传播”=T_t+2T_p，有用发送时间为 T_t，故 U=T_t/(T_t+2T_p)。",
+    "src": "课程 PPT 第 92 页"
+  },
+  {
+    "id": "c2-42",
+    "ch": "ch2",
+    "type": "fill",
+    "level": "挑战",
+    "kp": "滑动窗口",
+    "stem": "序号位数为 k 时，GBN 的发送窗口最大为 ______，SR 的发送窗口最大为 ______。",
+    "accept": [
+      [
+        "2^k-1",
+        "2的k次方减1",
+        "2ᵏ−1"
+      ],
+      [
+        "2^(k-1)",
+        "2的k-1次方",
+        "2ᵏ⁻¹"
+      ]
+    ],
+    "exp": "GBN 接收窗口为 1，发送窗口最大 2ᵏ−1；SR 发送窗口与接收窗口通常相等，最大 2ᵏ⁻¹，且两者之和不超过 2ᵏ。",
+    "src": "课程 PPT 第 110 页"
+  },
+  {
+    "id": "c2-43",
+    "ch": "ch2",
+    "type": "short",
+    "level": "基础",
+    "kp": "信号与速率",
+    "stem": "说明模拟信号与数字信号的区别，并比较比特率与波特率。",
+    "ref": "模拟信号随时间连续变化，可用振幅、频率、相位描述；数字信号离散，值瞬时跳变。比特率是每秒传输的比特数，波特率是每秒传输的码元数；比特率=波特率×log₂N，只有二进制时两者数值相等。",
+    "exp": "先分清“连续/离散”，再写两个速率的定义与关系；举 16-QAM 例子说明比特率是波特率的 4 倍。",
+    "src": "课程 PPT 第 6、39–40 页"
+  },
+  {
+    "id": "c2-44",
+    "ch": "ch2",
+    "type": "short",
+    "level": "基础",
+    "kp": "传输介质",
+    "stem": "比较双绞线、同轴电缆、光纤和无线电四种传输介质的特点与适用场景。",
+    "ref": "双绞线成本低、安装方便、抗干扰一般，适合短距离以太网；同轴电缆抗干扰较好，曾用于早期以太网和有线电视；光纤带宽高、抗电磁干扰、衰减小，单模远距离、多模短距离；无线电无需布线、支持移动，但易受干扰、需共享频谱。",
+    "exp": "按成本、带宽、抗干扰、距离、移动性五个维度比较，最后给出场景选型。",
+    "src": "课程 PPT 第 7–14 页；王道 p.43–45"
+  },
+  {
+    "id": "c2-45",
+    "ch": "ch2",
+    "type": "short",
+    "level": "提高",
+    "kp": "奈氏与香农",
+    "stem": "写出奈氏准则和香农定理的公式，说明二者的适用条件与区别，并说明实际速率如何确定。",
+    "ref": "奈氏：B=2W，S=2W·log₂N，适用于理想无噪声、带宽受限的低通信道，只看带宽和码元状态数；香农：C=W·log₂(1+S/N)，适用于有噪声信道，看带宽和信噪比。两者都是上限，实际最大速率取二者较小值。",
+    "exp": "先写公式和符号，再对比“是否考虑噪声”，最后强调取小；可补 30 dB→1000 的换算。",
+    "src": "课程 PPT 第 39–42 页；王道 p.33"
+  },
+  {
+    "id": "c2-46",
+    "ch": "ch2",
+    "type": "short",
+    "level": "提高",
+    "kp": "数字编码",
+    "stem": "说明 NRZ-L、NRZ-I、曼彻斯特、差分曼彻斯特四种编码的规则，并指出哪种编码自带同步信息。",
+    "ref": "NRZ-L 用电平表示比特；NRZ-I 遇 1 翻转、遇 0 保持；曼彻斯特每位中间必跳变，负到正为 1、正到负为 0；差分曼彻斯特中间跳变只同步，开始处有跳变为 0、无跳变为 1。曼彻斯特和差分曼彻斯特都自带同步信息，效率均为 50%；NRZ 连续相同比特时缺少跳变，同步差。",
+    "exp": "逐条写规则，再点出“中间跳变”与“开始跳变”的区别；最后比较同步性与效率。",
+    "src": "课程 PPT 第 22–25 页；王道 p.34"
+  },
+  {
+    "id": "c2-47",
+    "ch": "ch2",
+    "type": "short",
+    "level": "基础",
+    "kp": "调制",
+    "stem": "说明 ASK、FSK、PSK、QAM 四种调制方式分别改变载波的什么参数，并指出 QAM 的优点。",
+    "ref": "ASK 改变振幅，FSK 改变频率，PSK 改变相位，QAM 同时改变振幅和相位。QAM 把 ASK 与 PSK 结合，在同样带宽下可用更多状态，每个码元携带更多比特，从而提高比特率；代价是状态越密，抗噪声能力越差。",
+    "exp": "用“改哪个参数”一句话区分四种调制；QAM 的优点写“幅度相位联合、每码元多比特”。",
+    "src": "课程 PPT 第 27–35 页"
+  },
+  {
+    "id": "c2-48",
+    "ch": "ch2",
+    "type": "short",
+    "level": "提高",
+    "kp": "信道复用",
+    "stem": "比较 FDM、TDM、WDM、CDM 四种信道复用技术的基本原理和典型应用。",
+    "ref": "FDM 按频率划分，各路占用不同子频带，典型是广播、有线电视；TDM 按时间划分，各路周期占用固定时隙，典型是数字电话；WDM 在一根光纤中按波长划分，典型是光纤骨干网；CDM/CDMA 给各站分配正交码片，靠内积分离，典型是无线移动通信。",
+    "exp": "先写“按什么维度划分”，再各举一个应用；CDM 要提到“正交码片、内积为 0”。",
+    "src": "408 拓展 · 谢希仁 2.4；王道 p.38 习题 20"
+  },
+  {
+    "id": "c2-49",
+    "ch": "ch2",
+    "type": "short",
+    "level": "提高",
+    "kp": "可靠传输",
+    "stem": "可靠传输有哪些基本需求？rdt1.0、rdt2.0、rdt2.1、rdt2.2、rdt3.0 分别解决了什么问题？",
+    "ref": "需求：无丢失、无错误、按序到达、无重复、高效。rdt1.0 假设信道完全可靠；rdt2.0 假设分组可能受损但不丢失，引入校验、ACK/NAK；rdt2.1 用 0/1 序号处理 ACK/NAK 受损和重复；rdt2.2 取消 NAK，改用带序号的 ACK；rdt3.0 假设既可能比特出错也可能丢包，引入定时器和超时重传。",
+    "exp": "按“假设—新增机制—仍存在的问题”三步答，最后点出 rdt3.0 的四件套：校验、序号、确认、定时器。",
+    "src": "课程 PPT 第 64–90 页"
+  },
+  {
+    "id": "c2-50",
+    "ch": "ch2",
+    "type": "short",
+    "level": "挑战",
+    "kp": "GBN 与 SR",
+    "stem": "比较 GBN 与 SR 的确认方式、定时器、失序帧处理和窗口上限，并说明各自适用场景。",
+    "ref": "GBN：累积确认，所有已发送未确认帧共用一个定时器，接收方丢弃失序帧并重复发送最高按序 ACK，超时重传 n 及其后所有帧；发送窗口最大 2ᵏ−1，接收窗口为 1。SR：逐帧确认，每个未确认帧各有一个定时器，接收方缓存失序帧，超时只重传该帧；发送窗口最大 2ᵏ⁻¹。GBN 实现简单、适合误码率低的链路；SR 重传少、适合误码率高或带宽贵的链路，但缓存和定时器开销大。",
+    "exp": "用对照表的方式答四项差异，最后按“误码率/开销”选型；注意 GBN 是 2ᵏ−1，SR 是 2ᵏ⁻¹。",
+    "src": "课程 PPT 第 97–110 页"
+  },
+  {
+    "id": "c3-01",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "C/S 与 P2P 体系架构",
+    "stem": "关于客户机/服务器（C/S）体系架构，下列说法正确的是（ ）。",
+    "options": [
+      "客户机之间可以直接通信，不需要经过服务器",
+      "服务器通常被动等待，客户机主动发起连接请求",
+      "C/S 架构不需要任何中心服务器",
+      "P2P 是 C/S 的一种特例"
+    ],
+    "answer": 1,
+    "exp": "C/S 中服务器常驻、被动等待，客户机主动连接服务器；客户机之间不能直接通信。P2P 才是结点对等、无固定服务器。",
+    "src": "课程 PPT 第 11–12 页"
+  },
+  {
+    "id": "c3-02",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "端口的作用与长度",
+    "stem": "运输层端口号的作用是（ ），端口号长度为（ ）。",
+    "options": [
+      "标识主机；32 bit",
+      "标识主机中的进程；16 bit",
+      "标识网络；8 bit",
+      "标识路由器接口；16 bit"
+    ],
+    "answer": 1,
+    "exp": "端口用于标识主机中的应用进程（或线程），长度为 16 bit。IP 地址才用于标识主机。",
+    "src": "课程 PPT 第 25 页"
+  },
+  {
+    "id": "c3-03",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "套接字与四元组",
+    "stem": "TCP 连接由四元组唯一标识，下列哪一项不属于该四元组？（ ）",
+    "options": [
+      "源 IP 地址",
+      "源端口号",
+      "目的 MAC 地址",
+      "目的端口号"
+    ],
+    "answer": 2,
+    "exp": "TCP 四元组是（源 IP，源端口，目的 IP，目的端口）。MAC 地址属于链路层，不参与 TCP 连接标识。",
+    "src": "课程 PPT 第 28 页"
+  },
+  {
+    "id": "c3-04",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "UDP 首部",
+    "stem": "UDP 报文段的首部长度是（ ）。",
+    "options": [
+      "8 B",
+      "20 B",
+      "40 B",
+      "可变，最小 20 B"
+    ],
+    "answer": 0,
+    "exp": "UDP 首部固定 8 B：源端口、目的端口、长度、检验和各 2 B。TCP 固定首部才是 20 B。",
+    "src": "课程 PPT 第 32 页"
+  },
+  {
+    "id": "c3-05",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "UDP 的特点",
+    "stem": "下列哪一项不是 UDP 的特点？（ ）",
+    "options": [
+      "无连接",
+      "尽最大努力交付",
+      "首部开销小",
+      "提供拥塞控制"
+    ],
+    "answer": 3,
+    "exp": "UDP 不提供拥塞控制、流量控制和可靠性保证；它只做复用/分用和差错检测。",
+    "src": "课程 PPT 第 35、37 页"
+  },
+  {
+    "id": "c3-06",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "TCP 首部",
+    "stem": "TCP 报文段的固定首部长度是（ ）。",
+    "options": [
+      "8 B",
+      "16 B",
+      "20 B",
+      "40 B"
+    ],
+    "answer": 2,
+    "exp": "TCP 固定首部 20 B，加上可选项最多 60 B；首部长度字段以 4 B 为单位，最小值为 5。",
+    "src": "课程 PPT 第 40 页"
+  },
+  {
+    "id": "c3-07",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "TCP 序号",
+    "stem": "TCP 报文段的序号字段表示（ ）。",
+    "options": [
+      "本报文段的编号",
+      "本报文段数据第一个字节在字节流中的编号",
+      "接收方期望收到的下一个字节",
+      "本报文段中最后一个字节的编号"
+    ],
+    "answer": 1,
+    "exp": "TCP 对字节流编号，序号是本报文段数据第一个字节的编号；确认号才是期望收到的下一个字节。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c3-08",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "TCP 确认号计算",
+    "stem": "主机甲向乙发送一个 TCP 报文段，序号为 500，携带 200 B 数据。乙正确收到后，回复的确认号是（ ）。",
+    "options": [
+      "500",
+      "699",
+      "700",
+      "701"
+    ],
+    "answer": 2,
+    "exp": "数据范围 500–699，乙期待的下一个字节是 700，所以 ACK=700。确认号不是最后一个字节 699。",
+    "src": "课程 PPT 第 41–42 页"
+  },
+  {
+    "id": "c3-09",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "TCP 流量控制",
+    "stem": "接收方通告窗口为 4000 B，发送方已发送但未确认的数据为 1500 B。忽略拥塞窗口，发送方还能发送多少字节？（ ）",
+    "options": [
+      "1500 B",
+      "2500 B",
+      "4000 B",
+      "5500 B"
+    ],
+    "answer": 1,
+    "exp": "可发送 = 接收窗口 − 在途未确认 = 4000−1500=2500 B。不能直接把 4000 B 全部再发一遍。",
+    "src": "课程 PPT 第 44 页"
+  },
+  {
+    "id": "c3-10",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "零窗口",
+    "stem": "接收方通告窗口为 0 时，发送方应采取的措施是（ ）。",
+    "options": [
+      "立即关闭连接",
+      "停止发送数据并等待接收方主动通知",
+      "周期性发送 1 字节探测报文",
+      "把发送窗口设为 0 并删除连接"
+    ],
+    "answer": 2,
+    "exp": "零窗口时发送方启动持续计时器，周期性发送只有 1 B 的探测报文，防止双方互相等待造成死锁。",
+    "src": "课程 PPT 第 45 页"
+  },
+  {
+    "id": "c3-11",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "三次握手",
+    "stem": "TCP 三次握手中，第二次握手的报文段标志位是（ ）。",
+    "options": [
+      "SYN=1，ACK=0",
+      "SYN=1，ACK=1",
+      "SYN=0，ACK=1",
+      "FIN=1，ACK=1"
+    ],
+    "answer": 1,
+    "exp": "第二次握手服务器同时置 SYN=1 和 ACK=1，既确认客户的 SYN，又发送自己的 SYN。",
+    "src": "课程 PPT 第 46 页"
+  },
+  {
+    "id": "c3-12",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "第三次握手的序号",
+    "stem": "甲主动与乙建立 TCP 连接，甲初始序号 1000，乙初始序号 2000。第三次握手中甲的 seq 和 ack 分别是（ ）。",
+    "options": [
+      "1000、2000",
+      "1001、2001",
+      "2001、1001",
+      "1001、2000"
+    ],
+    "answer": 1,
+    "exp": "第三次握手：seq=甲的初始序号+1=1001，ack=乙的初始序号+1=2001。SYN 消耗一个序号。",
+    "src": "课程 PPT 第 46 页"
+  },
+  {
+    "id": "c3-13",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "TIME_WAIT",
+    "stem": "TCP 主动关闭方进入 TIME_WAIT 状态并等待 2MSL，其主要目的不包括（ ）。",
+    "options": [
+      "确保最后一个 ACK 能到达对方",
+      "让旧连接的残留报文在网络中消失",
+      "防止旧连接请求干扰新连接",
+      "提高文件传输的吞吐量"
+    ],
+    "answer": 3,
+    "exp": "TIME_WAIT 等 2MSL 是为了可靠释放连接、清除旧报文，与提高吞吐量无关。",
+    "src": "课程 PPT 第 47–48 页"
+  },
+  {
+    "id": "c3-14",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "RTO 公式",
+    "stem": "TCP 超时间隔的计算公式是（ ）。",
+    "options": [
+      "RTO = EstimatedRTT + DevRTT",
+      "RTO = EstimatedRTT + 2×DevRTT",
+      "RTO = EstimatedRTT + 4×DevRTT",
+      "RTO = 2×EstimatedRTT"
+    ],
+    "answer": 2,
+    "exp": "RTO = EstimatedRTT + 4×DevRTT；4 倍偏差是为了覆盖 RTT 的波动。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c3-15",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "快速重传",
+    "stem": "TCP 发送方收到对同一个报文段的几个重复 ACK 后，可以触发快速重传？（ ）",
+    "options": [
+      "1 个",
+      "2 个",
+      "3 个",
+      "4 个"
+    ],
+    "answer": 2,
+    "exp": "收到 3 个冗余 ACK 说明后续报文段已到达、只缺中间那个，可以立即重传，不必等超时。",
+    "src": "课程 PPT 第 55–56 页"
+  },
+  {
+    "id": "c3-16",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "HTTP 与 TCP",
+    "stem": "HTTP/1.1 默认使用的运输层协议和服务器端口是（ ）。",
+    "options": [
+      "UDP，53",
+      "TCP，80",
+      "TCP，21",
+      "UDP，80"
+    ],
+    "answer": 1,
+    "exp": "HTTP 基于 TCP，服务器默认 80 端口；DNS 才是 UDP 53，FTP 控制连接是 TCP 21。",
+    "src": "课程 PPT 第 65 页"
+  },
+  {
+    "id": "c3-17",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "HTTP 非持久连接",
+    "stem": "HTTP/1.0 非持久连接下，取一个对象大约需要（ ）。",
+    "options": [
+      "1 RTT",
+      "2 RTT + 文件传输时间",
+      "3 RTT",
+      "0 RTT"
+    ],
+    "answer": 1,
+    "exp": "1 RTT 建立 TCP 连接，1 RTT 发送请求并等待响应，再加文件传输时间，共约 2RTT+传输时间。",
+    "src": "课程 PPT 第 69 页"
+  },
+  {
+    "id": "c3-18",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "HTTP 持久连接",
+    "stem": "HTTP/1.1 持久连接的主要改进是（ ）。",
+    "options": [
+      "每个对象都新建 TCP 连接",
+      "服务器发完响应后保持 TCP 连接，后续对象复用",
+      "不再使用 TCP",
+      "取消 HTTP 首部"
+    ],
+    "answer": 1,
+    "exp": "持久连接让多个对象复用同一条 TCP，减少重复建连和断连开销；分非流水线和流水线两种。",
+    "src": "课程 PPT 第 70 页"
+  },
+  {
+    "id": "c3-19",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "HTTP 请求行",
+    "stem": "HTTP 请求报文中的“GET /index.html HTTP/1.1”这一行称为（ ）。",
+    "options": [
+      "状态行",
+      "首部行",
+      "请求行",
+      "实体行"
+    ],
+    "answer": 2,
+    "exp": "请求行由方法、URL 和协议版本组成；响应报文对应的第一行才是状态行。",
+    "src": "课程 PPT 第 72–73 页"
+  },
+  {
+    "id": "c3-20",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "HTTP 状态码",
+    "stem": "HTTP 响应状态码 404 表示（ ）。",
+    "options": [
+      "请求成功",
+      "永久重定向",
+      "未找到请求的资源",
+      "服务器内部错误"
+    ],
+    "answer": 2,
+    "exp": "404 Not Found 表示服务器找不到请求的资源；200 成功，301 重定向，500 服务器内部错误。",
+    "src": "课程 PPT 第 76 页"
+  },
+  {
+    "id": "c3-21",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "Cookie",
+    "stem": "Cookie 的主要作用是（ ）。",
+    "options": [
+      "加密 HTTP 报文",
+      "让无状态的 HTTP 记住用户状态",
+      "替代 DNS 解析",
+      "压缩网页图片"
+    ],
+    "answer": 1,
+    "exp": "HTTP 本身无状态；服务器通过 Set-Cookie 发 ID，浏览器保存并在后续请求中带回，从而识别用户。",
+    "src": "课程 PPT 第 84–86 页"
+  },
+  {
+    "id": "c3-22",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "FTP 两条连接",
+    "stem": "FTP 使用的两条 TCP 连接及其服务器端口分别是（ ）。",
+    "options": [
+      "控制连接 21，数据连接 20",
+      "控制连接 20，数据连接 21",
+      "控制连接 80，数据连接 25",
+      "只使用一条连接 21"
+    ],
+    "answer": 0,
+    "exp": "FTP 控制连接使用服务器 21 端口，传命令和应答；数据连接使用服务器 20 端口，传文件内容。",
+    "src": "课程 PPT 第 89–91 页"
+  },
+  {
+    "id": "c3-23",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "SMTP",
+    "stem": "SMTP 使用的运输层协议和默认端口是（ ）。",
+    "options": [
+      "UDP，25",
+      "TCP，25",
+      "TCP，110",
+      "UDP，53"
+    ],
+    "answer": 1,
+    "exp": "SMTP 使用 TCP 25 端口，把邮件从客户端推给服务器，或在服务器之间转发。",
+    "src": "课程 PPT 第 98 页"
+  },
+  {
+    "id": "c3-24",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "POP3 与 IMAP",
+    "stem": "POP3 与 IMAP 的主要区别是（ ）。",
+    "options": [
+      "POP3 把邮件保存在服务器上，IMAP 下载后删除",
+      "IMAP 把邮件保存在服务器上，支持多客户机同步",
+      "两者都只能收邮件，不能管理文件夹",
+      "POP3 使用 UDP，IMAP 使用 TCP"
+    ],
+    "answer": 1,
+    "exp": "POP3 常“下载—删除”，适合单机；IMAP 把邮件保存在服务器上，支持服务器端文件夹和多设备同步。",
+    "src": "课程 PPT 第 106–110 页"
+  },
+  {
+    "id": "c3-25",
+    "ch": "ch3",
+    "type": "single",
+    "level": "基础",
+    "kp": "DNS 与 UDP",
+    "stem": "DNS 查询默认使用的运输层协议和端口是（ ）。",
+    "options": [
+      "TCP，53",
+      "UDP，53",
+      "UDP，80",
+      "TCP，25"
+    ],
+    "answer": 1,
+    "exp": "DNS 默认使用 UDP 53 端口；区域传送等少数场景才使用 TCP 53。",
+    "src": "课程 PPT 第 113 页"
+  },
+  {
+    "id": "c3-26",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "递归与迭代",
+    "stem": "本地 DNS 服务器依次向根、顶级域、权威服务器发出查询，这属于（ ）。",
+    "options": [
+      "递归查询",
+      "迭代查询",
+      "反向查询",
+      "广播查询"
+    ],
+    "answer": 1,
+    "exp": "迭代查询是“告诉我下一步找谁”，由本地 DNS 自己逐层去问；递归是“你替我查到底”。",
+    "src": "课程 PPT 第 129–130 页"
+  },
+  {
+    "id": "c3-27",
+    "ch": "ch3",
+    "type": "single",
+    "level": "提高",
+    "kp": "P2P 文件分发",
+    "stem": "与 C/S 模式相比，P2P 文件分发的优点是（ ）。",
+    "options": [
+      "完全不需要任何索引",
+      "利用所有结点的上行带宽，可扩展性更好",
+      "一定比 C/S 更安全",
+      "不需要任何传输协议"
+    ],
+    "answer": 1,
+    "exp": "P2P 让每个下载者同时上传，分发时间随用户数增长更慢，可扩展性更好；但仍可能需要索引，也带来管理难题。",
+    "src": "课程 PPT 第 137–141 页"
+  },
+  {
+    "id": "c3-28",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "基础",
+    "kp": "C/S 的通信限制",
+    "stem": "在客户机/服务器体系架构中，客户机之间可以直接通信，不必经过服务器。（ ）",
+    "answer": false,
+    "exp": "错。C/S 中客户机之间不能直接通信，必须通过服务器交换数据；P2P 才允许结点直接通信。",
+    "src": "课程 PPT 第 12 页"
+  },
+  {
+    "id": "c3-29",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "基础",
+    "kp": "UDP 的可靠性",
+    "stem": "UDP 提供可靠传输，丢失的报文段会自动重传。（ ）",
+    "answer": false,
+    "exp": "错。UDP 只提供尽最大努力交付，不保证可靠、不自动重传；可靠性要由应用层自己实现。",
+    "src": "课程 PPT 第 20、35 页"
+  },
+  {
+    "id": "c3-30",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "提高",
+    "kp": "TCP 序号的含义",
+    "stem": "TCP 报文段的序号就是该报文段在整个报文段序列中的编号。（ ）",
+    "answer": false,
+    "exp": "错。TCP 对字节流编号，序号是本报文段数据第一个字节的编号，不是报文段的编号。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c3-31",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "提高",
+    "kp": "确认号的含义",
+    "stem": "TCP 的确认号等于接收方已经收到的最后一个字节的编号。（ ）",
+    "answer": false,
+    "exp": "错。确认号是期望收到的下一个字节，等于已连续收到的最后一个字节 + 1。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c3-32",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "提高",
+    "kp": "流量控制与拥塞控制",
+    "stem": "TCP 的流量控制和拥塞控制是同一回事，都是为了防止网络整体过载。（ ）",
+    "answer": false,
+    "exp": "错。流量控制防止接收方缓冲区溢出（端到端）；拥塞控制防止网络整体过载（全局），二者原因和对象不同。",
+    "src": "课程 PPT 第 19、44 页"
+  },
+  {
+    "id": "c3-33",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "提高",
+    "kp": "第三次握手",
+    "stem": "TCP 三次握手的第三次报文段可以携带数据，而前两次不能携带数据。（ ）",
+    "answer": true,
+    "exp": "正确。前两次握手不能携带数据，但都要消耗一个序号；第三次握手可以携带数据。",
+    "src": "课程 PPT 第 46 页"
+  },
+  {
+    "id": "c3-34",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "基础",
+    "kp": "HTTP 的无状态性",
+    "stem": "HTTP 是无状态协议，服务器默认不会记住上一次请求的用户身份。（ ）",
+    "answer": true,
+    "exp": "正确。HTTP 每个请求独立，默认无状态；网站靠 Cookie、Session 等机制记住用户。",
+    "src": "课程 PPT 第 84 页"
+  },
+  {
+    "id": "c3-35",
+    "ch": "ch3",
+    "type": "judge",
+    "level": "提高",
+    "kp": "DNS 的运输层协议",
+    "stem": "DNS 只能使用 TCP 53 端口，不能使用 UDP。（ ）",
+    "answer": false,
+    "exp": "错。DNS 默认使用 UDP 53，只有在区域传送、响应过大等场景才使用 TCP 53。",
+    "src": "课程 PPT 第 113 页"
+  },
+  {
+    "id": "c3-36",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "基础",
+    "kp": "端口号长度",
+    "stem": "运输层端口号用【1】位二进制表示，取值范围是 0–65535。",
+    "accept": [
+      [
+        "16",
+        "16 bit",
+        "16位",
+        "十六"
+      ]
+    ],
+    "exp": "端口号 16 bit，共 65536 个；分熟知端口（0–1023）、登记端口（1024–49151）、动态端口（49152–65535）。",
+    "src": "课程 PPT 第 25 页"
+  },
+  {
+    "id": "c3-37",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "基础",
+    "kp": "UDP 首部长度",
+    "stem": "UDP 报文段的首部固定为【1】字节。",
+    "accept": [
+      [
+        "8",
+        "8B",
+        "8 字节",
+        "8字节"
+      ]
+    ],
+    "exp": "UDP 首部 8 B：源端口、目的端口、长度、检验和各 2 B。",
+    "src": "课程 PPT 第 32 页"
+  },
+  {
+    "id": "c3-38",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "基础",
+    "kp": "TCP 首部长度",
+    "stem": "TCP 报文段的固定首部为【1】字节，加上可选项最多 60 字节。",
+    "accept": [
+      [
+        "20",
+        "20B",
+        "20 字节",
+        "20字节"
+      ]
+    ],
+    "exp": "TCP 固定首部 20 B；首部长度字段以 4 B 为单位，最小 5、最大 15。",
+    "src": "课程 PPT 第 40 页"
+  },
+  {
+    "id": "c3-39",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "提高",
+    "kp": "RTO 公式",
+    "stem": "TCP 的超时间隔 RTO = EstimatedRTT + 【1】×DevRTT。",
+    "accept": [
+      [
+        "4",
+        "四"
+      ]
+    ],
+    "exp": "RTO = EstimatedRTT + 4×DevRTT；DevRTT 估计 RTT 的波动，系数 4 用来留出余量。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c3-40",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "提高",
+    "kp": "HTTP 非持久连接",
+    "stem": "HTTP/1.0 非持久连接下，每取一个对象约需【1】个 RTT 再加文件传输时间。",
+    "accept": [
+      [
+        "2",
+        "两",
+        "二"
+      ]
+    ],
+    "exp": "1 RTT 建立 TCP 连接，1 RTT 发送请求并等待响应，所以是 2 RTT 加传输时间。",
+    "src": "课程 PPT 第 69 页"
+  },
+  {
+    "id": "c3-41",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "基础",
+    "kp": "FTP 端口",
+    "stem": "FTP 的控制连接使用服务器【1】端口，数据连接使用服务器【2】端口。",
+    "accept": [
+      [
+        "21"
+      ],
+      [
+        "20"
+      ]
+    ],
+    "exp": "FTP 控制连接 21，数据连接 20；控制连接整个会话保持，数据连接每次传输建立。",
+    "src": "课程 PPT 第 89–91 页"
+  },
+  {
+    "id": "c3-42",
+    "ch": "ch3",
+    "type": "fill",
+    "level": "基础",
+    "kp": "DNS 端口",
+    "stem": "DNS 默认使用【1】协议（运输层）的 53 端口进行查询。",
+    "accept": [
+      [
+        "UDP",
+        "udp",
+        "用户数据报协议"
+      ]
+    ],
+    "exp": "DNS 默认使用 UDP 53；区域传送等场景才使用 TCP 53。",
+    "src": "课程 PPT 第 113 页"
+  },
+  {
+    "id": "c3-43",
+    "ch": "ch3",
+    "type": "short",
+    "level": "基础",
+    "kp": "TCP 与 UDP 的差异",
+    "stem": "从连接、可靠性、首部开销、传输方式、流量/拥塞控制五个方面比较 TCP 与 UDP。",
+    "ref": "① 连接：TCP 面向连接，需三次握手；UDP 无连接。② 可靠性：TCP 确认、重传、按序交付；UDP 尽最大努力，不保证可靠和顺序。③ 首部：TCP 最小 20 B，UDP 8 B。④ 传输方式：TCP 面向字节流，UDP 面向报文。⑤ 流量/拥塞控制：TCP 有，UDP 没有。补充：TCP 只支持单播，UDP 支持广播/多播。",
+    "exp": "答题提示：先列五点，再补“单播 vs 广播/多播”；每点用“TCP……，UDP……”对照写。",
+    "src": "课程 PPT 第 19–20、32、40 页；2020 级 B 卷第二题"
+  },
+  {
+    "id": "c3-44",
+    "ch": "ch3",
+    "type": "short",
+    "level": "提高",
+    "kp": "三次握手",
+    "stem": "说明 TCP 三次握手的报文交换过程，并解释为什么需要三次而不是两次。",
+    "ref": "① 客户发 SYN（seq=x），请求建立连接，消耗一个序号。② 服务器回 SYN+ACK（seq=y，ack=x+1），既确认客户的 SYN，又发送自己的 SYN。③ 客户回 ACK（seq=x+1，ack=y+1），连接建立；第三次可携带数据。为什么三次：两次只能确认“客户能发、服务器能收”，不能确认“服务器能发、客户能收”；三次才能让双方都确认对方的收发能力和初始序号，并防止旧连接请求造成错误连接。",
+    "exp": "答题提示：画三个箭头并标 seq/ack；原因从“双向确认”和“防止旧连接请求”两点答。",
+    "src": "课程 PPT 第 46 页；王道 p.234"
+  },
+  {
+    "id": "c3-45",
+    "ch": "ch3",
+    "type": "short",
+    "level": "提高",
+    "kp": "四次挥手与 TIME_WAIT",
+    "stem": "说明 TCP 四次挥手的报文交换过程，并解释主动关闭方为什么要在 TIME_WAIT 等待 2MSL。",
+    "ref": "① 主动方发 FIN（seq=x），表示没有数据要发。② 被动方回 ACK（ack=x+1），主动方进入半关闭，但被动方还可继续发数据。③ 被动方数据发完后发 FIN（seq=y，ack=x+1）。④ 主动方回 ACK（ack=y+1），进入 TIME_WAIT，等 2MSL 后关闭。等 2MSL 的原因：确保最后一个 ACK 能到达对方（丢失可重发）；让旧连接的残留报文在网络中消失，避免干扰新连接。",
+    "exp": "答题提示：四次挥手要写出“半关闭”；2MSL 要写“最后一个 ACK + 清除旧报文”两点。",
+    "src": "课程 PPT 第 47–48 页；王道 p.235"
+  },
+  {
+    "id": "c3-46",
+    "ch": "ch3",
+    "type": "short",
+    "level": "提高",
+    "kp": "流量控制与零窗口",
+    "stem": "说明 TCP 流量控制的基本原理；接收方通告零窗口时，发送方如何处理？",
+    "ref": "接收方有接收缓存，应用进程取走数据的速度可能慢于到达速度。接收方在 ACK 首部的窗口字段中填入缓存剩余空间（rwnd），发送方据此限制未确认数据量，保证不超过接收窗口。发送窗口 = min(拥塞窗口, 接收窗口)。当 rwnd=0 时，发送方启动持续计时器，周期性发送只有 1 B 的探测报文；接收方应用进程取走数据、窗口恢复后，再继续发送。零窗口不是连接结束。",
+    "exp": "答题提示：先写“窗口字段通告剩余缓存”，再写“发送窗口取 min”，最后写零窗口的持续计时器和探测报文。",
+    "src": "课程 PPT 第 43–45 页"
+  },
+  {
+    "id": "c3-47",
+    "ch": "ch3",
+    "type": "short",
+    "level": "挑战",
+    "kp": "HTTP 连接时间计算",
+    "stem": "RTT=50 ms，一个 HTML 页面引用 4 张小图片，传输时间忽略。分别计算非持久连接串行、持久连接非流水线、持久连接流水线三种方式的总时间。",
+    "ref": "① 非持久连接：HTML 2RTT + 4 个对象各 2RTT = 5×2RTT = 10×50=500 ms。② 持久连接非流水线：HTML 2RTT + 4×1RTT = 6RTT=300 ms。③ 持久连接流水线：HTML 2RTT + 1RTT = 3RTT=150 ms。",
+    "exp": "易错点：非持久连接每个对象都要新建 TCP，不能只算 4RTT；流水线仍要保留 HTML 的 2RTT 建连时间。",
+    "src": "课程 PPT 第 66–70 页 · 自编"
+  },
+  {
+    "id": "c3-48",
+    "ch": "ch3",
+    "type": "short",
+    "level": "基础",
+    "kp": "FTP 的两条连接",
+    "stem": "说明 FTP 控制连接和数据连接的分工、端口和使用方式，并指出 FTP 与 HTTP 在“状态”上的差异。",
+    "ref": "控制连接：客户端连服务器 21 端口，传输 USER、PASS、LIST、RETR、STOR 等命令和应答，整个会话期间保持。数据连接：服务器 20 端口（主动模式）与客户端建立，传文件内容或目录列表，每传一个文件建立一次、传完关闭。FTP 服务器在会话期间维护用户登录状态、当前目录和会话数，因此是有状态的；HTTP 每个请求独立，是无状态的。",
+    "exp": "答题提示：两条连接分别写“端口、传什么、何时建立/关闭”；最后用“有状态 vs 无状态”收尾。",
+    "src": "课程 PPT 第 89–91 页；王道 p.272"
+  },
+  {
+    "id": "c3-49",
+    "ch": "ch3",
+    "type": "short",
+    "level": "提高",
+    "kp": "电子邮件全流程",
+    "stem": "以 Alice 给 Bob 发邮件、Bob 用手机收信为例，说明邮件经过的服务器、使用的协议和端口。",
+    "ref": "① Alice 的用户代理用 SMTP（TCP 25）把邮件推给 Alice 的邮件服务器。② Alice 的服务器用 SMTP（TCP 25）把邮件转发到 Bob 的邮件服务器。③ Bob 用手机上的用户代理通过 POP3（TCP 110）或 IMAP（TCP 143）从 Bob 的服务器拉取邮件。若用 Web 邮箱，则浏览器与邮件服务器之间用 HTTP/HTTPS。SMTP 要求 7-bit ASCII，图片/附件用 MIME 编码。",
+    "exp": "答题提示：发信用 SMTP（push），收信用 POP3/IMAP（pull）；端口 25/110/143 要写全。",
+    "src": "课程 PPT 第 95–110 页；2019 级 A 卷第三题"
+  },
+  {
+    "id": "c3-50",
+    "ch": "ch3",
+    "type": "short",
+    "level": "挑战",
+    "kp": "DNS 递归与迭代",
+    "stem": "说明 DNS 递归查询和迭代查询的区别；实际互联网为什么常用“递归 + 迭代”的混合方式？",
+    "ref": "递归查询：客户机只向本地 DNS 提出一次请求，本地 DNS 负责替它查到底，最终返回 IP；上层服务器负担大。迭代查询：本地 DNS 依次向根、顶级、权威服务器查询，每次只得到“下一步找谁”的地址，由本地 DNS 自己继续查。混合方式：主机到本地 DNS 用递归（客户机省事），本地 DNS 对根/顶级/权威用迭代（减轻上层服务器负担），并配合缓存减少查询次数和时延。",
+    "exp": "答题提示：用“你替我查到底 vs 告诉我下一步找谁”区分；最后写“客户机省事 + 上层减负 + 缓存”。",
+    "src": "课程 PPT 第 129–131 页；王道 p.269"
+  },
+  {
+    "id": "c4-01",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "多址访问协议的分类",
+    "stem": "多址访问协议通常分为三类，下列哪一项不属于这三类？（ ）",
+    "options": [
+      "信道划分协议",
+      "随机访问协议",
+      "轮流协议",
+      "路由选择协议"
+    ],
+    "answer": 3,
+    "exp": "多址访问协议解决“多个结点共享一条信道，谁先发”，分信道划分（TDMA/FDMA/CDMA）、随机访问（ALOHA、CSMA 系列）、轮流（轮询、令牌）三类。路由选择是网络层的问题，不属于介质访问控制。",
+    "src": "课程 PPT 第 16 页"
+  },
+  {
+    "id": "c4-02",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "纯 ALOHA 的发送规则",
+    "stem": "在纯 ALOHA 协议中，一个站点有帧要发送时（ ）。",
+    "options": [
+      "必须先监听信道，空闲才发送",
+      "必须等到下一个时隙起点",
+      "可以立即发送",
+      "必须先发送 RTS 帧预约信道"
+    ],
+    "answer": 2,
+    "exp": "纯 ALOHA 不监听、不同步，有帧就立即发送，冲突后以概率 p 重传。监听是 CSMA，等时隙是时隙 ALOHA，RTS 是 CSMA/CA。",
+    "src": "课程 PPT 第 26 页"
+  },
+  {
+    "id": "c4-03",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "时隙 ALOHA 的效率",
+    "stem": "时隙 ALOHA 在结点数趋于无穷时的极限信道利用率为（ ）。",
+    "options": [
+      "18.4%",
+      "36.8%",
+      "50%",
+      "100%"
+    ],
+    "answer": 1,
+    "exp": "时隙 ALOHA 的成功概率为 p(1−p)^(N−1)，令 p=1/N、N→∞，极限为 1/e≈36.8%。18.4% 是纯 ALOHA 的 1/(2e)。",
+    "src": "课程 PPT 第 30 页"
+  },
+  {
+    "id": "c4-04",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "1-坚持 CSMA",
+    "stem": "1-坚持 CSMA 的规则是（ ）。",
+    "options": [
+      "信道忙就随机延迟一段时间再听",
+      "持续监听，信道一空闲就以概率 1 发送",
+      "信道空闲时以概率 P 发送",
+      "只在时隙起点监听并发送"
+    ],
+    "answer": 1,
+    "exp": "1-坚持：忙则持续听，空闲立刻发，利用率高但多个等待者容易同时抢发。A 是非坚持，C 是 P-坚持，D 是时隙 ALOHA/时隙 CSMA。",
+    "src": "课程 PPT 第 33 页"
+  },
+  {
+    "id": "c4-05",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "CSMA 冲突的原因",
+    "stem": "使用了载波监听，CSMA 仍然可能发生冲突，其根本原因是（ ）。",
+    "options": [
+      "信道带宽不足",
+      "信号传播存在时延",
+      "结点没有 MAC 地址",
+      "帧长度太短"
+    ],
+    "answer": 1,
+    "exp": "信号传播需要时间：A 的信号尚未到达 B 时，B 侦听信道是空闲的，于是也发送，两个信号在链路中相遇就冲突。所以 CSMA 只能减少冲突，不能消除冲突。",
+    "src": "课程 PPT 第 36 页"
+  },
+  {
+    "id": "c4-06",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "CSMA/CD 的冲突处理",
+    "stem": "CSMA/CD 站点检测到冲突后，正确的处理是（ ）。",
+    "options": [
+      "继续把当前帧发完",
+      "立即停止发送，并发送强化碰撞的干扰信号",
+      "立即重发当前帧",
+      "等待一个固定时长后重发"
+    ],
+    "answer": 1,
+    "exp": "检测到冲突要立即停发，避免继续浪费信道；再发若干比特干扰信号，让所有站点都可靠知道发生了碰撞；然后进入二进制指数退避，随机等待后重试。",
+    "src": "课程 PPT 第 39 页"
+  },
+  {
+    "id": "c4-07",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "争用期",
+    "stem": "以太网中的“争用期”指的是（ ）。",
+    "options": [
+      "信号从链路一端传到另一端的时间 τ",
+      "信号在最远两端之间往返一次的时间 2τ",
+      "发送一帧所需的时间",
+      "接收方回送 ACK 的时间"
+    ],
+    "answer": 1,
+    "exp": "争用期是端到端往返时延 2τ，也叫碰撞窗口。最坏情况下冲突信号要传回发送方，所以是往返而不是单程。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c4-08",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "最短帧长",
+    "stem": "10 Mb/s 以太网规定的最短有效帧长是（ ）。",
+    "options": [
+      "32 字节",
+      "46 字节",
+      "64 字节",
+      "1518 字节"
+    ],
+    "answer": 2,
+    "exp": "10 Mb/s 以太网争用期 51.2 μs，最短帧长 = 51.2 μs × 10 Mb/s = 512 bit = 64 字节。46 字节是数据字段的最小值，不是整帧。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c4-09",
+    "ch": "ch4",
+    "type": "single",
+    "level": "挑战",
+    "kp": "二进制指数退避",
+    "stem": "10 Mb/s 以太网中，某站第 3 次冲突后按二进制指数退避，最长需要等待（ ）。",
+    "options": [
+      "51.2 μs",
+      "153.6 μs",
+      "358.4 μs",
+      "716.8 μs"
+    ],
+    "answer": 2,
+    "exp": "第 3 次冲突 m=3，K 取 0–7，最大 K=7；等待 7×512 比特时间 = 3584 bit，10 Mb/s 下为 358.4 μs。",
+    "src": "课程 PPT 第 71 页"
+  },
+  {
+    "id": "c4-10",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "以太网帧的数据字段",
+    "stem": "以太网 MAC 帧的数据字段最小长度是（ ），不足时需要填充。",
+    "options": [
+      "18 字节",
+      "46 字节",
+      "64 字节",
+      "1500 字节"
+    ],
+    "answer": 1,
+    "exp": "整帧最短 64 字节，减去目的地址 6、源地址 6、类型 2、CRC 4，共 18 字节开销，数据字段最小为 46 字节。",
+    "src": "课程 PPT 第 63 页"
+  },
+  {
+    "id": "c4-11",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "以太网前导码",
+    "stem": "以太网帧开头的 8 个字节中，前 7 个字节和后 1 个字节的内容分别是（ ）。",
+    "options": [
+      "7 个 10101010，1 个 10101011",
+      "7 个 10101011，1 个 10101010",
+      "8 个 10101010",
+      "8 个 10101011"
+    ],
+    "answer": 0,
+    "exp": "7 字节前导码为 10101010，用于收发时钟同步；最后 1 字节 SFD 为 10101011，标志帧的真正开始。",
+    "src": "课程 PPT 第 63 页"
+  },
+  {
+    "id": "c4-12",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "交换机泛洪",
+    "stem": "交换机收到一个帧，其目的 MAC 地址不在站表中，交换机会（ ）。",
+    "options": [
+      "丢弃该帧",
+      "向除入端口外的所有端口泛洪",
+      "只向默认网关端口转发",
+      "向入端口回送该帧"
+    ],
+    "answer": 1,
+    "exp": "查不到目的地址时，交换机向除接收端口外的所有端口泛洪；等目的站回帧后，再学习它的端口。若目的端口就是入端口，则丢弃。",
+    "src": "课程 PPT 第 82 页"
+  },
+  {
+    "id": "c4-13",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "交换机隔离的域",
+    "stem": "以太网交换机可以隔离（ ），但不能隔离（ ）。",
+    "options": [
+      "广播域；冲突域",
+      "冲突域；广播域",
+      "冲突域；冲突域",
+      "广播域；广播域"
+    ],
+    "answer": 1,
+    "exp": "交换机每个端口是一个独立冲突域，所以隔离冲突域；但交换机不隔离广播帧，整个交换机仍是一个广播域。要隔离广播域需用 VLAN 或路由器。",
+    "src": "课程 PPT 第 87 页"
+  },
+  {
+    "id": "c4-14",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "VLAN 的作用",
+    "stem": "虚拟局域网 VLAN 主要用来（ ）。",
+    "options": [
+      "扩大冲突域",
+      "隔离广播域",
+      "提高链路带宽",
+      "替代 IP 路由"
+    ],
+    "answer": 1,
+    "exp": "VLAN 用软件把端口划分为逻辑工作组，同一 VLAN 内可以广播，不同 VLAN 默认隔离，因此隔离的是广播域；跨 VLAN 通信仍需路由器或三层交换机。",
+    "src": "课程 PPT 第 88 页"
+  },
+  {
+    "id": "c4-15",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "802.11 不用 CSMA/CD 的原因",
+    "stem": "802.11 无线局域网不采用 CSMA/CD 而采用 CSMA/CA，主要原因是（ ）。",
+    "options": [
+      "无线信道速率太低",
+      "无线网卡难以边发边听检测冲突，且存在隐藏站",
+      "无线帧没有 MAC 地址",
+      "无线局域网不会发生冲突"
+    ],
+    "answer": 1,
+    "exp": "发送时自身信号远强于接收信号，难以比较是否冲突；隐藏站又使检测不到不等于没有碰撞。因此只能尽量避免冲突，并用 ACK 确认结果。",
+    "src": "课程 PPT 第 130 页"
+  },
+  {
+    "id": "c4-16",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "802.11 的 ACK",
+    "stem": "802.11 中接收方正确收到数据帧后要回送 ACK，其主要作用是（ ）。",
+    "options": [
+      "分配信道",
+      "确认数据帧已被正确接收，供发送方判断是否重传",
+      "进行路由选择",
+      "压缩数据"
+    ],
+    "answer": 1,
+    "exp": "无线发送方无法通过冲突检测判断是否成功，只能靠接收方的 ACK 确认；收不到 ACK 就扩大退避范围重传。",
+    "src": "课程 PPT 第 129 页"
+  },
+  {
+    "id": "c4-17",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "隐藏站",
+    "stem": "A、C 两个站点相距较远、互相听不到，但都能与中间的 B 通信。A、C 同时向 B 发送会（ ）。",
+    "options": [
+      "在 A 处冲突",
+      "在 C 处冲突",
+      "在 B 处冲突，且 A、C 彼此不知道",
+      "不会冲突，因为都先监听了"
+    ],
+    "answer": 2,
+    "exp": "这就是隐藏站问题：A、C 互相听不到，各自监听都认为信道空闲，于是同时发送，在 B 处叠加碰撞。RTS/CTS 可以让隐藏站听到 CTS 后静默。",
+    "src": "课程 PPT 第 108 页"
+  },
+  {
+    "id": "c4-18",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "GBN 发送窗口",
+    "stem": "采用 3 位序号的 GBN 协议，发送窗口的最大值是（ ）。",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "exp": "GBN 发送窗口 ≤ 2^n − 1，n=3 时为 7；接收窗口恒为 1。取 8 会导致无法区分新帧与重传帧。",
+    "src": "2025 王道 p.17"
+  },
+  {
+    "id": "c4-19",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "SR 发送窗口",
+    "stem": "采用 4 位序号的选择重传（SR）协议，发送窗口的最大值是（ ）。",
+    "options": [
+      "4",
+      "8",
+      "15",
+      "16"
+    ],
+    "answer": 1,
+    "exp": "SR 的发送窗口和接收窗口相等，且最大为 2^(n−1)；n=4 时为 8。GBN 才是 2^n−1=15。",
+    "src": "2025 王道 p.19"
+  },
+  {
+    "id": "c4-20",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "CRC 校验码位数",
+    "stem": "生成多项式 G(x)=x⁴+x+1 对应的比特串为 10011，则 CRC 校验码应取（ ）位。",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "exp": "校验码位数等于生成多项式的最高次，也等于比特串长度减 1。G 为 5 比特，所以余数取 4 位。",
+    "src": "2025 王道 p.9"
+  },
+  {
+    "id": "c4-21",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "海明码的纠错能力",
+    "stem": "在数据链路层，能够纠正一位比特错误的编码是（ ）。",
+    "options": [
+      "奇偶校验码",
+      "CRC 循环冗余码",
+      "海明码",
+      "曼彻斯特编码"
+    ],
+    "answer": 2,
+    "exp": "奇偶校验只能发现奇数位错，CRC 只能检错不能纠错，海明码通过冗余位定位并纠正一位错。曼彻斯特编码是物理层线路编码，不是差错控制码。",
+    "src": "2025 王道 p.11"
+  },
+  {
+    "id": "c4-22",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "零比特填充",
+    "stem": "采用零比特填充法组帧时，发送方在数据中每遇到（ ）个连续 1，就插入一个 0。",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 1,
+    "exp": "帧标志为 01111110；为避免数据中出现同样的图案，发送方每遇 5 个连续 1 就插一个 0，接收方再删除。",
+    "src": "2025 王道 p.6"
+  },
+  {
+    "id": "c4-23",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "PPP 帧标志",
+    "stem": "PPP 帧的起始和结束标志字节是（ ）。",
+    "options": [
+      "0x7E",
+      "0x7F",
+      "0xAA",
+      "0x55"
+    ],
+    "answer": 0,
+    "exp": "PPP 用 01111110（0x7E）作帧标志；地址字段 0xFF、控制字段 0x03。",
+    "src": "2025 王道 p.63"
+  },
+  {
+    "id": "c4-24",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "交换机自学习依据",
+    "stem": "交换机进行自学习、建立站表时，依据的是（ ）。",
+    "options": [
+      "帧的目的 MAC 地址",
+      "帧的源 MAC 地址",
+      "帧的类型字段",
+      "帧的 CRC"
+    ],
+    "answer": 1,
+    "exp": "交换机把“源 MAC—入端口”登记到站表，所以依据源 MAC；转发时才查目的 MAC。",
+    "src": "课程 PPT 第 82 页"
+  },
+  {
+    "id": "c4-25",
+    "ch": "ch4",
+    "type": "single",
+    "level": "基础",
+    "kp": "集线器的冲突域",
+    "stem": "用集线器连接多台主机，所有主机处于（ ）。",
+    "options": [
+      "各自的冲突域和广播域",
+      "同一个冲突域、同一个广播域",
+      "同一个冲突域、不同广播域",
+      "不同冲突域、同一个广播域"
+    ],
+    "answer": 1,
+    "exp": "集线器是物理层多端口转发器，所有端口共享同一信道，既在同一冲突域，也在同一广播域。",
+    "src": "课程 PPT 第 74 页"
+  },
+  {
+    "id": "c4-26",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "802.11 帧间间隔",
+    "stem": "802.11 中 SIFS、PIFS、DIFS 三种帧间间隔从短到长的顺序是（ ）。",
+    "options": [
+      "SIFS < PIFS < DIFS",
+      "DIFS < PIFS < SIFS",
+      "PIFS < SIFS < DIFS",
+      "SIFS < DIFS < PIFS"
+    ],
+    "answer": 0,
+    "exp": "SIFS 最短，用于 ACK、CTS 等高优先级响应；PIFS 居中，用于 PC 的点协调；DIFS 最长，用于普通数据帧的竞争。越短优先级越高。",
+    "src": "课程 PPT 第 127 页"
+  },
+  {
+    "id": "c4-27",
+    "ch": "ch4",
+    "type": "single",
+    "level": "提高",
+    "kp": "最短帧长的作用",
+    "stem": "以太网规定最短帧长，主要是为了（ ）。",
+    "options": [
+      "节省带宽",
+      "保证发送方在帧发完之前能检测到最坏情况下的冲突",
+      "便于接收方缓存",
+      "防止 MAC 地址冲突"
+    ],
+    "answer": 1,
+    "exp": "要求帧发送时间 ≥ 争用期 2τ，这样最坏情况下冲突信号返回时发送方仍在发送，才能检测到冲突并重传。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c4-28",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "基础",
+    "kp": "争用期",
+    "stem": "以太网的争用期就是信号从链路一端传播到另一端的时间 τ。（ ）",
+    "answer": false,
+    "exp": "错。争用期是端到端往返时延 2τ，不是单程 τ；最坏情况下冲突信号还要传回发送方。",
+    "src": "课程 PPT 第 41 页"
+  },
+  {
+    "id": "c4-29",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "提高",
+    "kp": "最短帧长的影响因素",
+    "stem": "以太网的最短帧长只由链路带宽决定，与链路最大长度无关。（ ）",
+    "answer": false,
+    "exp": "错。Lmin = 2τ × R，既与带宽 R 有关，也与往返传播时延 2τ（即链路长度和传播速率）有关。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c4-30",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "基础",
+    "kp": "CSMA 的能力",
+    "stem": "只要所有站点都严格执行载波监听，CSMA 就能完全避免冲突。（ ）",
+    "answer": false,
+    "exp": "错。传播时延使站点可能听到“空闲”而同时发送，CSMA 只能减少冲突，不能消除冲突。",
+    "src": "课程 PPT 第 36 页"
+  },
+  {
+    "id": "c4-31",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "基础",
+    "kp": "交换机的隔离范围",
+    "stem": "以太网交换机既能隔离冲突域，也能隔离广播域。（ ）",
+    "answer": false,
+    "exp": "错。交换机隔离冲突域，但不隔离广播域；广播帧仍会在整个交换机内泛洪。隔离广播域要用 VLAN 或路由器。",
+    "src": "课程 PPT 第 87 页"
+  },
+  {
+    "id": "c4-32",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "基础",
+    "kp": "VLAN 的隔离作用",
+    "stem": "VLAN 可以隔离广播域，不同 VLAN 之间通信必须经过路由器或三层交换机。（ ）",
+    "answer": true,
+    "exp": "正确。VLAN 在逻辑上把交换机端口分成多个独立局域网，广播不跨 VLAN；跨 VLAN 转发属于网络层功能。",
+    "src": "课程 PPT 第 88–93 页"
+  },
+  {
+    "id": "c4-33",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "基础",
+    "kp": "802.11 的协议",
+    "stem": "802.11 无线局域网和以太网一样，使用 CSMA/CD 进行介质访问控制。（ ）",
+    "answer": false,
+    "exp": "错。802.11 使用 CSMA/CA，靠退避、预约和 ACK 确认，不做冲突检测。",
+    "src": "课程 PPT 第 126–130 页"
+  },
+  {
+    "id": "c4-34",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "提高",
+    "kp": "GBN 的接收窗口",
+    "stem": "后退 N 帧（GBN）协议的接收窗口大小为 1，只能按序接收。（ ）",
+    "answer": true,
+    "exp": "正确。GBN 接收方只按序接收，出错后丢弃该帧及其后所有帧，发送方从出错帧开始重传。",
+    "src": "2025 王道 p.16"
+  },
+  {
+    "id": "c4-35",
+    "ch": "ch4",
+    "type": "judge",
+    "level": "基础",
+    "kp": "以太网的服务",
+    "stem": "以太网向网络层提供可靠的、面向连接的服务，出错会自动重传。（ ）",
+    "answer": false,
+    "exp": "错。以太网提供无连接、不可靠服务：不握手、不确认、不重传，CRC 只检错，出错帧直接丢弃，可靠性由上层负责。",
+    "src": "课程 PPT 第 59 页"
+  },
+  {
+    "id": "c4-36",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "基础",
+    "kp": "最短帧长公式",
+    "stem": "已知链路带宽为 R、端到端传播时延为 τ，则 CSMA/CD 的最短帧长 Lmin = 【1】。",
+    "accept": [
+      [
+        "2τ×R",
+        "2τR",
+        "2*τ*R",
+        "2τ*R",
+        "2τ × R",
+        "2τ·R"
+      ]
+    ],
+    "exp": "帧的发送时间 L/R 必须不小于争用期 2τ，所以 Lmin = 2τ × R。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c4-37",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "基础",
+    "kp": "10 Mb/s 以太网争用期",
+    "stem": "10 Mb/s 以太网的争用期规定为 【1】 μs。",
+    "accept": [
+      [
+        "51.2",
+        "51.2μs",
+        "51.2 us"
+      ]
+    ],
+    "exp": "10 Mb/s 以太网取争用期 51.2 μs，对应最短帧 512 bit = 64 字节。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c4-38",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "基础",
+    "kp": "纯 ALOHA 的效率",
+    "stem": "纯 ALOHA 的极限信道利用率约为 【1】%。",
+    "accept": [
+      [
+        "18.4",
+        "18",
+        "18.4%"
+      ]
+    ],
+    "exp": "纯 ALOHA 效率 1/(2e)≈18.4%；时隙 ALOHA 为 1/e≈36.8%。",
+    "src": "课程 PPT 第 27 页"
+  },
+  {
+    "id": "c4-39",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "基础",
+    "kp": "以太网最短帧",
+    "stem": "以太网规定最短有效帧长为 【1】 字节，小于该值的帧被视为冲突导致的无效帧。",
+    "accept": [
+      [
+        "64",
+        "64字节",
+        "64 B"
+      ]
+    ],
+    "exp": "64 字节 = 512 bit，等于 51.2 μs × 10 Mb/s。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c4-40",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "提高",
+    "kp": "退避的时间单位",
+    "stem": "以太网二进制指数退避中，K 每增加 1，等待时间增加 512 个 【1】 时间。",
+    "accept": [
+      [
+        "比特",
+        "bit",
+        "比特传输"
+      ]
+    ],
+    "exp": "等待 K×512 比特时间；比特时间 = 1/R，10 Mb/s 时为 0.1 μs。",
+    "src": "课程 PPT 第 71 页"
+  },
+  {
+    "id": "c4-41",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "基础",
+    "kp": "802.11 的访问方式",
+    "stem": "802.11 采用 【1】 协议，并用 【2】 帧确认数据已被正确接收。",
+    "accept": [
+      [
+        "CSMA/CA",
+        "CSMA-CA",
+        "载波监听多路访问/冲突避免"
+      ],
+      [
+        "ACK",
+        "确认",
+        "确认帧"
+      ]
+    ],
+    "exp": "无线用 CSMA/CA（冲突避免）而不是 CSMA/CD（冲突检测），靠 ACK 确认。",
+    "src": "课程 PPT 第 126–130 页"
+  },
+  {
+    "id": "c4-42",
+    "ch": "ch4",
+    "type": "fill",
+    "level": "提高",
+    "kp": "GBN 窗口公式",
+    "stem": "采用 n 位序号的 GBN 协议，发送窗口最大为 【1】；SR 的发送窗口最大为 【2】。",
+    "accept": [
+      [
+        "2^n−1",
+        "2^n-1",
+        "2的n次方减1"
+      ],
+      [
+        "2^(n−1)",
+        "2^(n-1)",
+        "2的n-1次方"
+      ]
+    ],
+    "exp": "GBN 留一个序号区分新帧与重传帧，窗口 ≤ 2^n−1；SR 收发窗口各占一半，窗口 ≤ 2^(n−1)。",
+    "src": "2025 王道 p.17–19"
+  },
+  {
+    "id": "c4-43",
+    "ch": "ch4",
+    "type": "short",
+    "level": "基础",
+    "kp": "多址访问协议的分类",
+    "stem": "多址访问协议分为哪三类？各举两个例子，并说明轻负荷和重负荷时分别更适合哪一类。",
+    "ref": "三类：① 信道划分（TDMA、FDMA、CDMA）；② 随机访问（ALOHA、CSMA、CSMA/CD、CSMA/CA）；③ 轮流（轮询、令牌传递）。轻负荷时随机访问更合适：只有一个结点有数据时可独占全部速率 R，没有固定分配造成的空闲浪费。重负荷时信道划分或轮流更合适：信道划分无冲突且公平，轮流按序传递避免碰撞开销，但要付出轮询/令牌开销。",
+    "exp": "答题提示：先列三类并各举两例，再用“轻负荷/重负荷”对比收尾。",
+    "src": "课程 PPT 第 14–16、43–50 页"
+  },
+  {
+    "id": "c4-44",
+    "ch": "ch4",
+    "type": "short",
+    "level": "提高",
+    "kp": "CSMA/CD 与最短帧长",
+    "stem": "简述 CSMA/CD 的工作过程，并推导最短帧长与争用期的关系。",
+    "ref": "工作过程：① 载波侦听，信道空闲则发送，忙则等待；② 边发边听，未检测到冲突则发完；③ 检测到冲突立即停止发送，并发送强化碰撞的干扰信号；④ 进入二进制指数退避，随机等待后重试，连续 16 次失败则放弃。最短帧长：最坏情况是 A 发送后、信号到达 B 前一刻 B 也开始发送，冲突信号需再传回 A，A 最长要等 2τ 才能确认碰撞。若帧发送时间 L/R < 2τ，A 可能在冲突信号返回前已发完并误认为成功。因此要求 L/R ≥ 2τ，即 Lmin = 2τ × R。",
+    "exp": "答题提示：过程按四步写；推导要画出“最远两端 + 最坏时刻”，最后落到 Lmin=2τR。",
+    "src": "课程 PPT 第 37–41、73 页"
+  },
+  {
+    "id": "c4-45",
+    "ch": "ch4",
+    "type": "short",
+    "level": "提高",
+    "kp": "交换机自学习与生成树",
+    "stem": "说明以太网交换机的自学习与转发流程；多台交换机连成环会有什么问题？如何用生成树解决？",
+    "ref": "自学习与转发：从端口 x 收到帧，有差错则丢弃；把源 MAC 与入端口 x 登记到站表并设置计时器；查目的 MAC，查到则从对应端口转发（若就是 x 则丢弃），查不到则向除 x 外所有端口泛洪。环路问题：广播帧会沿环无限复制，形成广播风暴，同时导致站表震荡。生成树：交换机交换配置信息，选出一个根桥，按最短路径构造无环的支撑树，阻塞其余冗余端口；拓扑变化时重新计算。",
+    "exp": "答题提示：自学习按“收帧—登记源—查目的—转发/泛洪/丢弃”写；环路答“广播风暴”，生成树答“选根、阻塞冗余端口”。",
+    "src": "课程 PPT 第 82–84 页"
+  },
+  {
+    "id": "c4-46",
+    "ch": "ch4",
+    "type": "short",
+    "level": "基础",
+    "kp": "VLAN 的概念与实现",
+    "stem": "什么是 VLAN？有哪几种划分方式？它隔离什么？跨交换机的同一 VLAN 如何传输？",
+    "ref": "VLAN 是用软件方式实现逻辑工作组划分与管理的技术，核心设备是局域网交换机。划分方式：基于交换机端口（最常用）、基于 MAC 地址、基于 IP 地址。隔离：VLAN 隔离广播域，同一 VLAN 内可广播，不同 VLAN 默认不能直接通信，需路由器或三层交换机转发。跨交换机：用 trunk 端口承载多个 VLAN，帧中插入 802.1Q 标签（含 VLAN ID）；接入端口收帧打标签、发帧去标签。",
+    "exp": "答题提示：定义—划分—隔离—trunk 四段，最后点明“隔离广播域，不隔离冲突域”。",
+    "src": "课程 PPT 第 88–94 页"
+  },
+  {
+    "id": "c4-47",
+    "ch": "ch4",
+    "type": "short",
+    "level": "提高",
+    "kp": "CSMA/CA 与隐藏站",
+    "stem": "说明 802.11 的 CSMA/CA 工作流程；为什么必须使用 ACK？RTS/CTS 如何缓解隐藏站问题？",
+    "ref": "流程：发送方监听信道，空闲并持续 DIFS 后进入随机退避；退避计时到 0 且信道仍空闲才发送整帧，期间不做冲突检测；接收方正确收帧后等 SIFS 回 ACK；发送方收到 ACK 才算成功，否则扩大退避范围重传。ACK 的必要性：无线误码率高，且发送方无法边发边听检测冲突，只能靠 ACK 判断是否成功。RTS/CTS：发送方先发短 RTS 预约，AP 回 CTS 广播持续期，听到 CTS 的站点（包括隐藏站）在持续期内静默，从而避免长数据帧碰撞。",
+    "exp": "答题提示：流程按“DIFS—退避—发送—SIFS—ACK”写；隐藏站要说明“听不到彼此、在接收端碰撞”。",
+    "src": "课程 PPT 第 126–135 页"
+  },
+  {
+    "id": "c4-48",
+    "ch": "ch4",
+    "type": "short",
+    "level": "提高",
+    "kp": "停等、GBN、SR 的对比",
+    "stem": "比较停止等待、后退 N 帧（GBN）、选择重传（SR）三种可靠传输协议在窗口、确认和重传上的差异。",
+    "ref": "停等：发送窗口=1、接收窗口=1，每发一帧等一个 ACK，超时重传该帧，效率 Tf/(Tf+RTT)。GBN：发送窗口 ≤ 2^n−1、接收窗口=1，累计确认，出错后丢弃该帧及其后所有帧，发送方从出错帧起全部重传。SR：收发窗口均 ≤ 2^(n−1)，逐帧确认，接收方可缓存乱序帧，只重传出错或丢失的那一帧。效率：停等 < GBN（无错时）≈ SR，但有错时 SR 重传开销更小。",
+    "exp": "答题提示：用表格列“发送窗口/接收窗口/确认方式/重传范围”四行最清楚。",
+    "src": "2025 王道 p.13–20"
+  },
+  {
+    "id": "c4-49",
+    "ch": "ch4",
+    "type": "short",
+    "level": "挑战",
+    "kp": "CRC 计算",
+    "stem": "设生成多项式 G=10011，待发送数据 D=1010101010，求 CRC 校验码 R，并说明接收方如何判断帧是否出错。",
+    "ref": "G 为 5 比特，最高次为 4，故 R 取 4 位。在 D 后补 4 个 0 得 10101010100000，用模 2 除法（异或，不借位）除以 10011，逐位除完，余数为 0100，即 R=0100。发送帧为 1010101010 0100。接收方用同一 G 去除收到的码字，余数为 0 则认为无差错；余数不为 0 则判定出错并丢弃。CRC 只能检错，不能纠错。",
+    "exp": "答题提示：补 0 的个数 = 生成多项式位数−1；除法只做异或；余数要写满 4 位，前导 0 不能省。",
+    "src": "2021 级 B 卷 · 第九题（1）；2025 王道 p.9"
+  },
+  {
+    "id": "c4-50",
+    "ch": "ch4",
+    "type": "short",
+    "level": "基础",
+    "kp": "以太网帧结构",
+    "stem": "写出以太网 MAC 帧的字段及长度，并说明前导码、类型字段和 CRC 的作用。",
+    "ref": "字段：前导码 7 B（10101010）+ SFD 1 B（10101011）+ 目的 MAC 6 B + 源 MAC 6 B + 类型 2 B + 数据 46–1500 B + CRC 4 B。前导码用于收发双方时钟同步，SFD 标志帧的真正开始；类型字段标明上层协议（如 IPv4 为 0x0800，ARP 为 0x0806）；CRC 由接收方校验，出错则丢弃该帧。整帧最短 64 B、最长 1518 B（不含前导码）。",
+    "exp": "答题提示：长度要写全；强调“前导码 8 B 通常不算在帧长内”，数据最小 46 B 是为了凑够 64 B。",
+    "src": "课程 PPT 第 63–64 页"
+  },
+  {
+    "id": "c5-01",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "网络互联的功能",
+    "stem": "路由器根据路由表把分组从入端口送到出端口，这一动作属于网络互联的（ ）。",
+    "options": [
+      "选路",
+      "转发",
+      "状态报告",
+      "连接建立"
+    ],
+    "answer": 1,
+    "exp": "选路是控制平面，负责生成路由表；转发是数据平面，按已有路由表把分组送到下一跳。状态报告由 ICMP 等完成，连接建立是虚电路网络的可选功能。",
+    "src": "课程 PPT 第 10 页"
+  },
+  {
+    "id": "c5-02",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "虚电路的特点",
+    "stem": "虚电路网络最本质的特点是（ ）。",
+    "options": [
+      "每个分组独立选择路径",
+      "先建立逻辑连接，所有分组沿同一路径按序转发",
+      "不需要任何连接状态",
+      "只能用于不可靠数据传输"
+    ],
+    "answer": 1,
+    "exp": "虚电路先建立逻辑连接，沿路径预留资源并保存连接状态，所有分组按 VC 号走同一路径、保持顺序；独立选路是数据报网络的特点。",
+    "src": "课程 PPT 第 13–18 页"
+  },
+  {
+    "id": "c5-03",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "数据报的特点",
+    "stem": "IP 网络采用数据报服务，其直接结果是（ ）。",
+    "options": [
+      "所有分组一定按序到达",
+      "通信前必须先建立连接",
+      "每个分组独立选路，可能乱序或丢失",
+      "网络层提供可靠传输"
+    ],
+    "answer": 2,
+    "exp": "数据报网络不建连接、不维护连接状态，每个分组按目的地址独立选路，因此可能走不同路径、乱序或丢失；可靠性由运输层负责。",
+    "src": "课程 PPT 第 19–23 页"
+  },
+  {
+    "id": "c5-04",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "输出端口排队",
+    "stem": "路由器输出端口发生分组丢失的直接原因是（ ）。",
+    "options": [
+      "输入端口查表太慢",
+      "交换结构带宽无限",
+      "输出链路速率超过到达速率",
+      "输出端口缓冲区溢出"
+    ],
+    "answer": 3,
+    "exp": "当交换结构送到输出端口的分组速率超过输出链路速率时，分组在缓冲区排队；缓冲区满后新到分组被丢弃。A 是输入处理，B 说法相反，C 把大小关系说反了。",
+    "src": "课程 PPT 第 40 页"
+  },
+  {
+    "id": "c5-05",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "首部长度的单位",
+    "stem": "IPv4 首部中“首部长度”字段的值为 5，表示首部长度为（ ）。",
+    "options": [
+      "5 字节",
+      "20 字节",
+      "40 字节",
+      "60 字节"
+    ],
+    "answer": 1,
+    "exp": "首部长度字段以 4 字节为单位，值 5 表示 5×4=20 字节；最小值 5，最大值 15，即 60 字节。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c5-06",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "总长度字段",
+    "stem": "IPv4 首部中“总长度”字段的单位是（ ）。",
+    "options": [
+      "1 字节",
+      "4 字节",
+      "8 字节",
+      "16 字节"
+    ],
+    "answer": 0,
+    "exp": "总长度 16 bit，单位 1 字节，包含首部和数据，最大 65535 字节；首部长度单位 4 字节，片偏移单位 8 字节，三个单位要区分。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c5-07",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "分片字段",
+    "stem": "IPv4 数据报分片后，用于判断若干分片是否属于同一个原始数据报的字段是（ ）。",
+    "options": [
+      "标识",
+      "标志",
+      "片偏移",
+      "TTL"
+    ],
+    "answer": 0,
+    "exp": "标识 16 bit，同一原始数据报的所有分片使用相同标识；标志中的 DF/MF 表示能否分片和后面是否还有分片；片偏移表示该片在原始数据报中的位置。",
+    "src": "课程 PPT 第 55–56 页"
+  },
+  {
+    "id": "c5-08",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "IP 分片数量",
+    "stem": "一个总长度 4000 B 的 IPv4 数据报（首部 20 B）经过 MTU=1500 B 的链路，至少分为几个分片？（ ）",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "exp": "数据 3980 B，每片最大数据 1500−20=1480 B，3980=1480×2+1020，所以 3 片，总长度分别为 1500、1500、1040 B。",
+    "src": "课程 PPT 第 55–58 页"
+  },
+  {
+    "id": "c5-09",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "片偏移的单位",
+    "stem": "IPv4 首部中“片偏移”字段的单位是（ ）。",
+    "options": [
+      "1 字节",
+      "4 字节",
+      "8 字节",
+      "16 字节"
+    ],
+    "answer": 2,
+    "exp": "片偏移 13 bit，单位 8 字节；片偏移值乘以 8 才是该片数据在原始数据报中的字节偏移。",
+    "src": "课程 PPT 第 56 页"
+  },
+  {
+    "id": "c5-10",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "IP 地址分类",
+    "stem": "IP 地址 128.30.33.138 属于（ ）。",
+    "options": [
+      "A 类地址",
+      "B 类地址",
+      "C 类地址",
+      "D 类地址"
+    ],
+    "answer": 1,
+    "exp": "首字节 128 落在 128–191，属于 B 类地址；A 类 1–126，C 类 192–223，D 类 224–239。",
+    "src": "课程 PPT 第 62 页"
+  },
+  {
+    "id": "c5-11",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "子网掩码",
+    "stem": "前缀长度 /27 对应的子网掩码是（ ）。",
+    "options": [
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224",
+      "255.255.255.240"
+    ],
+    "answer": 2,
+    "exp": "/27 表示前 27 位为 1，最后一个字节的前 3 位为 1，即 11100000=224，所以掩码为 255.255.255.224。",
+    "src": "课程 PPT 第 72 页"
+  },
+  {
+    "id": "c5-12",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "可用主机数",
+    "stem": "一个 /26 子网最多可分配的可用主机地址数是（ ）。",
+    "options": [
+      "30",
+      "62",
+      "64",
+      "126"
+    ],
+    "answer": 1,
+    "exp": "/26 剩 6 位主机号，地址数 2^6=64，去掉网络地址和广播地址，可用 64−2=62 个。",
+    "src": "课程 PPT 第 72–77 页"
+  },
+  {
+    "id": "c5-13",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "网络地址计算",
+    "stem": "主机 192.168.1.130 的子网掩码为 255.255.255.128，其所在子网的网络地址是（ ）。",
+    "options": [
+      "192.168.1.0",
+      "192.168.1.128",
+      "192.168.1.129",
+      "192.168.1.255"
+    ],
+    "answer": 1,
+    "exp": "130=10000010，掩码最后一段 128=10000000，按位与得 128，所以网络地址为 192.168.1.128；广播地址为 192.168.1.255。",
+    "src": "课程 PPT 第 72–77 页"
+  },
+  {
+    "id": "c5-14",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "CIDR 地址块",
+    "stem": "CIDR 地址块 206.0.64.0/20 包含的 IP 地址数是（ ）。",
+    "options": [
+      "1024",
+      "2048",
+      "4096",
+      "8192"
+    ],
+    "answer": 2,
+    "exp": "地址块大小 = 2^(32−20)=2^12=4096。前缀每增加 1 位，地址块减半。",
+    "src": "课程 PPT 第 83–85 页"
+  },
+  {
+    "id": "c5-15",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "路由聚合",
+    "stem": "将 212.56.132.0/24、212.56.133.0/24、212.56.134.0/24、212.56.135.0/24 聚合，结果是（ ）。",
+    "options": [
+      "212.56.132.0/22",
+      "212.56.132.0/23",
+      "212.56.128.0/22",
+      "212.56.136.0/22"
+    ],
+    "answer": 0,
+    "exp": "第 3 字节 132–135 的二进制前 6 位相同，共同前缀 8+8+6=22 位，聚合为 212.56.132.0/22。",
+    "src": "课程 PPT 第 95–96 页"
+  },
+  {
+    "id": "c5-16",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "最长前缀匹配",
+    "stem": "路由表：169.96.40.0/23→S1，169.96.40.0/25→S2，169.96.40.0/27→S3，0.0.0.0/0→S4。目的地址 169.96.40.5 应转发到（ ）。",
+    "options": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "answer": 2,
+    "exp": "40.5 同时匹配 /23、/25、/27；按最长前缀匹配选 /27，即 S3。默认路由 /0 最后才用。",
+    "src": "课程 PPT 第 87–90 页；2015 年 408 真题"
+  },
+  {
+    "id": "c5-17",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "默认路由",
+    "stem": "默认路由 0.0.0.0/0 的含义是（ ）。",
+    "options": [
+      "只能匹配 0.0.0.0",
+      "匹配所有地址，但优先级最低",
+      "匹配所有地址，且优先级最高",
+      "只匹配私有地址"
+    ],
+    "answer": 1,
+    "exp": "前缀长度 0，任何地址都匹配；但前缀最短、最不具体，所以只有其他路由都不匹配时才使用。",
+    "src": "课程 PPT 第 87–90 页"
+  },
+  {
+    "id": "c5-18",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "ARP 的功能",
+    "stem": "ARP 协议的功能是（ ）。",
+    "options": [
+      "根据 IP 地址查询 MAC 地址",
+      "根据 MAC 地址查询 IP 地址",
+      "根据域名查询 IP 地址",
+      "根据 IP 地址查询域名"
+    ],
+    "answer": 0,
+    "exp": "ARP 把网络层 IP 地址解析为链路层 MAC 地址；根据 MAC 查 IP 是 RARP，域名与 IP 互查是 DNS。",
+    "src": "课程 PPT 第 105 页"
+  },
+  {
+    "id": "c5-19",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "跨网段 ARP",
+    "stem": "主机向另一个网段的目的主机发送 IP 数据报时，源主机 ARP 请求解析的是（ ）。",
+    "options": [
+      "目的主机的 MAC 地址",
+      "默认网关接口的 MAC 地址",
+      "源主机自己的 MAC 地址",
+      "DNS 服务器的 MAC 地址"
+    ],
+    "answer": 1,
+    "exp": "跨网段时源主机不能直接广播到目的网段，只能把数据报交给默认网关，所以 ARP 解析的是网关接口的 MAC；IP 目的地址仍是最终主机。",
+    "src": "课程 PPT 第 111–112 页"
+  },
+  {
+    "id": "c5-20",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "DHCP 四步",
+    "stem": "DHCP 客户端获取 IP 地址的正确顺序是（ ）。",
+    "options": [
+      "Offer→Discover→ACK→Request",
+      "Discover→Offer→Request→ACK",
+      "Request→Offer→Discover→ACK",
+      "Discover→Request→Offer→ACK"
+    ],
+    "answer": 1,
+    "exp": "DHCP 四步：发现（Discover）、提供（Offer）、请求（Request）、确认（ACK）。客户端起初源 IP 为 0.0.0.0，目的 255.255.255.255。",
+    "src": "课程 PPT 第 98–100 页"
+  },
+  {
+    "id": "c5-21",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "NAT 的作用",
+    "stem": "NAT 的主要作用是（ ）。",
+    "options": [
+      "把私有地址转换为公网地址，缓解 IPv4 地址不足",
+      "把 MAC 地址转换为 IP 地址",
+      "把域名转换为 IP 地址",
+      "在路由器之间交换路由信息"
+    ],
+    "answer": 0,
+    "exp": "NAT 在出口路由器把内网私有地址（10/8、172.16/12、192.168/16）转换为公网地址，使多台内网主机共享少量公网 IP。",
+    "src": "课程 PPT 第 113–117 页"
+  },
+  {
+    "id": "c5-22",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "NAT 转换",
+    "stem": "端口 NAT 路由器转发外出报文时，通常修改（ ）。",
+    "options": [
+      "只修改源 IP 地址",
+      "只修改源端口号",
+      "修改源 IP 地址和源端口号",
+      "修改目的 IP 地址和目的端口号"
+    ],
+    "answer": 2,
+    "exp": "外出时把“源 IP+源端口”换成“公网 IP+新端口”并记入转换表；回程时再修改目的 IP 和目的端口。只改 IP 不改端口无法区分多台内网主机。",
+    "src": "课程 PPT 第 115 页"
+  },
+  {
+    "id": "c5-23",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "ICMP 的层次",
+    "stem": "ICMP 协议属于（ ）。",
+    "options": [
+      "应用层",
+      "运输层",
+      "网络层",
+      "数据链路层"
+    ],
+    "answer": 2,
+    "exp": "ICMP 报文封装在 IP 数据报中，作为网络层协议工作；它不是传输层协议，也不直接提供应用服务。",
+    "src": "课程 PPT 第 131–134 页"
+  },
+  {
+    "id": "c5-24",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "tracert 原理",
+    "stem": "tracert 逐跳发现路径，主要利用的 ICMP 报文是（ ）。",
+    "options": [
+      "回送请求",
+      "回送应答",
+      "超时报文",
+      "重定向报文"
+    ],
+    "answer": 2,
+    "exp": "tracert 发送不同 TTL 的报文，TTL 到期时路由器返回 ICMP 超时（类型 11）报文，从而逐跳确定路径；ping 才用回送请求/应答。",
+    "src": "课程 PPT 第 140–142 页"
+  },
+  {
+    "id": "c5-25",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "IPv6 地址长度",
+    "stem": "IPv6 地址的长度是（ ）。",
+    "options": [
+      "32 位",
+      "64 位",
+      "128 位",
+      "256 位"
+    ],
+    "answer": 2,
+    "exp": "IPv6 地址 128 位，基本首部固定 40 B，取消首部检验和，中间节点不再分片。",
+    "src": "课程 PPT 第 125 页"
+  },
+  {
+    "id": "c5-26",
+    "ch": "ch5",
+    "type": "single",
+    "level": "基础",
+    "kp": "RIP 最大跳数",
+    "stem": "RIP 协议中，表示目的网络不可达的跳数值是（ ）。",
+    "options": [
+      "15",
+      "16",
+      "30",
+      "255"
+    ],
+    "answer": 1,
+    "exp": "RIP 最大跳数为 15，16 表示不可达；因此 RIP 只适合小型网络。",
+    "src": "课程 PPT 第 171 页"
+  },
+  {
+    "id": "c5-27",
+    "ch": "ch5",
+    "type": "single",
+    "level": "提高",
+    "kp": "BGP 的传输协议",
+    "stem": "BGP 协议使用的运输层协议和端口是（ ）。",
+    "options": [
+      "UDP 520",
+      "TCP 179",
+      "IP 协议号 89",
+      "TCP 80"
+    ],
+    "answer": 1,
+    "exp": "BGP 基于 TCP 179；RIP 基于 UDP 520；OSPF 直接封装在 IP 中，协议号 89。",
+    "src": "课程 PPT 第 178–190 页"
+  },
+  {
+    "id": "c5-28",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "基础",
+    "kp": "虚电路的路径",
+    "stem": "虚电路建立后，同一连接的所有分组都沿同一条逻辑路径转发，因此不会出现乱序。（ ）",
+    "answer": true,
+    "exp": "正确。虚电路先建立连接，沿路径预留资源并保存 VC 号，所有分组按同一路径转发，因而保持顺序。",
+    "src": "课程 PPT 第 13–18 页"
+  },
+  {
+    "id": "c5-29",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "基础",
+    "kp": "路由器的工作层次",
+    "stem": "路由器在转发分组时需要处理到网络层，根据目的 IP 地址查表决定下一跳。（ ）",
+    "answer": true,
+    "exp": "正确。路由器是网络层设备，剥去链路层帧头后读取 IP 首部，按目的 IP 查路由表/转发表，再重新封装链路层帧。",
+    "src": "课程 PPT 第 25–47 页"
+  },
+  {
+    "id": "c5-30",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "提高",
+    "kp": "首部检验和的范围",
+    "stem": "IPv4 首部检验和字段检验整个 IP 数据报，包括首部和数据部分。（ ）",
+    "answer": false,
+    "exp": "错误。IPv4 首部检验和只检验首部，不检验数据部分；数据部分的可靠性由上层协议负责。",
+    "src": "课程 PPT 第 52–54 页"
+  },
+  {
+    "id": "c5-31",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "基础",
+    "kp": "分片重组的位置",
+    "stem": "IP 分片的组装（重组）只在目的主机进行，中间路由器不负责重组。（ ）",
+    "answer": true,
+    "exp": "正确。中间路由器只根据 MTU 分片并转发，目的主机按标识、标志、片偏移把分片重组为原数据报。",
+    "src": "课程 PPT 第 55 页"
+  },
+  {
+    "id": "c5-32",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "提高",
+    "kp": "子网掩码的连续性",
+    "stem": "子网掩码中的 1 可以不连续，例如 255.255.0.255 也是合法的子网掩码。（ ）",
+    "answer": false,
+    "exp": "错误。子网掩码的前缀必须由连续的 1 后接连续的 0 组成；255.255.0.255 的 1 不连续，不合法。",
+    "src": "课程 PPT 第 72 页"
+  },
+  {
+    "id": "c5-33",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "基础",
+    "kp": "CIDR 前缀与地址块",
+    "stem": "CIDR 中前缀越长，地址块越小，路由越具体，因此在最长前缀匹配中优先。（ ）",
+    "answer": true,
+    "exp": "正确。地址块大小 2^(32−p)，p 越大块越小；最长前缀匹配就是选前缀最长、最具体的路由。",
+    "src": "课程 PPT 第 83–87 页"
+  },
+  {
+    "id": "c5-34",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "基础",
+    "kp": "ARP 的请求与应答",
+    "stem": "ARP 请求通常以广播方式发送，ARP 应答通常以单播方式返回。（ ）",
+    "answer": true,
+    "exp": "正确。源主机不知道目标 MAC，只能广播请求（目的 MAC 全 F）；目标主机知道源主机 MAC，直接单播应答。",
+    "src": "课程 PPT 第 107–109 页"
+  },
+  {
+    "id": "c5-35",
+    "ch": "ch5",
+    "type": "judge",
+    "level": "提高",
+    "kp": "NAT 是否改端口",
+    "stem": "端口 NAT 只需要修改 IP 地址，不需要修改端口号，因为 IP 地址足以区分不同内网主机。（ ）",
+    "answer": false,
+    "exp": "错误。多台内网主机可能共用同一个公网 IP，必须靠不同端口号区分不同连接，所以端口 NAT 要同时修改 IP 和端口。",
+    "src": "课程 PPT 第 115 页"
+  },
+  {
+    "id": "c5-36",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "基础",
+    "kp": "网络互联的两大功能",
+    "stem": "网络互联的两个核心功能是【1】和【2】：前者决定走哪条路径，后者把分组实际送往下一跳。",
+    "accept": [
+      [
+        "选路",
+        "路由",
+        "Routing",
+        "路由选择"
+      ],
+      [
+        "转发",
+        "Forwarding"
+      ]
+    ],
+    "exp": "选路生成路由表，转发按表执行；两者分别对应控制平面和数据平面。",
+    "src": "课程 PPT 第 10 页"
+  },
+  {
+    "id": "c5-37",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "基础",
+    "kp": "首部长度的单位",
+    "stem": "IPv4 首部中“首部长度”字段以【1】字节为单位，字段值为 5 表示首部 20 字节。",
+    "accept": [
+      [
+        "4",
+        "四"
+      ]
+    ],
+    "exp": "首部长度单位 4 字节，最小 5（20 B），最大 15（60 B）；总长度单位 1 字节，片偏移单位 8 字节。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c5-38",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "基础",
+    "kp": "片偏移的单位",
+    "stem": "IPv4 首部中“片偏移”字段以【1】字节为单位，表示该片数据在原始数据报中的位置。",
+    "accept": [
+      [
+        "8",
+        "八"
+      ]
+    ],
+    "exp": "片偏移单位 8 字节，所以除最后一片外，每片数据长度必须是 8 的倍数，否则偏移无法用整数表示。",
+    "src": "课程 PPT 第 56 页"
+  },
+  {
+    "id": "c5-39",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "基础",
+    "kp": "/26 的子网掩码",
+    "stem": "前缀长度 /26 对应的子网掩码是【1】。",
+    "accept": [
+      [
+        "255.255.255.192"
+      ]
+    ],
+    "exp": "/26 表示前 26 位为 1，最后一个字节前 2 位为 1，即 11000000=192，所以是 255.255.255.192。",
+    "src": "课程 PPT 第 72 页"
+  },
+  {
+    "id": "c5-40",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "基础",
+    "kp": "私有地址",
+    "stem": "写出三个私有地址块中的任意一个：【1】。",
+    "accept": [
+      [
+        "10.0.0.0/8",
+        "10.0.0.0/8（10.0.0.0-10.255.255.255）",
+        "10.0.0.0",
+        "172.16.0.0/12",
+        "172.16.0.0/12（172.16.0.0-172.31.255.255）",
+        "172.16.0.0",
+        "192.168.0.0/16",
+        "192.168.0.0/16（192.168.0.0-192.168.255.255）",
+        "192.168.0.0"
+      ]
+    ],
+    "exp": "三个私有地址块：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16；它们不会在公网路由，需经 NAT 转换。",
+    "src": "课程 PPT 第 113–117 页"
+  },
+  {
+    "id": "c5-41",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "提高",
+    "kp": "DHCP 四步",
+    "stem": "DHCP 获取地址的四个步骤依次是【1】、【2】、【3】、【4】。",
+    "accept": [
+      [
+        "发现",
+        "Discover",
+        "DHCP Discover",
+        "发现报文"
+      ],
+      [
+        "提供",
+        "Offer",
+        "DHCP Offer",
+        "提供报文"
+      ],
+      [
+        "请求",
+        "Request",
+        "DHCP Request",
+        "请求报文"
+      ],
+      [
+        "确认",
+        "ACK",
+        "DHCP ACK",
+        "确认报文"
+      ]
+    ],
+    "exp": "四步：Discover（发现）→ Offer（提供）→ Request（请求）→ ACK（确认）；客户端起初源 IP 为 0.0.0.0。",
+    "src": "课程 PPT 第 98–100 页"
+  },
+  {
+    "id": "c5-42",
+    "ch": "ch5",
+    "type": "fill",
+    "level": "基础",
+    "kp": "RIP 的跳数限制",
+    "stem": "RIP 协议的最大跳数是【1】，跳数为【2】时表示目的网络不可达。",
+    "accept": [
+      [
+        "15",
+        "十五"
+      ],
+      [
+        "16",
+        "十六"
+      ]
+    ],
+    "exp": "RIP 用跳数作度量，最大 15，16 表示不可达；因此 RIP 只适合小型网络。",
+    "src": "课程 PPT 第 171 页"
+  },
+  {
+    "id": "c5-43",
+    "ch": "ch5",
+    "type": "short",
+    "level": "基础",
+    "kp": "虚电路与数据报的比较",
+    "stem": "从连接建立、路径、顺序、资源预留、可靠性、适用场景六个方面比较虚电路与数据报两种网络服务。",
+    "ref": "① 连接建立：虚电路需先建立逻辑连接，数据报无需。② 路径：虚电路所有分组走同一路径，数据报每个分组独立选路。③ 顺序：虚电路按序到达，数据报可能乱序。④ 资源预留：虚电路可预留带宽/缓冲区，数据报不预留。⑤ 可靠性：虚电路可按连接做确认和重传，数据报把可靠性交给端系统。⑥ 适用场景：虚电路适合连续实时业务，数据报适合突发、间歇的数据业务。IP 采用数据报服务。",
+    "exp": "答题提示：先列六个维度，再一句话点出“IP 是数据报，虚电路是连接服务”；不要只写优缺点。",
+    "src": "课程 PPT 第 12–23 页"
+  },
+  {
+    "id": "c5-44",
+    "ch": "ch5",
+    "type": "short",
+    "level": "提高",
+    "kp": "路由器结构与排队",
+    "stem": "画出/说明路由器的基本结构，并解释输入端口、交换结构、输出端口各自的作用，以及输出端口为什么会排队和丢包。",
+    "ref": "路由器由输入端口、交换结构、输出端口和路由处理器组成。输入端口负责线路端接、数据链路层处理、查转发表，决定分组去哪个输出端口；交换结构把分组从输入端口搬到输出端口，常见有经内存、经总线、经内联网络三种；输出端口负责缓存和调度，把分组送上输出链路。当交换结构送到输出端口的分组速率超过输出链路速率时，分组在输出缓冲区排队；缓冲区满后新到分组被丢弃，这就是输出端口丢包。输入端口也可能因交换结构竞争出现队头阻塞。",
+    "exp": "答题提示：四个部件 + 三种交换结构 + “到达速率 > 输出速率 → 排队 → 溢出丢包”这条因果链。",
+    "src": "课程 PPT 第 25–43 页"
+  },
+  {
+    "id": "c5-45",
+    "ch": "ch5",
+    "type": "short",
+    "level": "提高",
+    "kp": "子网划分的步骤",
+    "stem": "某单位有 C 类地址 201.222.5.0，需要划分至少 20 个子网，每个子网至少 5 台主机。写出子网划分的完整步骤，并给出子网掩码和前 3 个子网。",
+    "ref": "① 确定子网号位数：2^4=16<20，2^5=32≥20，借 5 位。② 确定主机号位数：剩 3 位，2^3−2=6≥5，满足。③ 子网掩码：前 24+5=29 位为 1，即 255.255.255.248（/29）。④ 地址块大小 2^3=8，每块可用 6 个地址。⑤ 前 3 个子网：201.222.5.0/29、201.222.5.8/29、201.222.5.16/29。",
+    "exp": "答题提示：先算 2^n≥子网数，再算 2^h−2≥主机数；最后写掩码、块大小、网络地址。",
+    "src": "课程 PPT 第 80 页"
+  },
+  {
+    "id": "c5-46",
+    "ch": "ch5",
+    "type": "short",
+    "level": "提高",
+    "kp": "CIDR 与最长前缀匹配",
+    "stem": "说明 CIDR 的编址格式、地址块大小的计算方法，以及最长前缀匹配的规则。为什么默认路由 0.0.0.0/0 要最后匹配？",
+    "ref": "CIDR 写成 a.b.c.d/p，p 是网络前缀长度，取消 A/B/C 类固定边界；地址块大小 2^(32−p)，p 越大块越小。路由表项为“网络前缀 + 下一跳”，查表时可能有多个前缀都匹配，选前缀最长、地址块最小、路由最具体的那条，这就是最长前缀匹配。默认路由 0.0.0.0/0 的前缀长度为 0，任何地址都匹配，但最不具体，所以只有其他路由都不匹配时才用它兜底。",
+    "exp": "答题提示：格式 → 块大小公式 → 最长前缀规则 → 默认路由兜底，四步写全。",
+    "src": "课程 PPT 第 82–90 页"
+  },
+  {
+    "id": "c5-47",
+    "ch": "ch5",
+    "type": "short",
+    "level": "提高",
+    "kp": "ARP 工作过程",
+    "stem": "说明主机 A 向同网段主机 B 发送数据时 ARP 的完整过程；若 A、B 在不同网段，ARP 解析的对象有什么变化？",
+    "ref": "同网段：① A 查 ARP 高速缓存，找 B 的 IP-MAC 映射；② 没有就广播 ARP 请求，目的 MAC 为全 F，询问“谁是 B 的 IP，请告诉我你的 MAC”；③ B 收到后单播 ARP 应答，包含自己的 MAC；④ A 把映射写入缓存，封装以太网帧，目的 MAC 为 B，发送数据。跨网段：A 解析的是默认网关接口的 MAC，不是 B 的 MAC；IP 目的地址仍是 B，帧逐跳转发，每一跳重新解析下一跳 MAC。",
+    "exp": "答题提示：同网段“广播请求、单播应答、写缓存”；跨网段“解析网关、IP 不变、MAC 逐跳变”。",
+    "src": "课程 PPT 第 105–112 页"
+  },
+  {
+    "id": "c5-48",
+    "ch": "ch5",
+    "type": "short",
+    "level": "基础",
+    "kp": "DHCP 工作过程",
+    "stem": "说明 DHCP 客户端从无 IP 配置到获得地址的四个步骤，写出每步的源/目的 IP 和端口，并说明 DHCP 还能下发哪些配置。",
+    "ref": "① Discover：客户端 0.0.0.0:68 → 255.255.255.255:67，广播寻找服务器。② Offer：服务器 67 → 客户端 68，提供可用 IP 和租期。③ Request：客户端 0.0.0.0:68 → 255.255.255.255:67，请求使用该地址。④ ACK：服务器 67 → 客户端 68，确认分配。DHCP 还能下发子网掩码、默认网关、DNS 服务器地址。",
+    "exp": "答题提示：四步名称 + 方向 + 端口 67/68；最后补“掩码、网关、DNS”三项。",
+    "src": "课程 PPT 第 98–101 页"
+  },
+  {
+    "id": "c5-49",
+    "ch": "ch5",
+    "type": "short",
+    "level": "提高",
+    "kp": "NAT 原理与争议",
+    "stem": "说明 NAT 的基本原理（以家庭网络为例），解释端口 NAT 为什么必须同时修改 IP 和端口，并简述 NAT 的主要争议。",
+    "ref": "家庭内网使用 10.0.0.0/24 等私有地址，出口路由器有一个公网地址。内网主机外出时，NAT 把“源 IP+源端口”替换为“公网 IP+新端口”，并记入转换表；回程报文按目的 IP+端口查表，反向替换回内网地址和端口。多台内网主机共用公网 IP 时，只有同时改端口才能区分不同连接，所以端口 NAT 必须改 IP 和端口。争议：端口号本来用于进程编址而非主机编址；路由器只应处理到第三层，NAT 却检查第四层端口；破坏端到端原则，使外部主机不能主动访问内网主机。",
+    "exp": "答题提示：外出换源、回程换目的；端口用于区分连接；争议写“破坏端到端、违反分层、端口语义”。",
+    "src": "课程 PPT 第 113–122 页"
+  },
+  {
+    "id": "c5-50",
+    "ch": "ch5",
+    "type": "short",
+    "level": "挑战",
+    "kp": "RIP、OSPF、BGP 的比较",
+    "stem": "从协议类型、算法、交换信息范围、度量、传输协议、适用网络六个方面比较 RIP、OSPF、BGP，并说明 BGP 为什么只求“较好路由”而不是“最佳路由”。",
+    "ref": "RIP：IGP，距离向量，只在相邻路由器间交换整个路由表，度量是跳数（最大 15），基于 UDP 520，适合小型网络。OSPF：IGP，链路状态，用 Dijkstra，向本 AS 内所有路由器泛洪链路状态，度量是最小代价，直接封装在 IP 中（协议号 89），适合大型网络。BGP：EGP，路径向量，在 BGP 发言人之间交换路径向量，度量是可达性/AS 路径，基于 TCP 179，用于 AS 之间。BGP 只求较好路由：AS 间路由选择受商业策略、安全、政治等因素影响，且全球路由规模巨大，追求“最佳”既不现实也无统一度量，能到达且不兜圈子即可。",
+    "exp": "答题提示：三种协议各写六项；BGP 的理由抓“策略 > 度量、规模大、无统一代价”。",
+    "src": "课程 PPT 第 171–191 页；王道第 4 章 p.184–202"
+  },
+  {
+    "id": "c6-01",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "网络拥塞的定义",
+    "stem": "下列对网络拥塞的描述，最准确的是（ ）。",
+    "options": [
+      "网络中出现了丢包",
+      "接收方的接收缓存不足",
+      "对网络资源的需求超过可用部分，吞吐量随输入负荷增大而下降",
+      "某条链路的带宽太小"
+    ],
+    "answer": 2,
+    "exp": "拥塞的定义强调“需求超过资源可用部分”，结果是性能明显变坏、吞吐量随负载增大而下降，最坏系统崩溃。丢包、缓存不足、带宽不足都可能是成因或表现，但都不是完整定义。",
+    "src": "课程 PPT 第 6 页"
+  },
+  {
+    "id": "c6-02",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "拥塞产生的条件",
+    "stem": "出现网络拥塞的条件可以概括为（ ）。",
+    "options": [
+      "单条链路的误码率升高",
+      "对资源的总需求超过可用资源",
+      "接收方通告的窗口为零",
+      "路由器的 CPU 利用率很低"
+    ],
+    "answer": 1,
+    "exp": "PPT 第 7 页把条件写成“∑ 对资源需求 > 可用资源”。误码率、零窗口、CPU 空闲都不是拥塞的充要条件；零窗口是流量控制，不是拥塞控制。",
+    "src": "课程 PPT 第 7 页"
+  },
+  {
+    "id": "c6-03",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "拥塞控制与流量控制",
+    "stem": "关于拥塞控制和流量控制，下列说法正确的是（ ）。",
+    "options": [
+      "两者完全等价，只是叫法不同",
+      "流量控制靠 rwnd 限制发送方，拥塞控制靠 cwnd 限制发送方",
+      "拥塞控制只作用于 UDP",
+      "流量控制由路由器完成，拥塞控制由接收方完成"
+    ],
+    "answer": 1,
+    "exp": "流量控制解决“接收方来不及收”，用接收方通告的 rwnd；拥塞控制解决“网络来不及传”，用发送方维护的 cwnd。发送窗口取 min(rwnd, cwnd)。",
+    "src": "课程 PPT 第 9、43、73 页"
+  },
+  {
+    "id": "c6-04",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "开环与闭环控制",
+    "stem": "TCP 根据超时和重复 ACK 调整拥塞窗口，这种控制方式属于（ ）。",
+    "options": [
+      "开环控制",
+      "闭环控制",
+      "静态资源预留",
+      "网络辅助控制"
+    ],
+    "answer": 1,
+    "exp": "TCP 先测量网络状态（超时、重复 ACK），再反馈调整 cwnd，符合“测量—反馈—调整”的闭环控制。开环是事先设计、运行中不改正；ECN 才属于网络辅助控制。",
+    "src": "课程 PPT 第 13、43 页"
+  },
+  {
+    "id": "c6-05",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "端到端与网络辅助控制",
+    "stem": "ECN 由路由器在 IP 首部标记拥塞，接收方再通过 ACK 通知发送方。它属于（ ）。",
+    "options": [
+      "端到端控制",
+      "网络辅助控制",
+      "开环控制",
+      "静态资源预留"
+    ],
+    "answer": 1,
+    "exp": "ECN 中路由器直接参与拥塞标记，属于“经由接收方的网络反馈”，即网络辅助控制。传统 TCP 只靠丢包/时延判断，才是端到端控制。",
+    "src": "课程 PPT 第 18–19、39–41 页"
+  },
+  {
+    "id": "c6-06",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "拥塞避免与拥塞控制",
+    "stem": "下列算法或机制中，更偏向“拥塞避免（事先预防）”的是（ ）。",
+    "options": [
+      "RED",
+      "TCP Reno 的快重传",
+      "超时重传",
+      "慢开始"
+    ],
+    "answer": 0,
+    "exp": "PPT 第 20 页把 RED、TCP Vegas 列为拥塞避免的实例，把 TCP Reno 快速重传列为拥塞控制的实例。RED 在队列未满时提前按概率丢弃，属于事先预防。",
+    "src": "课程 PPT 第 20 页"
+  },
+  {
+    "id": "c6-07",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "FIFO 尾部丢弃的后果",
+    "stem": "FIFO 队列采用尾部丢弃时，下列哪项不是它可能带来的后果？（ ）",
+    "options": [
+      "一连串分组的丢失",
+      "发送方超时重传",
+      "多条 TCP 连接同时进入慢开始",
+      "彻底消除全局同步"
+    ],
+    "answer": 3,
+    "exp": "尾部丢弃不区分流，队列满时所有分组一起丢，会导致一连串丢包、超时重传和多条连接同时慢开始，从而引发（而不是消除）全局同步。",
+    "src": "课程 PPT 第 25、28–29 页"
+  },
+  {
+    "id": "c6-08",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "全局同步",
+    "stem": "所谓全局同步，指的是（ ）。",
+    "options": [
+      "所有路由器的时钟同步",
+      "多条 TCP 连接同时降速、又同时提速，导致吞吐量剧烈振荡",
+      "所有主机使用同一个初始序号",
+      "所有链路的带宽被平均分配"
+    ],
+    "answer": 1,
+    "exp": "尾部丢弃让多条 TCP 同时超时进入慢开始，随后又同时提速，队列长度和吞吐量周期性大幅波动，这就是全局同步。",
+    "src": "课程 PPT 第 28–29 页"
+  },
+  {
+    "id": "c6-09",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "RED 的三个区间",
+    "stem": "RED 路由器中，当平均队列长度介于最小门限 THmin 和最大门限 THmax 之间时，对到达分组的处理是（ ）。",
+    "options": [
+      "直接入队",
+      "直接丢弃",
+      "以概率 p 丢弃",
+      "标记后转发"
+    ],
+    "answer": 2,
+    "exp": "RED 三区：小于 THmin 入队；大于 THmax 直接丢弃；介于两者之间以概率 p 丢弃。标记后转发是 ECN 的做法。",
+    "src": "课程 PPT 第 34–36 页"
+  },
+  {
+    "id": "c6-10",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "ECN 的标记位置",
+    "stem": "ECN 使用 IP 首部中的几位来记录拥塞？（ ）",
+    "options": [
+      "1 位",
+      "2 位",
+      "3 位",
+      "4 位"
+    ],
+    "answer": 1,
+    "exp": "ECN 在 IP 首部使用 2 位记录拥塞；在 TCP 首部使用 CWR 和 ECE 两位配合。",
+    "src": "课程 PPT 第 39–40 页"
+  },
+  {
+    "id": "c6-11",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "拥塞窗口的维护者",
+    "stem": "TCP 的拥塞窗口 cwnd 由谁维护？（ ）",
+    "options": [
+      "接收方",
+      "发送方",
+      "中间路由器",
+      "DNS 服务器"
+    ],
+    "answer": 1,
+    "exp": "cwnd 是发送方根据网络拥塞状况自行维护的动态变量；接收方通告的是 rwnd。两者共同决定发送窗口。",
+    "src": "课程 PPT 第 43 页"
+  },
+  {
+    "id": "c6-12",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "发送窗口的计算",
+    "stem": "某 TCP 连接 cwnd=12 KB，接收方通告 rwnd=8 KB，则发送窗口为（ ）。",
+    "options": [
+      "4 KB",
+      "8 KB",
+      "12 KB",
+      "20 KB"
+    ],
+    "answer": 1,
+    "exp": "发送窗口=min(rwnd,cwnd)=min(8,12)=8 KB。此时 rwnd<cwnd，是接收方能力在限制。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c6-13",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "慢开始的窗口增量",
+    "stem": "慢开始阶段，发送方每收到一个对新报文段的确认，cwnd 的增加量是（ ）。",
+    "options": [
+      "1 个字节",
+      "min(N, SMSS)",
+      "SMSS 的 2 倍",
+      "cwnd 的 1/2"
+    ],
+    "answer": 1,
+    "exp": "N 是新确认的字节数，每次增加 min(N,SMSS)，最多一个 SMSS。一个 RTT 内确认完整个窗口，窗口近似翻倍。",
+    "src": "课程 PPT 第 48 页"
+  },
+  {
+    "id": "c6-14",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "慢开始的“慢”",
+    "stem": "慢开始算法被称为“慢”，主要原因是（ ）。",
+    "options": [
+      "窗口每个 RTT 只增加 1",
+      "初始拥塞窗口只有 1 个 MSS，先试探网络",
+      "它的增长速度比拥塞避免还慢",
+      "它必须等待超时才发送"
+    ],
+    "answer": 1,
+    "exp": "慢开始的“慢”指起点小、先发 1 个报文段试探，而不是增长慢；它每个 RTT 翻倍，实际上是指数增长。每个 RTT 加 1 是拥塞避免。",
+    "src": "课程 PPT 第 47、51 页"
+  },
+  {
+    "id": "c6-15",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "慢开始门限的作用",
+    "stem": "慢开始门限 ssthresh 的作用是（ ）。",
+    "options": [
+      "决定接收方的缓存大小",
+      "作为慢开始与拥塞避免的分界",
+      "表示链路带宽",
+      "表示重传计时器的超时时间"
+    ],
+    "answer": 1,
+    "exp": "cwnd<ssthresh 用慢开始，cwnd>ssthresh 用拥塞避免，cwnd=ssthresh 时两者都可。它是两种增长算法的分界线。",
+    "src": "课程 PPT 第 53 页"
+  },
+  {
+    "id": "c6-16",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "拥塞避免的增长方式",
+    "stem": "拥塞避免阶段，cwnd 的增长规律是（ ）。",
+    "options": [
+      "每收到一个 ACK 加 1",
+      "每经过一个 RTT 加 1",
+      "每个 RTT 翻倍",
+      "始终保持不变"
+    ],
+    "answer": 1,
+    "exp": "拥塞避免是加法增大 AI：每经过一个 RTT，不管收到多少 ACK，cwnd 只加 1，呈线性增长。每 ACK 加 1 是慢开始。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c6-17",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "超时后的窗口调整",
+    "stem": "TCP 在 cwnd=24 MSS 时发生超时，按 Reno 算法，新的 ssthresh 和 cwnd 分别是（ ）。",
+    "options": [
+      "12，1",
+      "12，12",
+      "24，1",
+      "6，1"
+    ],
+    "answer": 0,
+    "exp": "超时：ssthresh=max(cwnd/2,2)=12，cwnd=1，重新慢开始。3-ACK 才是 ssthresh=12、cwnd=12。",
+    "src": "课程 PPT 第 56 页"
+  },
+  {
+    "id": "c6-18",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "三重复 ACK 后的快恢复",
+    "stem": "Reno 算法中，cwnd=16 MSS 时收到 3 个重复 ACK，快恢复后的 cwnd 和 ssthresh 是（ ）。",
+    "options": [
+      "1，8",
+      "8，16",
+      "8，8",
+      "16，16"
+    ],
+    "answer": 2,
+    "exp": "快恢复：ssthresh=cwnd/2=8，cwnd=ssthresh=8，随后进入拥塞避免。只有超时才把 cwnd 置 1。",
+    "src": "课程 PPT 第 69、71 页"
+  },
+  {
+    "id": "c6-19",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "快重传的触发条件",
+    "stem": "快重传算法要求发送方在什么情况下立即重传？（ ）",
+    "options": [
+      "重传计时器超时",
+      "连续收到 3 个对同一个报文段的重复确认",
+      "收到 1 个重复确认",
+      "接收方窗口变为 0"
+    ],
+    "answer": 1,
+    "exp": "连续收到 3 个对同一个报文段的重复确认，说明只是个别报文段丢失，发送方立即快重传，不必等超时。",
+    "src": "课程 PPT 第 67 页"
+  },
+  {
+    "id": "c6-20",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "AIMD 的含义",
+    "stem": "AIMD 算法中，“AI”和“MD”分别指（ ）。",
+    "options": [
+      "加法增大、乘法减小",
+      "乘法增大、加法减小",
+      "自适应增加、手动减少",
+      "平均增加、最大减少"
+    ],
+    "answer": 0,
+    "exp": "AI=Additive Increase，加法增大，拥塞避免阶段每 RTT 加 1；MD=Multiplicative Decrease，乘法减小，丢包时窗口减半。",
+    "src": "课程 PPT 第 69 页"
+  },
+  {
+    "id": "c6-21",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "cwnd 曲线的事件识别",
+    "stem": "某 Reno 连接的 cwnd 在第 16 轮从 42 降到 21，第 22 轮从 29 降到 1。下列判断正确的是（ ）。",
+    "options": [
+      "第 16 轮超时，第 22 轮 3-ACK",
+      "第 16 轮 3-ACK，第 22 轮超时",
+      "两轮都是超时",
+      "两轮都是 3-ACK"
+    ],
+    "answer": 1,
+    "exp": "3-ACK 只把窗口减半（42→21），超时才把窗口打回 1（29→1）。因此第 16 轮是 3-ACK，第 22 轮是超时。",
+    "src": "课程 PPT 第 66–71 页；2017 级 A 卷第四题"
+  },
+  {
+    "id": "c6-22",
+    "ch": "ch6",
+    "type": "single",
+    "level": "挑战",
+    "kp": "AIMD 平均吞吐量",
+    "stem": "某 TCP 连接 W_max=16 MSS，MSS=1 KB，RTT=10 ms，窗口在 W_max/2 与 W_max 之间锯齿波动。长期平均吞吐量约为（ ）。",
+    "options": [
+      "6.4 Mbps",
+      "8 Mbps",
+      "9.6 Mbps",
+      "12.8 Mbps"
+    ],
+    "answer": 2,
+    "exp": "平均窗口=0.75×16=12 MSS=12 KB；吞吐量=12×8 Kbit÷0.01 s=9.6 Mbps。",
+    "src": "课程 PPT 第 74 页；据作业题 3 公式整理"
+  },
+  {
+    "id": "c6-23",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "Reno 的公平性",
+    "stem": "两条 TCP Reno 连接共享一条瓶颈链路，一条 RTT=10 ms，另一条 RTT=100 ms。长期来看（ ）。",
+    "options": [
+      "两条连接一定各占一半带宽",
+      "短 RTT 连接更占优势，吞吐量更大",
+      "长 RTT 连接更占优势",
+      "两条连接都无法发送"
+    ],
+    "answer": 1,
+    "exp": "发送速率≈cwnd/RTT，短 RTT 流在同样窗口下速率更高，而且窗口增长更快，因此更占优势；Reno 对 RTT 不同的流并不真正公平。",
+    "src": "课程 PPT 第 74 页"
+  },
+  {
+    "id": "c6-24",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "慢开始的时间计算",
+    "stem": "初始 cwnd=1 MSS，ssthresh=32 MSS，RTT=2 ms。不出现丢包时，cwnd 增长到 32 MSS 需要（ ）。",
+    "options": [
+      "4 ms",
+      "8 ms",
+      "10 ms",
+      "12 ms"
+    ],
+    "answer": 2,
+    "exp": "慢开始 cwnd 依次为 1、2、4、8、16、32，经过 5 个 RTT；5×2 ms=10 ms。",
+    "src": "课程 PPT 第 48–53 页；王道 p.240"
+  },
+  {
+    "id": "c6-25",
+    "ch": "ch6",
+    "type": "single",
+    "level": "提高",
+    "kp": "拥塞避免的时间计算",
+    "stem": "cwnd=16 MSS 时进入拥塞避免，RTT=5 ms。经过 8 个 RTT 后 cwnd 变为（ ）。",
+    "options": [
+      "20 MSS",
+      "24 MSS",
+      "32 MSS",
+      "48 MSS"
+    ],
+    "answer": 1,
+    "exp": "拥塞避免每 RTT 加 1：16+8=24 MSS。若误用慢开始翻倍，会得到 4096，显然不对。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c6-26",
+    "ch": "ch6",
+    "type": "single",
+    "level": "基础",
+    "kp": "发送窗口与 rwnd",
+    "stem": "某 TCP 连接 cwnd=10 KB，接收方通告 rwnd=6 KB，则发送方最多能发送多少未确认数据？（ ）",
+    "options": [
+      "4 KB",
+      "6 KB",
+      "10 KB",
+      "16 KB"
+    ],
+    "answer": 1,
+    "exp": "发送窗口=min(rwnd,cwnd)=min(6,10)=6 KB，此时接收方能力是瓶颈。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c6-27",
+    "ch": "ch6",
+    "type": "single",
+    "level": "挑战",
+    "kp": "cwnd 序列的推算",
+    "stem": "初始 ssthresh=32 MSS，cwnd 从 1 开始，不丢包。第 6 轮 cwnd=32，此后进入拥塞避免。第 8 轮结束时 cwnd 为（ ）。",
+    "options": [
+      "32 MSS",
+      "33 MSS",
+      "34 MSS",
+      "36 MSS"
+    ],
+    "answer": 2,
+    "exp": "第 6 轮 cwnd=32，第 7 轮 33，第 8 轮 34；拥塞避免每 RTT 只加 1。",
+    "src": "课程 PPT 第 53–54 页"
+  },
+  {
+    "id": "c6-28",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "基础",
+    "kp": "拥塞控制与流量控制",
+    "stem": "拥塞控制和流量控制是同一个概念，都是为了防止接收方缓存溢出。（ ）",
+    "answer": false,
+    "exp": "错。流量控制防止接收方缓存溢出，靠 rwnd；拥塞控制防止网络过载，靠 cwnd。两者作用对象不同。",
+    "src": "课程 PPT 第 9、73 页"
+  },
+  {
+    "id": "c6-29",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "基础",
+    "kp": "慢开始的增长规律",
+    "stem": "慢开始阶段，拥塞窗口随着传输轮次按指数规律增长。（ ）",
+    "answer": true,
+    "exp": "正确。每个新 ACK 使 cwnd 加 1，一个 RTT 内确认完整个窗口，窗口近似翻倍，因此按指数增长。",
+    "src": "课程 PPT 第 50–51 页"
+  },
+  {
+    "id": "c6-30",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "提高",
+    "kp": "超时后的门限",
+    "stem": "发生超时后，新的慢开始门限 ssthresh 等于旧门限值的一半。（ ）",
+    "answer": false,
+    "exp": "错。ssthresh=max(当前 cwnd/2, 2)，取的是“当前拥塞窗口”的一半，不是旧门限的一半。",
+    "src": "课程 PPT 第 56 页；王道 p.242"
+  },
+  {
+    "id": "c6-31",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "提高",
+    "kp": "Reno 的 3-ACK 处理",
+    "stem": "Reno 算法收到 3 个重复 ACK 后，会把 cwnd 置为 1 并重新执行慢开始。（ ）",
+    "answer": false,
+    "exp": "错。Reno 收到 3-ACK 执行快恢复：ssthresh=cwnd/2，cwnd=ssthresh，直接进入拥塞避免；把 cwnd 置 1 的是超时，或 Tahoe 对 3-ACK 的处理。",
+    "src": "课程 PPT 第 69 页"
+  },
+  {
+    "id": "c6-32",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "提高",
+    "kp": "快重传与计时器",
+    "stem": "快重传算法一旦触发，就取消了重传计时器，不再需要超时重传。（ ）",
+    "answer": false,
+    "exp": "错。快重传只是“更早重传”，重传计时器仍然保留；超时机制依然有效。",
+    "src": "课程 PPT 第 67 页"
+  },
+  {
+    "id": "c6-33",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "基础",
+    "kp": "RED 的丢弃时机",
+    "stem": "RED 只在队列完全满时才丢弃到达的分组。（ ）",
+    "answer": false,
+    "exp": "错。RED 在平均队列长度超过最小门限后就按概率提前丢弃，队列全满才丢是尾部丢弃。",
+    "src": "课程 PPT 第 34–36 页"
+  },
+  {
+    "id": "c6-34",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "提高",
+    "kp": "ECN 的部署条件",
+    "stem": "ECN 需要路由器和终端都支持，才能在 IP 首部标记并在 TCP 中回传拥塞信息。（ ）",
+    "answer": true,
+    "exp": "正确。ECN 需要端到端支持：路由器在 IP 首部标记，接收方通过 ACK 回传，发送方据此降窗。",
+    "src": "课程 PPT 第 39–41 页"
+  },
+  {
+    "id": "c6-35",
+    "ch": "ch6",
+    "type": "judge",
+    "level": "基础",
+    "kp": "拥塞避免的作用",
+    "stem": "拥塞避免可以让网络完全避免发生拥塞。（ ）",
+    "answer": false,
+    "exp": "错。PPT 第 54 页明确：拥塞避免并非完全避免拥塞，只是让 cwnd 增长得缓慢些，使网络不容易出现拥塞。",
+    "src": "课程 PPT 第 54 页"
+  },
+  {
+    "id": "c6-36",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "基础",
+    "kp": "拥塞产生的条件",
+    "stem": "出现网络拥塞的条件可以概括为：∑ 对资源需求 > 【1】。",
+    "accept": [
+      [
+        "可用资源",
+        "可用部分",
+        "资源可用部分"
+      ]
+    ],
+    "exp": "当对网络中某资源的总需求超过该资源所能提供的可用部分时，网络性能明显变坏，发生拥塞。",
+    "src": "课程 PPT 第 7 页"
+  },
+  {
+    "id": "c6-37",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "基础",
+    "kp": "Reno 的四个过程",
+    "stem": "TCP Reno 拥塞控制的四个基本过程是：慢开始、拥塞避免、【1】、快恢复。",
+    "accept": [
+      [
+        "快重传",
+        "快速重传",
+        "fast retransmit",
+        "Fast Retransmit"
+      ]
+    ],
+    "exp": "Reno 四过程：慢开始（slow-start）、拥塞避免（congestion avoidance）、快重传（fast retransmit）、快恢复（fast recovery）。",
+    "src": "课程 PPT 第 46 页"
+  },
+  {
+    "id": "c6-38",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "提高",
+    "kp": "超时后的门限公式",
+    "stem": "发生超时后，ssthresh = max(【1】, 2)，cwnd = 1。",
+    "accept": [
+      [
+        "cwnd/2",
+        "cwnd / 2",
+        "当前拥塞窗口/2",
+        "当前拥塞窗口的一半",
+        "拥塞窗口的一半"
+      ]
+    ],
+    "exp": "超时后门限取当前拥塞窗口的一半，且至少为 2；随后 cwnd 置 1，重新慢开始。",
+    "src": "课程 PPT 第 56 页"
+  },
+  {
+    "id": "c6-39",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "基础",
+    "kp": "快重传的触发条件",
+    "stem": "快重传算法规定，发送方只要连续收到【1】个对同一个报文段的重复确认，就立即重传该报文段。",
+    "accept": [
+      [
+        "3",
+        "三",
+        "三个",
+        "3 个"
+      ]
+    ],
+    "exp": "连续 3 个重复 ACK 说明只是个别报文段丢失，网络仍在转发，因此立即快重传，不必等超时。",
+    "src": "课程 PPT 第 67 页"
+  },
+  {
+    "id": "c6-40",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "基础",
+    "kp": "发送窗口的上限",
+    "stem": "TCP 发送窗口的上限值 = Min [【1】]。",
+    "accept": [
+      [
+        "rwnd, cwnd",
+        "rwnd，cwnd",
+        "rwnd 和 cwnd",
+        "接收方窗口和拥塞窗口",
+        "接收窗口, 拥塞窗口"
+      ]
+    ],
+    "exp": "发送窗口同时受接收方通告窗口 rwnd 和拥塞窗口 cwnd 限制，取两者较小值。",
+    "src": "课程 PPT 第 73 页"
+  },
+  {
+    "id": "c6-41",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "提高",
+    "kp": "AIMD 的含义",
+    "stem": "AIMD 算法中，AI 指【1】，MD 指【2】。",
+    "accept": [
+      [
+        "加法增大",
+        "加性增",
+        "Additive Increase"
+      ],
+      [
+        "乘法减小",
+        "乘性减",
+        "Multiplicative Decrease"
+      ]
+    ],
+    "exp": "AI=Additive Increase，每个 RTT 窗口加 1；MD=Multiplicative Decrease，丢包时窗口减半。",
+    "src": "课程 PPT 第 69 页"
+  },
+  {
+    "id": "c6-42",
+    "ch": "ch6",
+    "type": "fill",
+    "level": "提高",
+    "kp": "RED 的丢弃概率",
+    "stem": "RED 中，当平均队列长度小于最小门限时，丢弃概率 p = 【1】。",
+    "accept": [
+      [
+        "0",
+        "零"
+      ]
+    ],
+    "exp": "RED 三区：小于最小门限入队，p=0；大于最大门限丢弃，p=1；介于两者之间 0<p<1。",
+    "src": "课程 PPT 第 36 页"
+  },
+  {
+    "id": "c6-43",
+    "ch": "ch6",
+    "type": "short",
+    "level": "基础",
+    "kp": "拥塞的成因与代价",
+    "stem": "简述网络拥塞的主要成因和代价。",
+    "ref": "成因：① 结点缓存容量太小；② 链路容量不足；③ 处理机处理速率太慢；④ 拥塞本身会进一步加剧拥塞（丢包引起重传，重传又增加负载）。根本条件是 ∑ 对资源需求 > 可用资源。代价：① 时延增加，数据在队列中排队更久；② 丢包严重，缓冲区满后新到数据被丢弃；③ 吞吐量下降，有效数据传输率降低；④ 连接重传频繁，TCP 误以为丢包是网络错误而触发慢开始。最坏情况是死锁，吞吐量降为 0。",
+    "exp": "答题提示：成因按“缓存、链路、处理机、正反馈”四条写，代价按“时延、丢包、吞吐量、重传”四条写，最后补一句“最坏死锁”。",
+    "src": "课程 PPT 第 6–8 页"
+  },
+  {
+    "id": "c6-44",
+    "ch": "ch6",
+    "type": "short",
+    "level": "基础",
+    "kp": "拥塞控制与流量控制的区别",
+    "stem": "说明拥塞控制与流量控制的区别与联系。",
+    "ref": "区别：流量控制解决“接收方来不及收”，防止接收缓存溢出，靠接收方通告的 rwnd 限制发送方；拥塞控制解决“网络来不及传”，防止链路和结点过载，靠发送方维护的 cwnd 限制发送方。联系：两者最终都作用在发送窗口上，发送窗口=min(rwnd,cwnd)；rwnd<cwnd 时接收方是瓶颈，cwnd<rwnd 时网络是瓶颈。",
+    "exp": "答题提示：先分别说“防谁溢出”，再说 rwnd/cwnd，最后写 min 公式和“谁小谁限制”。",
+    "src": "课程 PPT 第 9、43、73 页"
+  },
+  {
+    "id": "c6-45",
+    "ch": "ch6",
+    "type": "short",
+    "level": "提高",
+    "kp": "慢开始与拥塞避免的过程",
+    "stem": "说明 TCP 慢开始和拥塞避免的工作过程，并写出 cwnd 的变化规律。",
+    "ref": "慢开始：cwnd 初始为 1 MSS；每收到一个对新报文段的确认，cwnd 增加 min(N,SMSS)，一个 RTT 内确认完整个窗口，cwnd 近似翻倍，呈指数增长；当 cwnd 达到 ssthresh 时转拥塞避免。拥塞避免：每经过一个 RTT，不管收到多少 ACK，cwnd 只加 1，呈线性增长（加法增大 AI）。两者由 ssthresh 分界：cwnd<ssthresh 用慢开始，cwnd>ssthresh 用拥塞避免，cwnd=ssthresh 时两者都可。",
+    "exp": "答题提示：慢开始强调“每 ACK 加 1、每 RTT 翻倍”，拥塞避免强调“每 RTT 加 1”，最后补 ssthresh 的分界规则。",
+    "src": "课程 PPT 第 47–54 页"
+  },
+  {
+    "id": "c6-46",
+    "ch": "ch6",
+    "type": "short",
+    "level": "提高",
+    "kp": "超时与三重复 ACK 的处理",
+    "stem": "TCP 遇到超时和遇到 3 个重复 ACK 时，分别如何处理？Reno 与 Tahoe 有何不同？",
+    "ref": "超时：ssthresh=max(cwnd/2,2)，cwnd=1，重新执行慢开始，属于“急刹车”。3 个重复 ACK：说明网络还能转发，只是个别报文段丢失；发送方立即快重传，并执行快恢复：ssthresh=cwnd/2，cwnd=ssthresh，直接进入拥塞避免，属于“轻刹车”。Reno 区分这两种信号；Tahoe 不区分，收到 3-ACK 也把 cwnd 置 1，重新慢开始。",
+    "exp": "答题提示：先写两套公式，再点出“超时归 1、3-ACK 减半”，最后用一句话区分 Reno/Tahoe。",
+    "src": "课程 PPT 第 56、67–69 页"
+  },
+  {
+    "id": "c6-47",
+    "ch": "ch6",
+    "type": "short",
+    "level": "提高",
+    "kp": "快重传与快恢复",
+    "stem": "简述快重传和快恢复的工作过程，并说明它们对网络吞吐量的意义。",
+    "ref": "快重传：接收方收到失序报文段时立即发出重复确认；发送方连续收到 3 个对同一个报文段的重复确认，就立即重传该报文段，不必等到重传计时器超时。快恢复：发送方把 ssthresh 设为当前 cwnd/2，把 cwnd 设为 ssthresh，随后直接执行拥塞避免，而不是回到 1 重新慢开始。意义：避免因个别丢包而长时间等待超时，也避免窗口骤降到 1，可使整个网络吞吐量提高约 20%。注意快重传并不取消重传计时器。",
+    "exp": "答题提示：按“接收方发重复确认—发送方收 3 个重复 ACK—立即重传—减半后拥塞避免”的顺序写。",
+    "src": "课程 PPT 第 67–69 页"
+  },
+  {
+    "id": "c6-48",
+    "ch": "ch6",
+    "type": "short",
+    "level": "挑战",
+    "kp": "AIMD 与公平性",
+    "stem": "说明 AIMD 的含义，并分析 TCP Reno 在多流竞争时的公平性。",
+    "ref": "AIMD：加法增大 AI，拥塞避免阶段每 RTT 窗口加 1；乘法减小 MD，丢包时窗口减半。二者合成 AIMD，使窗口呈锯齿状波动。吞吐量：平均窗口约为 0.75 W_max，平均吞吐量≈0.75 W_max×MSS/RTT。公平性：Reno 在多个连接竞争带宽时不能实现真正公平；短 RTT 流恢复更快、窗口增长更快，且同样窗口下速率≈cwnd/RTT 更高，因此更占优势；长 RTT 流增长慢、吞吐量受限，容易被压制。",
+    "exp": "答题提示：先解释 AI、MD，再写 0.75 公式，最后用“速率≈cwnd/RTT”说明短 RTT 流占优。",
+    "src": "课程 PPT 第 69、74 页"
+  },
+  {
+    "id": "c6-49",
+    "ch": "ch6",
+    "type": "short",
+    "level": "挑战",
+    "kp": "RED 与 ECN",
+    "stem": "简述 RED 的基本原理，并说明 ECN 与 RED 的区别。",
+    "ref": "RED：路由器维护最小门限 THmin 和最大门限 THmax，先计算平均队列长度；小于 THmin 时入队，大于 THmax 时直接丢弃，介于两者之间以概率 p 丢弃。目的是在队列未满时提前、随机地丢弃少数分组，让少数连接先降速，避免所有连接同时撞上满队列，缓解全局同步。ECN：路由器在 IP 首部用 2 位做拥塞标记，尽量不丢包；接收方通过 ACK 把标记回传，发送方据此减小 cwnd。区别：RED 实际丢包，ECN 只标记不丢（或尽量不丢），需要端到端支持。",
+    "exp": "答题提示：RED 按三个区间写，ECN 按“IP 2 位标记 + ACK 回传 + 发送方降窗”写，最后一句点出“丢 vs 标记”。",
+    "src": "课程 PPT 第 33–41 页；王道 p.246"
+  },
+  {
+    "id": "c6-50",
+    "ch": "ch6",
+    "type": "short",
+    "level": "挑战",
+    "kp": "cwnd 曲线综合计算",
+    "stem": "TCP Reno 初始 ssthresh=32 MSS，cwnd 从 1 开始。cwnd 增长到 40 时发生超时；之后重新慢开始，cwnd 增长到 24 时收到 3 个重复 ACK。求两次事件后的 ssthresh，并写出第 24 轮时的 cwnd。",
+    "ref": "慢开始第 1～5 轮：1、2、4、8、16；第 6 轮 cwnd=32，转拥塞避免，第 6～14 轮为 32、33、…、40，第 14 轮超时。超时：ssthresh=40/2=20，cwnd=1。第 15～19 轮慢开始：1、2、4、8、16；第 20 轮 cwnd=20，转拥塞避免；第 21～24 轮：21、22、23、24。第 24 轮 cwnd=24 时收到 3-ACK，快恢复：ssthresh=24/2=12，cwnd=12。",
+    "exp": "易错点：① 超时门限取当前 cwnd=40 的一半，不是初始 32 的一半；② 20 是门限，达到后转拥塞避免；③ 3-ACK 只减半，不回到 1。",
+    "src": "课程 PPT 第 56–71 页；据 2021 级 A 卷第七题改编"
+  }
+];
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'jw_qbank_v1';
+  var THEME_KEY = 'jw_qbank_theme_v1';
+  var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  var TYPE_LABEL = { single: '单项选择', judge: '判断题', fill: '填空题', short: '简答与计算' };
+  var TYPE_TAG = { single: 'soft', judge: 'ext', fill: 'cold', short: 'high' };
+  var AUTO = { single: true, judge: true, fill: true };
+  var FILTERS = [
+    { id: 'all', label: '全部' },
+    { id: 'single', label: '选择题' },
+    { id: 'judge', label: '判断题' },
+    { id: 'fill', label: '填空题' },
+    { id: 'short', label: '简答 / 计算' }
+  ];
+  var LEVELS = [
+    { id: 'all', label: '全部难度' },
+    { id: '基础', label: '基础' },
+    { id: '提高', label: '提高' },
+    { id: '挑战', label: '挑战' }
+  ];
+
+  var store = { answers: {}, wrong: {} };
+  var revealed = {};
+  var session = null;
+  var toastTimer = null;
+
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function qById(id) {
+    for (var i = 0; i < QUESTIONS.length; i++) { if (QUESTIONS[i].id === id) return QUESTIONS[i]; }
+    return null;
+  }
+  function autoQs(list) { return list.filter(function (q) { return AUTO[q.type]; }); }
+
+  /* ---------------- 存取 ---------------- */
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && typeof d === 'object') {
+        store.answers = d.answers && typeof d.answers === 'object' ? d.answers : {};
+        store.wrong = d.wrong && typeof d.wrong === 'object' ? d.wrong : {};
+      }
+    } catch (e) { /* 忽略损坏的本地数据 */ }
+  }
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      var d = new Date();
+      $('#saveState').textContent = '已保存 · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    } catch (e) {
+      $('#saveState').textContent = '本地保存不可用';
+    }
+  }
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------------- 统计 ---------------- */
+  function chapterStats(chId) {
+    var qs = QUESTIONS.filter(function (q) { return q.ch === chId; });
+    var a = autoQs(qs);
+    var answered = a.filter(function (q) { return store.answers[q.id]; });
+    var ok = answered.filter(function (q) { return store.answers[q.id].ok; });
+    return {
+      total: qs.length,
+      auto: a.length,
+      answered: answered.length,
+      correct: ok.length,
+      rate: answered.length ? Math.round(ok.length / answered.length * 100) : null
+    };
+  }
+  function overallStats() {
+    var a = autoQs(QUESTIONS);
+    var answered = a.filter(function (q) { return store.answers[q.id]; });
+    var ok = answered.filter(function (q) { return store.answers[q.id].ok; });
+    return {
+      total: QUESTIONS.length,
+      auto: a.length,
+      answered: answered.length,
+      correct: ok.length,
+      rate: answered.length ? Math.round(ok.length / answered.length * 100) : null,
+      wrong: Object.keys(store.wrong).filter(function (id) { return qById(id); }).length
+    };
+  }
+
+  function renderHome() {
+    var grid = $('#chapterGrid');
+    grid.innerHTML = CHAPTERS.map(function (ch) {
+      var s = chapterStats(ch.id);
+      var pct = s.auto ? Math.round(s.answered / s.auto * 100) : 0;
+      return '<button class="chapter-card" type="button" data-ch="' + ch.id + '"' + (ch.ready ? '' : ' disabled') + '>'
+        + '<span class="cc-top"><span class="cc-no">' + esc(ch.no) + '</span>'
+        + '<span class="tag ' + (ch.ready ? 'soft' : 'plain') + '">' + (ch.ready ? s.total + ' 题' : '待补充') + '</span></span>'
+        + '<h3 class="cc-title">' + esc(ch.title) + '</h3>'
+        + '<p class="cc-desc">' + esc(ch.desc) + '</p>'
+        + '<span class="cc-foot"><span class="bar"><i style="width:' + pct + '%"></i></span>'
+        + '<span>' + (s.rate === null ? '未开始' : '正确率 ' + s.rate + '%') + '</span></span>'
+        + '</button>';
+    }).join('');
+
+    $('#examGrid').innerHTML = EXAMS.map(function (ex) {
+      var s = chapterStats(ex.id);
+      var pct = s.auto ? Math.round(s.answered / s.auto * 100) : 0;
+      return '<button class="chapter-card exam-card" type="button" data-exam="' + ex.id + '">'
+        + '<span class="cc-top"><span class="cc-no">' + esc(ex.no) + '</span>'
+        + '<span class="tag soft">' + s.total + ' 题</span></span>'
+        + '<h3 class="cc-title">' + esc(ex.title) + '</h3>'
+        + '<p class="cc-desc">' + esc(ex.desc) + '</p>'
+        + '<span class="cc-foot"><span class="bar"><i style="width:' + pct + '%"></i></span>'
+        + '<span>' + (s.rate === null ? '未开始' : '正确率 ' + s.rate + '%') + '</span></span>'
+        + '</button>';
+    }).join('');
+
+    updateHomeStats();
+  }
+
+  function updateHomeStats() {
+    var s = overallStats();
+    $('#statDone').textContent = s.answered + ' / ' + s.auto;
+    $('#statRate').textContent = s.rate === null ? '—' : s.rate + '%';
+    $('#statWrong').textContent = s.wrong;
+    var btns = $$('#chapterGrid .chapter-card, #examGrid .chapter-card');
+    btns.forEach(function (btn) {
+      var ch = btn.getAttribute('data-ch') || btn.getAttribute('data-exam');
+      if (!ch) return;
+      var cs = chapterStats(ch);
+      var pct = cs.auto ? Math.round(cs.answered / cs.auto * 100) : 0;
+      var bar = btn.querySelector('.bar i');
+      if (bar) bar.style.width = pct + '%';
+      var tail = btn.querySelector('.cc-foot span:last-child');
+      if (tail) tail.textContent = cs.rate === null ? '未开始' : '正确率 ' + cs.rate + '%';
+      var tag = btn.querySelector('.tag');
+      if (tag) tag.textContent = cs.total + ' 题';
+    });
+  }
+
+  /* ---------------- 视图切换 ---------------- */
+  function showView(name) {
+    $$('.view').forEach(function (v) { v.classList.remove('active'); });
+    var el = $('#view' + name.charAt(0).toUpperCase() + name.slice(1));
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* ---------------- 卡片渲染 ---------------- */
+  function optionClass(q, i, st, rev) {
+    var c = 'opt';
+    if (!st || !rev) return c;
+    if (i === q.answer) c += ' correct';
+    else if (st.choice === i) c += ' wrong';
+    else c += ' dim';
+    return c;
+  }
+
+  function feedbackHTML(q, st) {
+    if (!st) return '';
+    var cls = st.ok ? 'ok' : 'no';
+    var title = st.ok ? '答对了' : '再想想';
+    var right, mine = '';
+    if (q.type === 'fill') {
+      right = '参考答案：' + q.accept.map(function (a, i) { return (i + 1) + '．' + esc(a[0]); }).join('；');
+      mine = '你填的是：' + st.vals.map(function (v, i) { return (i + 1) + '．' + esc(v || '（空）'); }).join('；');
+    } else if (q.type === 'judge') {
+      right = '正确答案：' + (q.answer ? '正确' : '错误');
+      mine = '你的判断：' + (st.choice === true || st.choice === 1 ? '正确' : '错误');
+    } else {
+      right = '正确答案：' + LETTERS[q.answer] + '．' + esc(q.options[q.answer]);
+      mine = '你的选择：' + LETTERS[st.choice] + '．' + esc(q.options[st.choice]);
+    }
+    return '<div class="feedback show ' + cls + '">'
+      + '<div><span class="fb-title ' + cls + '">' + title + '</span><span>' + right + '</span></div>'
+      + (st.ok ? '' : '<p class="fb-line">' + mine + '</p>')
+      + '<p class="fb-line">解析：' + esc(q.exp) + '</p>'
+      + '<p class="fb-src">出处：' + esc(q.src) + '</p>'
+      + '</div>';
+  }
+
+  function refHTML(q) {
+    return '<div class="refbox">'
+      + '<h4>参考答案</h4><p>' + esc(q.ref) + '</p>'
+      + '<h4>解析</h4><p class="note">' + esc(q.exp) + '</p>'
+      + '<p class="fb-src">出处：' + esc(q.src) + '</p>'
+      + '</div>';
+  }
+
+  function buildCard(q, idx) {
+    var st = store.answers[q.id];
+    var rev = !!(st && revealed[q.id]);
+    var cls = 'qcard' + (st ? (st.ok ? ' done-ok' : ' done-no') : '');
+    var html = '<article class="' + cls + '" data-id="' + q.id + '">';
+
+    html += '<div class="qhead"><span class="qno">' + pad2(idx) + '</span>'
+      + '<span class="tag ' + TYPE_TAG[q.type] + '">' + TYPE_LABEL[q.type] + '</span>'
+      + '<span class="tag plain">' + esc(q.level || '基础') + '</span>'
+      + (AUTO[q.type] ? '' : '<span class="tag plain">不计入正确率</span>')
+      + (store.wrong[q.id] ? '<span class="tag high">错题本</span>' : '')
+      + (st ? '<span class="tag qstate ' + (st.ok ? 'soft' : 'high') + '">' + (st.ok ? '已做' : '错过') + '</span>' : '')
+      + '<span class="kp">' + esc(q.kp) + '</span></div>';
+
+    html += '<p class="stem">' + stemHTML(q) + '</p>';
+
+    if (q.type === 'single') {
+      html += '<div class="opts">' + q.options.map(function (o, i) {
+        var c = optionClass(q, i, st, rev);
+        return '<button class="' + c + '" type="button" data-act="opt" data-i="' + i + '">'
+          + '<span class="letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
+      }).join('') + '</div>';
+    } else if (q.type === 'judge') {
+      var yes = st ? (st.choice === true || st.choice === 1) : null;
+      var rightYes = st ? q.answer === true : null;
+      var c1 = 'judge-btn', c2 = 'judge-btn';
+      if (rev) {
+        c1 += rightYes ? ' correct' : (yes ? ' wrong' : ' dim');
+        c2 += !rightYes ? ' correct' : (!yes ? ' wrong' : ' dim');
+      }
+      html += '<div class="judge-row">'
+        + '<button class="' + c1 + '" type="button" data-act="judge" data-v="1">正确</button>'
+        + '<button class="' + c2 + '" type="button" data-act="judge" data-v="0">错误</button>'
+        + '</div>';
+    } else if (q.type === 'fill') {
+      html += '<div class="fill-row">' + q.accept.map(function (a, i) {
+        var val = st && st.vals ? st.vals[i] || '' : '';
+        var ic = 'fill-input';
+        if (rev) ic += st.ok ? ' ok' : ' no';
+        return '<span class="fill-item"><label>第 ' + (i + 1) + ' 空</label>'
+          + '<input class="' + ic + '" type="text" data-blank="' + i + '" value="' + esc(val) + '" placeholder="填在这里"></span>';
+      }).join('')
+        + '<button class="btn btn-small" type="button" data-act="checkfill">' + (st ? '再对一次' : '对一下答案') + '</button>'
+        + '</div>';
+    } else {
+      html += '<div class="qactions"><button class="btn btn-soft btn-small" type="button" data-act="ref">看看参考答案</button>'
+        + '<span class="qhint">这类题请先自己在纸上作答，再看参考答案对照</span></div>'
+        + refHTML(q);
+    }
+
+    if (AUTO[q.type]) {
+      if (st && rev) html += feedbackHTML(q, st);
+      if (st) html += '<div class="qactions"><button class="mini-btn" type="button" data-act="reveal">'
+        + (rev ? '收起答案与解析' : '看答案与解析') + '</button></div>';
+    }
+
+    if (store.wrong[q.id] && !session) {
+      html += '<div class="qactions"><button class="mini-btn" type="button" data-act="unbook">从错题本移除</button></div>';
+    }
+
+    html += '</article>';
+    return html;
+  }
+
+  function stemHTML(q) {
+    var s = esc(q.stem);
+    return s.replace(/【(\d+)】/g, function (m, n) { return '<span class="blank-mark">' + n + '</span>'; });
+  }
+
+  /* ---------------- 判分 ---------------- */
+  function record(q, ok, payload) {
+    var ans = { ok: ok };
+    for (var k in payload) { if (payload.hasOwnProperty(k)) ans[k] = payload[k]; }
+    store.answers[q.id] = ans;
+    if (AUTO[q.type]) { revealed[q.id] = true; } else { delete revealed[q.id]; }
+    if (!ok) {
+      if (!store.wrong[q.id]) store.wrong[q.id] = Date.now();
+    } else if (store.wrong[q.id]) {
+      delete store.wrong[q.id];
+    }
+    saveStore();
+    refreshCard(q.id);
+    refreshQuizStats();
+    updateHomeStats();
+  }
+
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\s\u3000]/g, '')
+      .replace(/[，。、,.;；:：!！?？()（）\[\]【】"“”'‘’\-_\/]/g, '');
+  }
+  function acceptMatch(v, list) {
+    var n = norm(v);
+    if (!n) return false;
+    for (var i = 0; i < list.length; i++) { if (norm(list[i]) === n) return true; }
+    return false;
+  }
+
+  function refreshCard(id) {
+    var q = qById(id);
+    if (!q) return;
+    var cards = $$('.qcard[data-id="' + id + '"]');
+    cards.forEach(function (card) {
+      var list = card.parentNode;
+      var all = Array.prototype.slice.call(list.querySelectorAll('.qcard'));
+      var idx = all.indexOf(card) + 1;
+      var wrap = document.createElement('div');
+      wrap.innerHTML = buildCard(q, idx);
+      list.replaceChild(wrap.firstElementChild, card);
+    });
+  }
+
+  /* ---------------- 练习页 ---------------- */
+  function openQuiz(kind, chId) {
+    var ids, title, sub;
+    if (kind === 'mixed') {
+      ids = QUESTIONS.map(function (q) { return q.id; });
+      ids = shuffle(ids);
+      title = '混合练习';
+      sub = '所有章节与真题混在一起，顺序每次打开都会重新洗牌';
+    } else if (kind === 'wrong') {
+      ids = Object.keys(store.wrong)
+        .sort(function (a, b) { return store.wrong[a] - store.wrong[b]; })
+        .filter(function (id) { return qById(id); });
+      if (!ids.length) { toast('错题本还是空的，先去练几道'); return; }
+      title = '错题重练';
+      sub = '只出现错题本里的题目，答对一道就移出一道';
+    } else {
+      var ch = CHAPTERS.concat(EXAMS).filter(function (c) { return c.id === chId; })[0];
+      if (!ch) return;
+      ids = QUESTIONS.filter(function (q) { return q.ch === chId; }).map(function (q) { return q.id; });
+      title = ch.no + ' · ' + ch.title;
+      sub = ch.pages + '，题目一次性铺开，随时可以停下';
+    }
+    session = { kind: kind, ids: ids, filter: 'all', level: 'all' };
+    $('#quizTitle').textContent = title;
+    $('#quizSub').textContent = sub;
+    renderQuiz();
+    showView('quiz');
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function sessionQuestions() {
+    if (!session) return [];
+    return session.ids.map(qById).filter(Boolean);
+  }
+
+  function renderQuiz() {
+    var qs = sessionQuestions();
+    var counts = { all: qs.length, single: 0, judge: 0, fill: 0, short: 0 };
+    qs.forEach(function (q) { counts[q.type]++; });
+
+    $('#filterRow').innerHTML = FILTERS.map(function (f) {
+      return '<button class="mini-btn' + (session.filter === f.id ? ' on' : '') + '" type="button" data-filter="' + f.id + '">'
+        + f.label + ' · ' + counts[f.id] + '</button>';
+    }).join('');
+
+    var lvCounts = { all: qs.length, '基础': 0, '提高': 0, '挑战': 0 };
+    qs.forEach(function (q) { var lv = q.level || '基础'; if (lvCounts[lv] === undefined) lvCounts[lv] = 0; lvCounts[lv]++; });
+    $('#levelRow').innerHTML = LEVELS.map(function (f) {
+      return '<button class="mini-btn' + (session.level === f.id ? ' on' : '') + '" type="button" data-level="' + f.id + '">'
+        + f.label + ' · ' + (lvCounts[f.id] || 0) + '</button>';
+    }).join('');
+
+    var shown = qs.filter(function (q) {
+      var typeOk = session.filter === 'all' || q.type === session.filter;
+      var lvOk = session.level === 'all' || (q.level || '基础') === session.level;
+      return typeOk && lvOk;
+    });
+    $('#qlist').innerHTML = shown.length
+      ? shown.map(function (q, i) { return buildCard(q, i + 1); }).join('')
+      : '<div class="empty"><b>这个组合暂时没有题目</b>换一个类型或难度看看，或者回到全部</div>';
+
+    refreshQuizStats();
+  }
+
+  function refreshQuizStats() {
+    if (!session) return;
+    var qs = sessionQuestions();
+    var a = autoQs(qs);
+    var answered = a.filter(function (q) { return store.answers[q.id]; });
+    var ok = answered.filter(function (q) { return store.answers[q.id].ok; });
+    $('#quizDone').textContent = '已答 ' + answered.length + ' / ' + a.length;
+    $('#quizRate').textContent = answered.length ? '正确率 ' + Math.round(ok.length / answered.length * 100) + '%' : '正确率 —';
+
+    var end = $('#quizEnd');
+    if (a.length && answered.length === a.length) {
+      end.classList.add('show');
+      $('#quizEndText').textContent = '这一轮 ' + a.length + ' 道客观题，答对 ' + ok.length + ' 道，正确率 '
+        + Math.round(ok.length / a.length * 100) + '%。做错的题已经自动收进错题本，想再看一遍随时回来。';
+    } else {
+      end.classList.remove('show');
+    }
+  }
+
+  /* ---------------- 错题本 ---------------- */
+  function renderWrongBook() {
+    var ids = Object.keys(store.wrong)
+      .sort(function (a, b) { return store.wrong[b] - store.wrong[a]; })
+      .filter(function (id) { return qById(id); });
+    var box = $('#wrongList');
+    if (!ids.length) {
+      box.innerHTML = '<div class="empty"><b>错题本是空的</b>答错的客观题会自动收进来，答对一次就会移出</div>';
+      return;
+    }
+    var saved = session;
+    session = null;
+    box.innerHTML = ids.map(function (id, i) { return buildCard(qById(id), i + 1); }).join('');
+    session = saved;
+  }
+
+  function showWrongBook() {
+    renderWrongBook();
+    showView('wrong');
+  }
+
+  /* ---------------- 事件 ---------------- */
+  function onListClick(e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var card = btn.closest('.qcard');
+    if (!card) return;
+    var q = qById(card.getAttribute('data-id'));
+    if (!q) return;
+    var act = btn.getAttribute('data-act');
+
+    if (act === 'opt') {
+      var i = parseInt(btn.getAttribute('data-i'), 10);
+      record(q, i === q.answer, { choice: i });
+      return;
+    }
+    if (act === 'judge') {
+      var v = btn.getAttribute('data-v') === '1';
+      record(q, v === q.answer, { choice: v });
+      return;
+    }
+    if (act === 'checkfill') {
+      var inputs = Array.prototype.slice.call(card.querySelectorAll('.fill-input'));
+      var vals = inputs.map(function (input) { return input.value; });
+      if (vals.some(function (x) { return !String(x).trim(); })) {
+        toast('先把空填完，再对答案');
+        return;
+      }
+      var ok = vals.every(function (val, k) { return acceptMatch(val, q.accept[k] || []); });
+      record(q, ok, { vals: vals });
+      return;
+    }
+    if (act === 'reveal') {
+      revealed[q.id] = !revealed[q.id];
+      refreshCard(q.id);
+      return;
+    }
+    if (act === 'retry') {
+      delete store.answers[q.id];
+      saveStore();
+      refreshCard(q.id);
+      refreshQuizStats();
+      updateHomeStats();
+      return;
+    }
+    if (act === 'ref') {
+      var box = card.querySelector('.refbox');
+      if (!box) return;
+      box.classList.toggle('show');
+      btn.textContent = box.classList.contains('show') ? '收起参考答案' : '看看参考答案';
+      return;
+    }
+    if (act === 'unbook') {
+      delete store.wrong[q.id];
+      saveStore();
+      card.remove();
+      updateHomeStats();
+      if (!$$('#wrongList .qcard').length) renderWrongBook();
+      return;
+    }
+  }
+
+  function onListKeydown(e) {
+    if (e.key !== 'Enter') return;
+    var input = e.target.closest('.fill-input');
+    if (!input) return;
+    var card = input.closest('.qcard');
+    if (!card || !session && !card) return;
+    var btn = card.querySelector('[data-act="checkfill"]');
+    if (btn) { e.preventDefault(); btn.click(); }
+  }
+
+  function setThemeButton() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    $('#themeBtn').textContent = dark ? '日灯' : '夜灯';
+  }
+
+  function bind() {
+    $('#themeBtn').addEventListener('click', function () {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+      try { localStorage.setItem(THEME_KEY, JSON.stringify(dark ? 'light' : 'dark')); } catch (e) {}
+      setThemeButton();
+    });
+
+    $('#resetBtn').addEventListener('click', function () {
+      if (!window.confirm('清空所有答题记录和错题本？这一步不能撤销。')) return;
+      store = { answers: {}, wrong: {} };
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      $('#saveState').textContent = '记录已清空';
+      renderHome();
+      if (session) { renderQuiz(); }
+      renderWrongBook();
+      toast('已经清空，可以重新开始');
+    });
+
+    $('#chapterGrid').addEventListener('click', function (e) {
+      var card = e.target.closest('.chapter-card');
+      if (!card) return;
+      var ch = card.getAttribute('data-ch');
+      if (ch) openQuiz('chapter', ch);
+    });
+    $('#examGrid').addEventListener('click', function (e) {
+      var card = e.target.closest('.chapter-card');
+      if (!card) return;
+      var ex = card.getAttribute('data-exam');
+      if (ex) openQuiz('exam', ex);
+    });
+    $('#mixedBtn').addEventListener('click', function () { openQuiz('mixed'); });
+    $('#wrongBtn').addEventListener('click', function () { openQuiz('wrong'); });
+    $('#bookBtn').addEventListener('click', showWrongBook);
+    $('#backBtn').addEventListener('click', function () { showView('home'); });
+    $('#backHomeBtn').addEventListener('click', function () { showView('home'); });
+    $('#wrongHomeBtn').addEventListener('click', function () { showView('home'); });
+    $('#practiceWrongBtn').addEventListener('click', function () { openQuiz('wrong'); });
+
+    $('#filterRow').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn || !session) return;
+      session.filter = btn.getAttribute('data-filter');
+      renderQuiz();
+    });
+    $('#levelRow').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-level]');
+      if (!btn || !session) return;
+      session.level = btn.getAttribute('data-level');
+      renderQuiz();
+    });
+
+    $('#qlist').addEventListener('click', onListClick);
+    $('#qlist').addEventListener('keydown', onListKeydown);
+    $('#wrongList').addEventListener('click', onListClick);
+  }
+
+  /* ---------------- 启动 ---------------- */
+  loadStore();
+  setThemeButton();
+  renderHome();
+  renderWrongBook();
+  bind();
+  window.addEventListener('beforeunload', function () {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  });
+})();
+
+</script>
+</body>
+</html>
